@@ -1,0 +1,321 @@
+{
+ "id": "giftplanner",
+ "package": "com.roidnet.giftplanner",
+ "nameEn": "Gift Planner: Occasions & Budget",
+ "nameAr": "مخطط الهدايا: المناسبات والميزانية",
+ "taglineEn": "Who, what, when, and what it costs",
+ "taglineAr": "لمن وماذا ومتى وكم يكلف",
+ "descriptionEn": "A gift list by person and occasion: the idea, the budget, the date, whether it was bought and whether it was given, with the whole year's spending in one total.",
+ "readmeEn": "The idea you had in June is gone by December. This keeps a list per person: what you thought of, what it costs, when it is needed, and what you have already bought, so the last week before a birthday is not a panic and the year has a number.",
+ "motif": "gift",
+ "homeVariant": "hero",
+ "defaultCurrency": "USD",
+ "freeLimit": 15,
+ "private": true,
+ "palette": {
+  "paper": "#FBF5F1",
+  "ink": "#1D1717",
+  "primary": "#8A3B4A",
+  "accent": "#B07A2E"
+ },
+ "record": {
+  "oneEn": "Gift",
+  "oneAr": "هدية",
+  "manyEn": "Gifts",
+  "manyAr": "هدايا",
+  "titleField": "person",
+  "amountField": "amount",
+  "dateField": "date",
+  "groupField": "occasion",
+  "doneField": "given"
+ },
+ "fields": [
+  {
+   "id": "person",
+   "type": "text",
+   "labelEn": "For",
+   "labelAr": "لمن",
+   "required": true,
+   "hintEn": "Name",
+   "hintAr": "الاسم"
+  },
+  {
+   "id": "occasion",
+   "type": "choice",
+   "labelEn": "Occasion",
+   "labelAr": "المناسبة",
+   "options": [
+    {
+     "id": "birthday",
+     "en": "Birthday",
+     "ar": "عيد ميلاد"
+    },
+    {
+     "id": "wedding",
+     "en": "Wedding",
+     "ar": "زفاف"
+    },
+    {
+     "id": "eid",
+     "en": "Eid",
+     "ar": "عيد"
+    },
+    {
+     "id": "holiday",
+     "en": "Holiday",
+     "ar": "عطلة"
+    },
+    {
+     "id": "anniversary",
+     "en": "Anniversary",
+     "ar": "ذكرى"
+    },
+    {
+     "id": "graduation",
+     "en": "Graduation",
+     "ar": "تخرج"
+    },
+    {
+     "id": "other",
+     "en": "Other",
+     "ar": "أخرى"
+    }
+   ]
+  },
+  {
+   "id": "idea",
+   "type": "text",
+   "labelEn": "Gift idea",
+   "labelAr": "فكرة الهدية",
+   "hintEn": "What you have in mind",
+   "hintAr": "ما تفكر فيه"
+  },
+  {
+   "id": "amount",
+   "type": "money",
+   "labelEn": "Budget",
+   "labelAr": "الميزانية"
+  },
+  {
+   "id": "date",
+   "type": "date",
+   "labelEn": "Date needed",
+   "labelAr": "التاريخ المطلوب",
+   "required": true
+  },
+  {
+   "id": "bought",
+   "type": "bool",
+   "labelEn": "Bought",
+   "labelAr": "اشتُريت"
+  },
+  {
+   "id": "given",
+   "type": "bool",
+   "labelEn": "Given",
+   "labelAr": "أُهديت"
+  },
+  {
+   "id": "note",
+   "type": "note",
+   "labelEn": "Size, colour, shop",
+   "labelAr": "المقاس واللون والمحل"
+  },
+  {
+   "id": "photo",
+   "type": "photo",
+   "labelEn": "Photo or receipt",
+   "labelAr": "صورة أو إيصال"
+  }
+ ],
+ "tools": [
+  {
+   "id": "total",
+   "titleEn": "Total gift budget",
+   "titleAr": "إجمالي ميزانية الهدايا",
+   "bodyEn": "What the people on your list add up to. The number usually explains the anxiety.",
+   "bodyAr": "ما يجمعه الأشخاص على قائمتك. الرقم غالباً يفسر القلق.",
+   "inputs": [
+    {
+     "id": "a",
+     "labelEn": "Gift 1",
+     "labelAr": "هدية 1",
+     "type": "number"
+    },
+    {
+     "id": "b",
+     "labelEn": "Gift 2",
+     "labelAr": "هدية 2",
+     "type": "number"
+    },
+    {
+     "id": "c",
+     "labelEn": "Gift 3",
+     "labelAr": "هدية 3",
+     "type": "number"
+    }
+   ],
+   "formula": "sum",
+   "resultLabelEn": "Total",
+   "resultLabelAr": "الإجمالي",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "left",
+   "titleEn": "What is left of the budget",
+   "titleAr": "ما تبقى من الميزانية",
+   "bodyEn": "The budget minus what you have already spent.",
+   "bodyAr": "الميزانية ناقص ما أنفقته بالفعل.",
+   "inputs": [
+    {
+     "id": "budget",
+     "labelEn": "Budget",
+     "labelAr": "الميزانية",
+     "type": "number"
+    },
+    {
+     "id": "spent",
+     "labelEn": "Spent",
+     "labelAr": "المنفق",
+     "type": "number"
+    }
+   ],
+   "formula": "subtract",
+   "resultLabelEn": "Left",
+   "resultLabelAr": "المتبقي",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "per",
+   "titleEn": "Average per person",
+   "titleAr": "المتوسط لكل شخص",
+   "bodyEn": "A budget divided across the list, which is how to keep one gift from eating the year.",
+   "bodyAr": "ميزانية موزعة على القائمة، وهكذا لا تأكل هدية واحدة السنة.",
+   "inputs": [
+    {
+     "id": "budget",
+     "labelEn": "Budget",
+     "labelAr": "الميزانية",
+     "type": "number"
+    },
+    {
+     "id": "people",
+     "labelEn": "People",
+     "labelAr": "الأشخاص",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Per person",
+   "resultLabelAr": "لكل شخص",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  }
+ ],
+ "strings": {
+  "en": {
+   "intro1Title": "The idea you had in June",
+   "intro1Body": "Write the idea when it arrives, not in the shop the day before.",
+   "intro2Title": "One budget for the year",
+   "intro2Body": "Birthdays, Eids, weddings and holidays in one total, so December is not a surprise.",
+   "intro3Title": "What was given last year",
+   "intro3Body": "A record per person stops the same gift twice and makes next year easier.",
+   "tabSignature": "The year",
+   "yearStrip": "The year strip",
+   "yearStripBody": "Twelve months, the occasions in each and what that month takes.",
+   "thisYearSpend": "This year",
+   "givenCount": "Given",
+   "nextOccasions": "Coming up",
+   "nothingComing": "Nothing dated in the next four months.",
+   "monthInitial": "J,F,M,A,M,J,J,A,S,O,N,D",
+   "people": "People",
+   "peopleTitle": "People",
+   "peopleBody": "One card per person: the next occasion, how long is left, and what is already bought.",
+   "personLine": "{bought} of {total} bought · {budget}",
+   "noIdeaYet": "No idea yet",
+   "noDate": "No date",
+   "tabRecords": "Gifts",
+   "tabTools": "Budget",
+   "tabSettings": "Settings"
+  },
+  "ar": {
+   "intro1Title": "الفكرة التي خطرت في يونيو",
+   "intro1Body": "اكتب الفكرة حين تأتي، لا في المحل قبل يوم.",
+   "intro2Title": "ميزانية واحدة للسنة",
+   "intro2Body": "أعياد الميلاد والأعياد والأعراس والعطلات في إجمالي واحد، فلا يكون ديسمبر مفاجأة.",
+   "intro3Title": "ما أُهدي العام الماضي",
+   "intro3Body": "سجل لكل شخص يمنع تكرار الهدية نفسها ويسهل السنة القادمة.",
+   "tabSignature": "السنة",
+   "yearStrip": "شريط السنة",
+   "yearStripBody": "اثنا عشر شهراً، ومناسبات كل شهر وما يأخذه.",
+   "thisYearSpend": "هذه السنة",
+   "givenCount": "أُهديت",
+   "nextOccasions": "قادم",
+   "nothingComing": "لا شيء بتاريخ في الأشهر الأربعة القادمة.",
+   "monthInitial": "ي,ف,م,أ,م,ي,ي,أ,س,أ,ن,د",
+   "people": "الأشخاص",
+   "peopleTitle": "الأشخاص",
+   "peopleBody": "بطاقة لكل شخص: المناسبة القادمة وكم بقي وما اشتُري.",
+   "personLine": "{bought} من {total} مشتراة · {budget}",
+   "noIdeaYet": "لا فكرة بعد",
+   "noDate": "بلا تاريخ",
+   "tabRecords": "الهدايا",
+   "tabTools": "الميزانية",
+   "tabSettings": "الإعدادات"
+  }
+ },
+ "nav": [
+  "signature",
+  "tools",
+  "records",
+  "settings"
+ ],
+ "signatureIcon": "chart",
+ "example": [
+  {
+   "person": "Mother",
+   "occasion": "birthday",
+   "idea": "Ceramic tea set",
+   "amount": 2500,
+   "date": "2026-12-24",
+   "bought": false,
+   "given": false,
+   "note": "The one from the market in Kadıköy."
+  },
+  {
+   "person": "Sister",
+   "occasion": "birthday",
+   "idea": "Running shoes",
+   "amount": 3000,
+   "date": "2027-01-08",
+   "bought": true,
+   "given": false,
+   "note": "Size 38."
+  },
+  {
+   "person": "Father",
+   "occasion": "birthday",
+   "idea": "Workshop lamp",
+   "amount": 1800,
+   "date": "2027-03-14",
+   "bought": false,
+   "given": false,
+   "note": ""
+  },
+  {
+   "person": "Mother",
+   "occasion": "holiday",
+   "idea": "Silk scarf",
+   "amount": 1200,
+   "date": "2027-05-09",
+   "bought": false,
+   "given": false,
+   "note": ""
+  }
+ ]
+}

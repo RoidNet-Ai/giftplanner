@@ -1,0 +1,540 @@
+{
+ "chapters": [
+  {
+   "id": "calendar",
+   "titleEn": "Start with the calendar",
+   "titleAr": "ابدأ بالتقويم",
+   "subtitleEn": "Most gifts are forgotten, not unbought.",
+   "subtitleAr": "معظم الهدايا تُنسى لا تُشترى.",
+   "items": [
+    {
+     "id": "a1",
+     "titleEn": "Write every date you know",
+     "titleAr": "اكتب كل تاريخ تعرفه",
+     "bodyEn": "Birthdays, weddings, Eids, anniversaries and the school events that expect a gift. Ten minutes now is the whole list for the year.",
+     "bodyAr": "أعياد الميلاد والأعراس والأعياد والذكريات ومناسبات المدرسة التي تتوقع هدية. عشر دقائق الآن هي قائمة السنة كلها.",
+     "tasks": [
+      {
+       "id": "a1t1",
+       "en": "Add the next three months",
+       "ar": "أضف الأشهر الثلاثة القادمة"
+      },
+      {
+       "id": "a1t2",
+       "en": "Add the fixed holidays",
+       "ar": "أضف العطلات الثابتة"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "titleEn": "Add the person, not the gift, first",
+     "titleAr": "أضف الشخص أولاً لا الهدية",
+     "bodyEn": "The date belongs to a person. An entry with a name and a date is a reminder; an entry with a gift and no name is a note.",
+     "bodyAr": "التاريخ يخص شخصاً. القيد بالاسم والتاريخ تذكير، والقيد بهدية بلا اسم ملاحظة.",
+     "tasks": [
+      {
+       "id": "a2t1",
+       "en": "Add each person with their date",
+       "ar": "أضف كل شخص بتاريخه"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "titleEn": "Note what they actually like",
+     "titleAr": "دوّن ما يحبونه فعلاً",
+     "bodyEn": "The book they mentioned in March, the coffee they always order. A note taken at the time is a better gift than a guess in December.",
+     "bodyAr": "الكتاب الذي ذكروه في مارس والقهوة التي يطلبونها دائماً. الملاحظة الملتقطة في وقتها هدية أفضل من تخمين في ديسمبر.",
+     "tasks": [
+      {
+       "id": "a3t1",
+       "en": "Add one note per person",
+       "ar": "أضف ملاحظة لكل شخص"
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "titleEn": "Set a reminder two weeks out",
+     "titleAr": "اضبط تذكيراً قبل أسبوعين",
+     "bodyEn": "Two weeks is enough to order something that needs shipping and too late to panic-buy something expensive.",
+     "bodyAr": "أسبوعان يكفيان لطلب شيء يحتاج شحناً وأكثر من اللازم لشراء شيء غالٍ في ذعر.",
+     "tasks": [
+      {
+       "id": "a4t1",
+       "en": "Set the reminder",
+       "ar": "اضبط التذكير"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "budget",
+   "titleEn": "A budget without misery",
+   "titleAr": "ميزانية بلا تعاسة",
+   "subtitleEn": "A number per person beats a feeling per gift.",
+   "subtitleAr": "رقم لكل شخص أفضل من شعور لكل هدية.",
+   "items": [
+    {
+     "id": "b1",
+     "titleEn": "Set a yearly total",
+     "titleAr": "حدد إجمالي السنة",
+     "bodyEn": "One figure for all gifts across the year, then split it. Gifts stop being an unplanned expense that appears eleven times.",
+     "bodyAr": "رقم واحد لكل الهدايا في السنة ثم يُقسّم. تتوقف الهدايا عن كونها مصروفاً غير مخطط يظهر إحدى عشرة مرة.",
+     "tasks": [
+      {
+       "id": "b1t1",
+       "en": "Write the yearly total",
+       "ar": "اكتب إجمالي السنة"
+      },
+      {
+       "id": "b1t2",
+       "en": "Divide it per person",
+       "ar": "اقسمه لكل شخص"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "titleEn": "Spend more on fewer people",
+     "titleAr": "أنفق أكثر على أشخاص أقل",
+     "bodyEn": "Five thoughtful gifts beat twenty small ones, and they cost less. The list makes the choice visible instead of automatic.",
+     "bodyAr": "خمس هدايا مدروسة أفضل من عشرين صغيرة، وتكلف أقل. القائمة تجعل الاختيار ظاهراً لا تلقائياً.",
+     "tasks": [
+      {
+       "id": "b2t1",
+       "en": "Mark the five that matter most",
+       "ar": "علّم الخمسة الأهم"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "titleEn": "Keep a small buffer for surprises",
+     "titleAr": "احفظ هامشاً للمفاجآت",
+     "bodyEn": "A colleague's leaving gift, a new baby, a wedding you learn about in June. A tenth of the budget as a buffer covers them without guilt.",
+     "bodyAr": "هدية زميل مسافر ومولود جديد وعرس تعرفه في يونيو. عشر الميزانية كهامش يغطيها بلا ذنب.",
+     "tasks": [
+      {
+       "id": "b3t1",
+       "en": "Set the buffer aside",
+       "ar": "افصل الهامش"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "titleEn": "Check the total before you shop",
+     "titleAr": "راجع الإجمالي قبل الشراء",
+     "bodyEn": "One look at the running total stops the fourth gift in a week from feeling free. It is the same discipline as any other budget.",
+     "bodyAr": "نظرة على الإجمالي الجاري تمنع الهدية الرابعة في أسبوع من الشعور بأنها مجانية. الانضباط نفسه في أي ميزانية.",
+     "tasks": [
+      {
+       "id": "b4t1",
+       "en": "Check the total",
+       "ar": "راجع الإجمالي"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ideas",
+   "titleEn": "Ideas that actually land",
+   "titleAr": "أفكار تصل فعلاً",
+   "subtitleEn": "Specific beats expensive.",
+   "subtitleAr": "المحدد أفضل من الغالي.",
+   "items": [
+    {
+     "id": "c1",
+     "titleEn": "Buy the thing they borrow from you",
+     "titleAr": "اشترِ ما يستعيرونه منك",
+     "bodyEn": "The book, the charger, the tool. A gift that removes a small recurring annoyance is remembered longer than a decorative one.",
+     "bodyAr": "الكتاب أو الشاحن أو الأداة. الهدية التي تزيل إزعاجاً صغيراً متكرراً تُذكر أطول من هدية زينة.",
+     "tasks": [
+      {
+       "id": "c1t1",
+       "en": "Note what people borrow",
+       "ar": "دوّن ما يستعيره الناس"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "titleEn": "Give an experience when the house is full",
+     "titleAr": "أهدِ تجربة حين يكون البيت ممتلئاً",
+     "bodyEn": "A meal, a class, a day out. For someone with too much stuff, an experience is the considerate choice and it is easy to book.",
+     "bodyAr": "وجبة أو دورة أو يوم خارج البيت. لمن عنده أشياء كثيرة، التجربة اختيار مراعٍ وسهل الحجز.",
+     "tasks": [
+      {
+       "id": "c2t1",
+       "en": "Shortlist one experience per person",
+       "ar": "اختر تجربة لكل شخص"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "titleEn": "Keep sizes and colours on the entry",
+     "titleAr": "احفظ المقاسات والألوان في القيد",
+     "bodyEn": "A gift that fits is used. A note with the size, the colour they actually wear and the shop that accepts returns turns a guess into a purchase.",
+     "bodyAr": "الهدية التي تناسب تُستخدم. ملاحظة بالمقاس واللون الذي يلبسونه فعلاً والمحل الذي يقبل الإرجاع تحول التخمين إلى شراء.",
+     "tasks": [
+      {
+       "id": "c3t1",
+       "en": "Add sizes where they matter",
+       "ar": "أضف المقاسات حيث تهم"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "titleEn": "Group gifts for the big occasions",
+     "titleAr": "هدايا جماعية للمناسبات الكبيرة",
+     "bodyEn": "A wedding or a new baby is better served by one useful gift from four people than four small ones. One person collects and one receipt exists.",
+     "bodyAr": "العرس أو المولود الجديد تخدمه هدية واحدة مفيدة من أربعة أفضل من أربع صغيرة. شخص واحد يجمع وإيصال واحد يوجد.",
+     "tasks": [
+      {
+       "id": "c4t1",
+       "en": "Agree the group gift",
+       "ar": "اتفق على الهدية الجماعية"
+      },
+      {
+       "id": "c4t2",
+       "en": "Note who paid what",
+       "ar": "دوّن من دفع ماذا"
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "titleEn": "Write the idea down when it arrives",
+     "titleAr": "اكتب الفكرة حين تأتي",
+     "bodyEn": "Ideas arrive in July for December. The entry can be saved with no date and given a date later, which is how the good idea survives.",
+     "bodyAr": "الأفكار تأتي في يوليو من أجل ديسمبر. يمكن حفظ القيد بلا تاريخ وتحديد تاريخ لاحقاً، وهكذا تبقى الفكرة الجيدة.",
+     "tasks": [
+      {
+       "id": "c5t1",
+       "en": "Save one idea with no date yet",
+       "ar": "احفظ فكرة بلا تاريخ بعد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buying",
+   "titleEn": "Buying and keeping",
+   "titleAr": "الشراء والحفظ",
+   "subtitleEn": "The gift is not bought until it is hidden somewhere you will remember.",
+   "subtitleAr": "الهدية لا تُشترى حتى تُخفى في مكان تتذكره.",
+   "items": [
+    {
+     "id": "d1",
+     "titleEn": "Mark it bought the moment you pay",
+     "titleAr": "علّمها مشتراة لحظة الدفع",
+     "bodyEn": "Two people buying the same gift is the classic December mistake. The flag is the fix, and it costs one tap.",
+     "bodyAr": "شخصان يشتريان الهدية نفسها هو خطأ ديسمبر الكلاسيكي. العلامة هي الحل وتكلف لمسة واحدة.",
+     "tasks": [
+      {
+       "id": "d1t1",
+       "en": "Mark bought",
+       "ar": "علّمها مشتراة"
+      },
+      {
+       "id": "d1t2",
+       "en": "Photograph the receipt",
+       "ar": "صوّر الإيصال"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "titleEn": "Write where you hid it",
+     "titleAr": "اكتب أين أخفيتها",
+     "bodyEn": "The top shelf, the car boot, a friend's house. A hidden gift you cannot find is a gift you buy twice.",
+     "bodyAr": "الرف الأعلى أو صندوق السيارة أو بيت صديق. هدية مخفية لا تجدها هدية تشتريها مرتين.",
+     "tasks": [
+      {
+       "id": "d2t1",
+       "en": "Note the hiding place",
+       "ar": "دوّن مكان الإخفاء"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "titleEn": "Keep the return window in mind",
+     "titleAr": "تذكّر مهلة الإرجاع",
+     "bodyEn": "Buying early is only smart if the return window still covers the day it is given. Note the shop's deadline in the entry.",
+     "bodyAr": "الشراء المبكر ذكي فقط إن كانت مهلة الإرجاع تغطي يوم الإهداء. دوّن مهلة المحل في القيد.",
+     "tasks": [
+      {
+       "id": "d3t1",
+       "en": "Write the return deadline",
+       "ar": "اكتب مهلة الإرجاع"
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "titleEn": "Mark it given, with the year",
+     "titleAr": "علّمها مهداة بالسنة",
+     "bodyEn": "Next year's list is easier when last year's is closed. What you gave, to whom, and when is the record that prevents a repeat.",
+     "bodyAr": "قائمة العام القادم أسهل حين تُغلق قائمة العام الماضي. ما أهديت ولمن ومتى هو السجل الذي يمنع التكرار.",
+     "tasks": [
+      {
+       "id": "d4t1",
+       "en": "Mark given",
+       "ar": "علّمها مهداة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calendar2",
+   "titleEn": "The occasion calendar",
+   "titleAr": "تقويم المناسبات",
+   "subtitleEn": "Five kinds of occasion, and what each one actually demands.",
+   "subtitleAr": "خمسة أنواع من المناسبات، وما يطلبه كل نوع فعلاً.",
+   "items": [
+    {
+     "id": "oc1",
+     "titleEn": "Birthdays",
+     "titleAr": "أعياد الميلاد",
+     "bodyEn": "The only fixed date in most people's year. One entry per person with the date and the age turning is enough to never be surprised again.",
+     "bodyAr": "التاريخ الثابت الوحيد في سنة معظم الناس. قيد لكل شخص بالتاريخ والعمر القادم يكفي لألا تُفاجأ مرة أخرى.",
+     "tasks": [
+      {
+       "id": "oc1-1",
+       "en": "Add every birthday you know",
+       "ar": "أضف كل عيد ميلاد تعرفه"
+      }
+     ]
+    },
+    {
+     "id": "oc2",
+     "titleEn": "Religious and national holidays",
+     "titleAr": "الأعياد الدينية والوطنية",
+     "bodyEn": "Some dates move each year, so the app's date is the reminder and the calendar is the truth. Check the date once a year and move it.",
+     "bodyAr": "بعض التواريخ تتغير كل سنة، فتاريخ التطبيق تذكير والتقويم هو الحقيقة. راجع التاريخ مرة في السنة وحرّكه.",
+     "tasks": [
+      {
+       "id": "oc2-1",
+       "en": "Add the moving holidays",
+       "ar": "أضف الأعياد المتغيرة"
+      },
+      {
+       "id": "oc2-2",
+       "en": "Check the dates each year",
+       "ar": "راجع التواريخ كل سنة"
+      }
+     ]
+    },
+    {
+     "id": "oc3",
+     "titleEn": "Weddings",
+     "titleAr": "الأعراس",
+     "bodyEn": "A wedding is a gift plus a card plus, often, a contribution. Record the registry, the couple's list and the amount you decided on early.",
+     "bodyAr": "العرس هدية وبطاقة وغالباً مساهمة. سجّل السجل وقائمة الزوجين والمبلغ الذي قررته مبكراً.",
+     "tasks": [
+      {
+       "id": "oc3-1",
+       "en": "Record the registry or list",
+       "ar": "سجّل سجل الهدايا"
+      }
+     ]
+    },
+    {
+     "id": "oc4",
+     "titleEn": "Graduations and new babies",
+     "titleAr": "التخرج والمولود الجديد",
+     "bodyEn": "These arrive with short notice and a clear need. A small useful gift sent in the first two weeks is worth more than a perfect one sent late.",
+     "bodyAr": "تأتي بإشعار قصير وحاجة واضحة. هدية صغيرة مفيدة في أول أسبوعين أثمن من هدية مثالية متأخرة.",
+     "tasks": [
+      {
+       "id": "oc4-1",
+       "en": "Keep one idea ready per person",
+       "ar": "احفظ فكرة جاهزة لكل شخص"
+      }
+     ]
+    },
+    {
+     "id": "oc5",
+     "titleEn": "Thank-yous and host gifts",
+     "titleAr": "الشكر وهدايا المضيف",
+     "bodyEn": "The ones with no date and the highest social cost when forgotten. A small standing budget line covers them without a decision each time.",
+     "bodyAr": "التي بلا تاريخ والأعلى كلفة اجتماعية عند نسيانها. بند صغير دائم يغطيها بلا قرار كل مرة.",
+     "tasks": [
+      {
+       "id": "oc5-1",
+       "en": "Set a small standing budget",
+       "ar": "حدد بنداً صغيراً دائماً"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ideas2",
+   "titleEn": "Ideas by relationship and budget",
+   "titleAr": "أفكار حسب العلاقة والميزانية",
+   "subtitleEn": "Six relationships, and what tends to work at each budget level.",
+   "subtitleAr": "ست علاقات، وما ينجح عادةً في كل مستوى ميزانية.",
+   "items": [
+    {
+     "id": "id1",
+     "titleEn": "A parent",
+     "titleAr": "أحد الوالدين",
+     "bodyEn": "Low budget: something consumable they would not buy for themselves. Higher budget: an experience together, or a repair they keep postponing.",
+     "bodyAr": "ميزانية صغيرة: شيء استهلاكي لا يشترونه لأنفسهم. أكبر: تجربة معاً أو إصلاح يؤجلونه.",
+     "tasks": [
+      {
+       "id": "id1-1",
+       "en": "Note one idea for a parent",
+       "ar": "دوّن فكرة لأحد الوالدين"
+      }
+     ]
+    },
+    {
+     "id": "id2",
+     "titleEn": "A partner",
+     "titleAr": "الشريك",
+     "bodyEn": "The gift that lands is the one that proves attention, not expense. A note in July about something they admired is the whole method.",
+     "bodyAr": "الهدية التي تصل هي التي تثبت الانتباه لا التكلفة. ملاحظة في يوليو عن شيء أعجبهم هي الطريقة كلها.",
+     "tasks": [
+      {
+       "id": "id2-1",
+       "en": "Write down what they admired",
+       "ar": "اكتب ما أعجبهم"
+      }
+     ]
+    },
+    {
+     "id": "id3",
+     "titleEn": "A child",
+     "titleAr": "طفل",
+     "bodyEn": "One thing they asked for, one thing they need, one thing they did not know they wanted. Three small beats one large at almost every age.",
+     "bodyAr": "شيء طلبوه وشيء يحتاجونه وشيء لم يعرفوا أنهم يريدونه. ثلاثة صغيرة أفضل من واحدة كبيرة في معظم الأعمار.",
+     "tasks": [
+      {
+       "id": "id3-1",
+       "en": "Keep a running list per child",
+       "ar": "احفظ قائمة لكل طفل"
+      }
+     ]
+    },
+    {
+     "id": "id4",
+     "titleEn": "A close friend",
+     "titleAr": "صديق مقرّب",
+     "bodyEn": "Something tied to a shared joke or a shared year. The cost matters far less than the specificity.",
+     "bodyAr": "شيء مرتبط بنكتة مشتركة أو سنة مشتركة. التكلفة أقل أهمية بكثير من التحديد.",
+     "tasks": [
+      {
+       "id": "id4-1",
+       "en": "Note the shared reference",
+       "ar": "دوّن المرجع المشترك"
+      }
+     ]
+    },
+    {
+     "id": "id5",
+     "titleEn": "A colleague",
+     "titleAr": "زميل عمل",
+     "bodyEn": "Keep it small and neutral: food, a plant, a good pen. Anything personal at work creates an obligation nobody asked for.",
+     "bodyAr": "أبقها صغيرة ومحايدة: طعام أو نبتة أو قلم جيد. أي شيء شخصي في العمل ينشئ التزاماً لم يطلبه أحد.",
+     "tasks": [
+      {
+       "id": "id5-1",
+       "en": "Set the colleague budget",
+       "ar": "حدد ميزانية الزملاء"
+      }
+     ]
+    },
+    {
+     "id": "id6",
+     "titleEn": "A host",
+     "titleAr": "مضيف",
+     "bodyEn": "Never arrive empty and never bring something that needs work from them: flowers that need a vase, food that needs the oven.",
+     "bodyAr": "لا تصل فارغ اليدين ولا تحمل شيئاً يحتاج جهداً منهم: زهور تحتاج مزهرية أو طعاماً يحتاج فرناً.",
+     "tasks": [
+      {
+       "id": "id6-1",
+       "en": "Keep a host gift idea ready",
+       "ar": "احفظ فكرة هدية مضيف"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "etiquette",
+   "titleEn": "Etiquette that actually matters",
+   "titleAr": "آداب تهم فعلاً",
+   "subtitleEn": "Four rules that decide whether a gift is received well, whatever it cost.",
+   "subtitleAr": "أربع قواعد تحدد إن كانت الهدية ستُستقبل جيداً مهما كلفت.",
+   "items": [
+    {
+     "id": "et1",
+     "titleEn": "Include the receipt, quietly",
+     "titleAr": "أرفق الإيصال بهدوء",
+     "bodyEn": "A gift with a gift receipt can be exchanged; one without becomes clutter. Put it in the bag, not in the card.",
+     "bodyAr": "الهدية بإيصال هدية قابلة للاستبدال، وبلا إيصال تصبح فوضى. ضعه في الكيس لا في البطاقة.",
+     "tasks": [
+      {
+       "id": "et1-1",
+       "en": "Ask for a gift receipt",
+       "ar": "اطلب إيصال هدية"
+      }
+     ]
+    },
+    {
+     "id": "et2",
+     "titleEn": "Match the occasion, not the person's wealth",
+     "titleAr": "ناسب المناسبة لا ثراء الشخص",
+     "bodyEn": "An expensive gift at a modest occasion embarrasses the giver and the receiver. The safe rule is to sit inside the range everyone else will spend.",
+     "bodyAr": "هدية غالية في مناسبة متواضعة تحرج المعطي والآخذ. القاعدة الآمنة أن تكون داخل نطاق ما سينفقه الآخرون.",
+     "tasks": [
+      {
+       "id": "et2-1",
+       "en": "Check the expected range",
+       "ar": "تحقق من النطاق المتوقع"
+      }
+     ]
+    },
+    {
+     "id": "et3",
+     "titleEn": "Handwrite the card",
+     "titleAr": "اكتب البطاقة بيدك",
+     "bodyEn": "Two sentences in your own hand outlast the object. It is the cheapest part of the gift and the part people keep.",
+     "bodyAr": "جملتان بخط يدك تبقى أطول من الشيء. أرخص جزء في الهدية وهو الذي يحتفظ به الناس.",
+     "tasks": [
+      {
+       "id": "et3-1",
+       "en": "Write the card before you wrap",
+       "ar": "اكتب البطاقة قبل التغليف"
+      }
+     ]
+    },
+    {
+     "id": "et4",
+     "titleEn": "Do not give a gift that creates work",
+     "titleAr": "لا تهدِ ما يخلق عملاً",
+     "bodyEn": "A pet, a large appliance, anything needing installation or upkeep. A gift that arrives with a chore is a burden with a ribbon.",
+     "bodyAr": "حيوان أو جهاز كبير أو أي شيء يحتاج تركيباً أو صيانة. الهدية التي تأتي بعمل عبء بشريط.",
+     "tasks": [
+      {
+       "id": "et4-1",
+       "en": "Check the gift needs nothing from them",
+       "ar": "تأكد أن الهدية لا تطلب جهداً"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
