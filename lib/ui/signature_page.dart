@@ -1,10 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import '../ui/record_editor.dart';
 import '../ui/widgets.dart';
+
+/// The label the app already uses for an occasion, from the spec's own choice
+/// field, so the comparison never invents a second name for it.
+String _occasionLabel(AppController c, String id) {
+  for (final f in c.spec.fields) {
+    if (f.id != 'occasion') continue;
+    for (final o in f.options) {
+      if (o.id == id) return o.label(c.arabic);
+    }
+  }
+  return id;
+}
 
 /// The year strip: twelve months, the occasions marked and the money each
 /// month takes, so the expensive month is visible in September.
@@ -31,6 +44,29 @@ class SignaturePage extends StatelessWidget {
     final maxMonth = perMonth.fold<num>(0, (a, b) => b > a ? b : a);
     final yearTotal = perMonth.fold<num>(0, (a, b) => a + b);
     final given = c.records.where((r) => c.isDone(r)).length;
+
+    // Planned against spent, by occasion: the one comparison a person makes
+    // alone, without a shared list. One pass over the year's records.
+    final plannedBy = <String, num>{};
+    final spentBy = <String, num>{};
+    var plannedTotal = 0.0;
+    for (final r in c.records) {
+      final dd = parseDate(r[c.spec.record.dateField]);
+      if (dd == null || dd.year != year) continue;
+      final occasion = '${r['occasion'] ?? ''}'.trim();
+      if (occasion.isEmpty) continue;
+      final planned = r['budget'];
+      if (planned is num && planned > 0) {
+        plannedBy[occasion] = (plannedBy[occasion] ?? 0) + planned;
+        plannedTotal += planned;
+      }
+      final spent = c.amountOf(r);
+      if (spent > 0) spentBy[occasion] = (spentBy[occasion] ?? 0) + spent;
+    }
+    final occasions = plannedBy.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final spentOnPlanned =
+        occasions.fold<num>(0, (a, e) => a + (spentBy[e.key] ?? 0));
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
@@ -75,6 +111,79 @@ class SignaturePage extends StatelessWidget {
                     size: 26,
                   ),
                 ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          SectionCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(s.t('plannedVsSpent'), style: theme.textTheme.labelLarge),
+                const SizedBox(height: 8),
+                if (occasions.isEmpty)
+                  Text(s.t('plannedNone'), style: theme.textTheme.bodyMedium)
+                else ...[
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Figure(
+                          value: formatAmount(plannedTotal, c.currency),
+                          label: s.t('planned'),
+                          size: 24,
+                        ),
+                      ),
+                      Expanded(
+                        child: Figure(
+                          value: formatAmount(spentOnPlanned, c.currency),
+                          label: s.t('spent'),
+                          size: 24,
+                        ),
+                      ),
+                      Expanded(
+                        child: Figure(
+                          value: (plannedTotal - spentOnPlanned) < 0
+                              ? bidiIsolated(
+                                  '-${formatAmount(spentOnPlanned - plannedTotal, c.currency)}')
+                              : formatAmount(plannedTotal - spentOnPlanned, c.currency),
+                          label: s.t('leftToSpend'),
+                          size: 24,
+                          color: plannedTotal - spentOnPlanned < 0 ? p.accent : p.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  for (final e in occasions.take(5))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(_occasionLabel(c, e.key),
+                                style: theme.textTheme.bodyMedium),
+                          ),
+                          Text(
+                            '${formatAmount(e.value, c.currency)} / '
+                            '${formatAmount(spentBy[e.key] ?? 0, c.currency)}',
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 4),
+                  // The sum, from the rows above it.
+                  Text(
+                    s.t('plannedReconcile', {
+                      'parts': occasions
+                          .take(3)
+                          .map((e) => formatAmount(e.value, c.currency))
+                          .join(' + '),
+                      'total': formatAmount(plannedTotal, c.currency),
+                    }),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
               ],
             ),
           ),
@@ -232,6 +341,7 @@ class PeoplePage extends StatelessWidget {
                   DateTime? next;
                   num budget = 0;
                   var bought = 0;
+                  var ideas = 0;
                   for (final r in rows) {
                     final d = parseDate(r[c.spec.record.dateField]);
                     if (d != null && !d.isBefore(start)) {
@@ -239,6 +349,7 @@ class PeoplePage extends StatelessWidget {
                     }
                     budget += c.amountOf(r);
                     if (r['bought'] == true) bought++;
+                    if ('${r['idea'] ?? ''}'.trim().isNotEmpty && !c.isDone(r)) ideas++;
                   }
                   final days = next?.difference(start).inDays;
                   return SectionCard(
@@ -326,6 +437,13 @@ class PeoplePage extends StatelessWidget {
                             }),
                             style: theme.textTheme.bodyMedium,
                           ),
+                          if (ideas > 0) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              s.tn('ideasCount', ideas),
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
                         ],
                       ),
                     ),

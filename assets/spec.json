@@ -97,6 +97,14 @@
    "labelAr": "الميزانية"
   },
   {
+   "id": "budget",
+   "type": "money",
+   "labelEn": "Planned",
+   "labelAr": "المخطط",
+   "hintEn": "What you meant to spend",
+   "hintAr": "ما نويت إنفاقه"
+  },
+  {
    "id": "date",
    "type": "date",
    "labelEn": "Date needed",
@@ -241,7 +249,17 @@
    "noDate": "No date",
    "tabRecords": "Gifts",
    "tabTools": "Budget",
-   "tabSettings": "Settings"
+   "tabSettings": "Settings",
+   "plannedVsSpent": "Planned against spent",
+   "planned": "Planned",
+   "spent": "Spent",
+   "leftToSpend": "Left to spend",
+   "plannedReconcile": "{parts} = {total} planned this year",
+   "plannedNone": "Set a planned amount on a gift and this compares it with what you actually spend.",
+   "ideasCount.one": "{n} idea",
+   "ideasCount.two": "{n} ideas",
+   "ideasCount.few": "{n} ideas",
+   "ideasCount.many": "{n} ideas"
   },
   "ar": {
    "intro1Title": "الفكرة التي خطرت في يونيو",
@@ -266,13 +284,24 @@
    "noDate": "بلا تاريخ",
    "tabRecords": "الهدايا",
    "tabTools": "الميزانية",
-   "tabSettings": "الإعدادات"
+   "tabSettings": "الإعدادات",
+   "plannedVsSpent": "المخطط مقابل المنفق",
+   "planned": "المخطط",
+   "spent": "المنفق",
+   "leftToSpend": "الباقي للإنفاق",
+   "plannedReconcile": "{parts} = {total} مخطط لهذا العام",
+   "plannedNone": "حدّد مبلغاً مخططاً لأي هدية وسيقارنه التطبيق بما تنفقه فعلاً.",
+   "ideasCount.one": "فكرة واحدة",
+   "ideasCount.two": "فكرتان",
+   "ideasCount.few": "{n} أفكار",
+   "ideasCount.many": "{n} فكرة"
   }
  },
  "nav": [
   "signature",
   "tools",
   "records",
+  "library",
   "settings"
  ],
  "signatureIcon": "chart",
@@ -281,6 +310,7 @@
    "person": "Mother",
    "occasion": "birthday",
    "idea": "Ceramic tea set",
+   "budget": 2500,
    "amount": 2500,
    "date": "2026-12-24",
    "bought": false,
@@ -289,28 +319,31 @@
   },
   {
    "person": "Sister",
-   "occasion": "birthday",
-   "idea": "Running shoes",
+   "occasion": "wedding",
+   "idea": "Running shoes and a card",
+   "budget": 2000,
    "amount": 3000,
-   "date": "2027-01-08",
+   "date": "2026-12-12",
    "bought": true,
    "given": false,
-   "note": "Size 38."
+   "note": "Size 38. Went over: the shoes were dearer than planned."
   },
   {
    "person": "Father",
-   "occasion": "birthday",
+   "occasion": "holiday",
    "idea": "Workshop lamp",
-   "amount": 1800,
-   "date": "2027-03-14",
-   "bought": false,
-   "given": false,
-   "note": ""
+   "budget": 1800,
+   "amount": 1600,
+   "date": "2026-11-20",
+   "bought": true,
+   "given": true,
+   "note": "Under budget, and he uses it."
   },
   {
    "person": "Mother",
    "occasion": "holiday",
    "idea": "Silk scarf",
+   "budget": 1200,
    "amount": 1200,
    "date": "2027-05-09",
    "bought": false,

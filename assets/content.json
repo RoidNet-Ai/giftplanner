@@ -535,6 +535,167 @@
      ]
     }
    ]
+  },
+  {
+   "id": "plan",
+   "titleEn": "A year's plan, in one sitting",
+   "titleAr": "خطة العام في جلسة واحدة",
+   "subtitleEn": "A number for the year, divided before December.",
+   "subtitleAr": "رقم للعام، مقسوم قبل ديسمبر.",
+   "items": [
+    {
+     "id": "p1",
+     "titleEn": "One number for the year",
+     "titleAr": "رقم واحد للعام",
+     "bodyEn": "Before you buy anything, decide what gifts may cost across twelve months and write it down. Every later decision is then against a number rather than a feeling, which is the whole difference between a plan and a January surprise.",
+     "bodyAr": "قبل أن تشتري شيئاً، قرّر كم يجوز أن تكلف الهدايا في اثني عشر شهراً واكتبه. عندئذٍ يكون كل قرار لاحق مقابل رقم لا مقابل شعور، وهذا هو الفرق كله بين خطة ومفاجأة في يناير.",
+     "tasks": [
+      {
+       "id": "p1t1",
+       "en": "Write the yearly number",
+       "ar": "اكتب رقم السنة"
+      },
+      {
+       "id": "p1t2",
+       "en": "Divide it by the occasions you already know",
+       "ar": "اقسمه على المناسبات التي تعرفها"
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "titleEn": "Divide by occasion, not by month",
+     "titleAr": "اقسم بالمناسبة لا بالشهر",
+     "bodyEn": "Gift money does not spread evenly: it clusters in three or four occasions. Give those the money first and leave the quiet months alone, instead of pretending every month costs the same.",
+     "bodyAr": "مال الهدايا لا يتوزع بالتساوي: يتجمع في ثلاث أو أربع مناسبات. أعطِ تلك المناسبات المال أولاً واترك الأشهر الهادئة، بدل أن تفترض أن كل شهر يكلف الشيء نفسه.",
+     "tasks": [
+      {
+       "id": "p2t1",
+       "en": "Name the three expensive occasions",
+       "ar": "سمِّ المناسبات الثلاث المكلفة"
+      },
+      {
+       "id": "p2t2",
+       "en": "Give each one an amount",
+       "ar": "حدّد لكل واحدة مبلغاً"
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "titleEn": "Keep a floor for the ones you forgot",
+     "titleAr": "احفظ مبلغاً لمن نسيتهم",
+     "bodyEn": "The teacher, the doorman, the colleague who is leaving: small gifts nobody plans for. A small reserve for them is cheaper than the guilt purchase the day before.",
+     "bodyAr": "المعلم والبواب والزميل الذي يرحل: هدايا صغيرة لا يخطط لها أحد. مبلغ احتياطي صغير لها أرخص من شراء بدافع الذنب في اليوم السابق.",
+     "tasks": [
+      {
+       "id": "p3t1",
+       "en": "Set the reserve amount",
+       "ar": "حدّد مبلغ الاحتياط"
+      },
+      {
+       "id": "p3t2",
+       "en": "List who it is for",
+       "ar": "اكتب لمن هو"
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "titleEn": "Plan the big three first",
+     "titleAr": "خطط للثلاثة الكبار أولاً",
+     "bodyEn": "A wedding, the December season and one milestone birthday usually take most of the year. Price them first, because what is left afterwards is what the rest of the year can spend.",
+     "bodyAr": "زفاف وموسم ديسمبر وعيد ميلاد مفصلي عادةً يأخذون معظم العام. سعّرها أولاً، لأن ما يتبقى بعدها هو ما يمكن أن ينفقه بقية العام.",
+     "tasks": [
+      {
+       "id": "p4t1",
+       "en": "Put the three in the calendar",
+       "ar": "ضع الثلاثة في التقويم"
+      },
+      {
+       "en": "Estimate each before shopping",
+       "ar": "قدّر كل واحد قبل الشراء",
+       "id": "p4t2"
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "titleEn": "A ceiling per person",
+     "titleAr": "سقف لكل شخص",
+     "bodyEn": "Decide the most you will spend on each person before you enter a shop. A ceiling set at home is a decision; a ceiling set in the shop is a negotiation with a price tag.",
+     "bodyAr": "حدّد أقصى ما ستنفقه على كل شخص قبل أن تدخل المتجر. السقف الذي تحدده في البيت قرار، والذي تحدده في المتجر مفاوضة مع بطاقة سعر.",
+     "tasks": [
+      {
+       "id": "p5t1",
+       "en": "Write the ceiling per person",
+       "ar": "اكتب السقف لكل شخص"
+      },
+      {
+       "id": "p5t2",
+       "en": "Keep it when the shop disagrees",
+       "ar": "التزم به حين يخالفك المتجر"
+      }
+     ]
+    },
+    {
+     "id": "p6",
+     "titleEn": "Ideas before shopping",
+     "titleAr": "الأفكار قبل التسوق",
+     "bodyEn": "Three ideas per person, written before you open any store. The first idea is usually the expensive one, and having two more is what stops the first from winning by default.",
+     "bodyAr": "ثلاث أفكار لكل شخص، مكتوبة قبل أن تفتح أي متجر. الفكرة الأولى عادةً هي الغالية، ووجود فكرتين أخريين هو ما يمنع الأولى من الفوز تلقائياً.",
+     "tasks": [
+      {
+       "id": "p6t1",
+       "en": "Add three ideas for the next person",
+       "ar": "أضف ثلاث أفكار للشخص القادم"
+      },
+      {
+       "id": "p6t2",
+       "en": "Mark the one you would defend",
+       "ar": "علّم الفكرة التي ستدافع عنها"
+      }
+     ]
+    },
+    {
+     "id": "p7",
+     "titleEn": "Review in September",
+     "titleAr": "راجع في سبتمبر",
+     "bodyEn": "A mid-year check takes ten minutes: what is left, what is coming, and which ceiling you already broke. Finding that in September leaves time to correct it; finding it in December does not.",
+     "bodyAr": "مراجعة منتصف العام تستغرق عشر دقائق: ما بقي، وما هو قادم، وأي سقف تجاوزته فعلاً. اكتشاف ذلك في سبتمبر يترك وقتاً لتصحيحه، واكتشافه في ديسمبر لا يترك.",
+     "tasks": [
+      {
+       "id": "p7t1",
+       "en": "Check planned against spent",
+       "ar": "قارن المخطط بالمنفق"
+      },
+      {
+       "id": "p7t2",
+       "en": "Move money to the months that need it",
+       "ar": "انقل المال إلى الأشهر التي تحتاجه"
+      }
+     ]
+    },
+    {
+     "id": "p8",
+     "titleEn": "Overspend comes from next month, not next year",
+     "titleAr": "التجاوز من الشهر القادم لا من العام القادم",
+     "bodyEn": "When a gift costs more than planned, take the difference from the next occasion rather than promising to be better next year. The year stays honest and the total stays real.",
+     "bodyAr": "حين تكلف هدية أكثر من المخطط، خذ الفرق من المناسبة التالية بدل أن تعد بأن تكون أفضل العام القادم. يبقى العام صادقاً ويبقى المجموع حقيقياً.",
+     "tasks": [
+      {
+       "id": "p8t1",
+       "en": "Take the difference from the next occasion",
+       "ar": "خذ الفرق من المناسبة التالية"
+      },
+      {
+       "id": "p8t2",
+       "en": "Note why it went over",
+       "ar": "دوّن سبب التجاوز"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
