@@ -1,0 +1,92 @@
+# Store copy: Gift Budget Planner
+
+Copy is final for both stores. Nothing here is uploaded: the repo only holds the
+text. Every block is generated from the app's own spec, so it cannot drift from
+what the app says.
+
+## Google Play
+
+### Title (limit 30)
+
+    EN  Gift Budget Planner
+    AR  مخطط ميزانية الهدايا
+
+### Short description (limit 80)
+
+    EN  Who, what, when, and what the whole year of gifts costs.
+    AR  لمن وماذا ومتى وكم تكلف هدايا العام كله.
+
+### Full description (limit 4000)
+
+English:
+
+Every gift in one list, by person and occasion: the idea, the budget, the date, whether it was bought and whether it was given, so December is not a surprise and nobody gets the same present twice.
+
+The year totals as one figure, which is the number people avoid looking at and the reason a gift budget usually fails quietly.
+
+Each person carries their own line, so the question "what did I spend on them" has an answer rather than a guess, and next year starts from what actually happened.
+
+Three calculators cover the arithmetic: the year's total, what is left of a budget, and the cost per person when a list has to fit a number.
+
+Offline, no account, English and Arabic. It holds fifteen records as it stands; the one-time Pro unlock removes the ads and lifts that limit.
+
+Arabic:
+
+كل هدية في قائمة واحدة، بالشخص والمناسبة: الفكرة والميزانية والتاريخ وهل اشتُريت وهل أُهديت، فلا يكون ديسمبر مفاجأة ولا يستلم أحد الهدية نفسها مرتين.
+
+يُجمع العام في رقم واحد، وهو الرقم الذي يتجنب الناس النظر إليه، وسبب فشل ميزانية الهدايا بهدوء.
+
+لكل شخص سطره، فيكون لسؤال «كم أنفقت عليه» جواب لا تخمين، ويبدأ العام القادم مما حدث فعلاً.
+
+ثلاث حاسبات تغطي الحساب: مجموع العام، وما بقي من ميزانية، وتكلفة الشخص عندما يجب أن تناسب القائمة رقماً.
+
+يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ خمسة عشر سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
+
+## App Store
+
+### Name (limit 30)
+
+    EN  Gift Budget Planner
+    AR  مخطط ميزانية الهدايا
+
+### Subtitle (limit 30)
+
+    EN  Who, what, when, and cost
+    AR  لمن وماذا وكم
+
+### Keywords (limit 100 characters, comma separated, no spaces after commas)
+
+    EN  gifts,budget,occasions,birthdays,christmas,wedding,present ideas,spending,offline
+    AR  هدايا,ميزانية,مناسبات,أعياد ميلاد,زواج,أفكار هدايا,مصروف,دون,إنترنت
+
+### Description
+
+The App Store description is the Google Play full description
+above, in the same two blocks. No separate text is kept, so the two stores
+cannot drift.
+
+## Links both stores require on the listing
+
+Both pages answer 200 and are written in Arabic; the English listing links
+the same page.
+
+    EN  Privacy policy: https://roidnet.com/links/app-privacy.html
+Terms of use: https://roidnet.com/links/app-terms.html
+
+    AR  سياسة الخصوصية: https://roidnet.com/links/app-privacy.html
+شروط الاستخدام: https://roidnet.com/links/app-terms.html
+
+## Declarations on the store page
+
+- Contains ads: yes, one banner. It is non-personalised only: the request is
+  built from a single constant in the app and a check fails the build if it
+  ever asks for a personalised one. No tracking permission, no ATT prompt.
+- In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It
+  removes the ads and lifts the free limit of 15 records.
+- No account, no sign-in, no server, no analytics. Works offline.
+
+## What this copy does not claim
+
+- No shopping and no price comparison: it plans the spend, it does not make the purchase.
+- No reminders sent to other people and no shared list.
+- No gift suggestions generated for you; the ideas are yours.
