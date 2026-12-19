@@ -159,14 +159,31 @@ class SignaturePage extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: 4),
                       child: Row(
                         children: [
+                          // Two amounts and a label on one line: at 320 dp in
+                          // Arabic the label and the pair together are wider
+                          // than the card, so each side gives way instead of
+                          // the row running off it. The amounts keep the
+                          // larger share.
                           Expanded(
-                            child: Text(_occasionLabel(c, e.key),
-                                style: theme.textTheme.bodyMedium),
+                            flex: 2,
+                            child: Text(
+                              _occasionLabel(c, e.key),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodyMedium,
+                            ),
                           ),
-                          Text(
-                            '${formatAmount(e.value, c.currency)} / '
-                            '${formatAmount(spentBy[e.key] ?? 0, c.currency)}',
-                            style: theme.textTheme.bodyMedium,
+                          const SizedBox(width: 8),
+                          Flexible(
+                            flex: 3,
+                            child: Text(
+                              '${formatAmount(e.value, c.currency)} / '
+                              '${formatAmount(spentBy[e.key] ?? 0, c.currency)}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.end,
+                              style: theme.textTheme.bodyMedium,
+                            ),
                           ),
                         ],
                       ),
