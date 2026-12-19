@@ -337,7 +337,7 @@
    "date": "2026-11-20",
    "bought": true,
    "given": true,
-   "note": "Under budget, and he uses it."
+   "note": "Under budget."
   },
   {
    "person": "Mother",
@@ -380,5 +380,99 @@
    "No gift suggestions generated for you; the ideas are yours."
   ]
  },
- "descriptionAr": "قائمة هدايا بالشخص والمناسبة: الفكرة والميزانية والتاريخ وهل اشتُريت وهل أُهديت، ومجموع العام كله في رقم واحد."
+ "descriptionAr": "قائمة هدايا بالشخص والمناسبة: الفكرة والميزانية والتاريخ وهل اشتُريت وهل أُهديت، ومجموع العام كله في رقم واحد.",
+ "exampleI18n": {
+  "en": [
+   {
+    "person": "Mother",
+    "occasion": "birthday",
+    "idea": "Ceramic tea set",
+    "budget": 2500,
+    "amount": 2500,
+    "date": "2026-12-24",
+    "bought": false,
+    "given": false,
+    "note": "The one from the market in Kadıköy."
+   },
+   {
+    "person": "Sister",
+    "occasion": "wedding",
+    "idea": "Running shoes and a card",
+    "budget": 2000,
+    "amount": 3000,
+    "date": "2026-12-12",
+    "bought": true,
+    "given": false,
+    "note": "Size 38. Went over: the shoes were dearer than planned."
+   },
+   {
+    "person": "Father",
+    "occasion": "holiday",
+    "idea": "Workshop lamp",
+    "budget": 1800,
+    "amount": 1600,
+    "date": "2026-11-20",
+    "bought": true,
+    "given": true,
+    "note": "Under budget."
+   },
+   {
+    "person": "Mother",
+    "occasion": "holiday",
+    "idea": "Silk scarf",
+    "budget": 1200,
+    "amount": 1200,
+    "date": "2027-05-09",
+    "bought": false,
+    "given": false,
+    "note": ""
+   }
+  ],
+  "ar": [
+   {
+    "person": "أمي",
+    "occasion": "birthday",
+    "idea": "طقم شاي خزفي",
+    "budget": 2500,
+    "amount": 2500,
+    "date": "2026-12-24",
+    "bought": false,
+    "given": false,
+    "note": "القطعة نفسها من سوق قاضي كوي."
+   },
+   {
+    "person": "أختي",
+    "occasion": "wedding",
+    "idea": "حذاء للجري وبطاقة",
+    "budget": 2000,
+    "amount": 3000,
+    "date": "2026-12-12",
+    "bought": true,
+    "given": false,
+    "note": "مقاس 38. تجاوزت الميزانية: السعر أعلى من المخطط."
+   },
+   {
+    "person": "أبي",
+    "occasion": "holiday",
+    "idea": "مصباح للورشة",
+    "budget": 1800,
+    "amount": 1600,
+    "date": "2026-11-20",
+    "bought": true,
+    "given": true,
+    "note": "دون الميزانية."
+   },
+   {
+    "person": "أمي",
+    "occasion": "holiday",
+    "idea": "وشاح حريري",
+    "budget": 1200,
+    "amount": 1200,
+    "date": "2027-05-09",
+    "bought": false,
+    "given": false,
+    "note": ""
+   }
+  ]
+ }
 }
