@@ -1,8 +1,8 @@
-# Gift Planner: Occasions & Budget
+# Gift Budget Planner
 
 A gift list by person and occasion: the idea, the budget, the date, whether it was bought and whether it was given, with the whole year's spending in one total.
 
-مخطط الهدايا: المناسبات والميزانية
+مخطط ميزانية الهدايا
 
 ## What it is
 

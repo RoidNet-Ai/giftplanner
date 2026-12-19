@@ -64,7 +64,7 @@ class AdConfig {
   /// nowhere else. The stores' data forms declare Tracking: No, and a
   /// personalized request would make that declaration false, so a screen
   /// that asks for an ad passes this and never builds its own AdRequest.
-  static const AdRequest nonPersonalizedRequest =
+  static const AdRequest nonPersonalized =
       AdRequest(nonPersonalizedAds: true);
 }
 

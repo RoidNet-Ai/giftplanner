@@ -1,8 +1,8 @@
 {
  "id": "giftplanner",
  "package": "com.roidnet.giftplanner",
- "nameEn": "Gift Planner: Occasions & Budget",
- "nameAr": "مخطط الهدايا: المناسبات والميزانية",
+ "nameEn": "Gift Budget Planner",
+ "nameAr": "مخطط ميزانية الهدايا",
  "taglineEn": "Who, what, when, and what it costs",
  "taglineAr": "لمن وماذا ومتى وكم يكلف",
  "descriptionEn": "A gift list by person and occasion: the idea, the budget, the date, whether it was bought and whether it was given, with the whole year's spending in one total.",
@@ -317,5 +317,35 @@
    "given": false,
    "note": ""
   }
- ]
+ ],
+ "listing": {
+  "titleEn": "Gift Budget Planner",
+  "titleAr": "مخطط ميزانية الهدايا",
+  "subtitleEn": "Who, what, when, and cost",
+  "subtitleAr": "لمن وماذا وكم",
+  "shortEn": "Who, what, when, and what the whole year of gifts costs.",
+  "shortAr": "لمن وماذا ومتى وكم تكلف هدايا العام كله.",
+  "keywordsEn": "gifts,budget,occasions,birthdays,christmas,wedding,present ideas,spending,offline",
+  "keywordsAr": "هدايا,ميزانية,مناسبات,أعياد ميلاد,زواج,أفكار هدايا,مصروف,دون,إنترنت",
+  "bodyEn": [
+   "Every gift in one list, by person and occasion: the idea, the budget, the date, whether it was bought and whether it was given, so December is not a surprise and nobody gets the same present twice.",
+   "The year totals as one figure, which is the number people avoid looking at and the reason a gift budget usually fails quietly.",
+   "Each person carries their own line, so the question \"what did I spend on them\" has an answer rather than a guess, and next year starts from what actually happened.",
+   "Three calculators cover the arithmetic: the year's total, what is left of a budget, and the cost per person when a list has to fit a number.",
+   "Offline, no account, English and Arabic. It holds fifteen records as it stands; the one-time Pro unlock removes the ads and lifts that limit."
+  ],
+  "bodyAr": [
+   "كل هدية في قائمة واحدة، بالشخص والمناسبة: الفكرة والميزانية والتاريخ وهل اشتُريت وهل أُهديت، فلا يكون ديسمبر مفاجأة ولا يستلم أحد الهدية نفسها مرتين.",
+   "يُجمع العام في رقم واحد، وهو الرقم الذي يتجنب الناس النظر إليه، وسبب فشل ميزانية الهدايا بهدوء.",
+   "لكل شخص سطره، فيكون لسؤال «كم أنفقت عليه» جواب لا تخمين، ويبدأ العام القادم مما حدث فعلاً.",
+   "ثلاث حاسبات تغطي الحساب: مجموع العام، وما بقي من ميزانية، وتكلفة الشخص عندما يجب أن تناسب القائمة رقماً.",
+   "يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ خمسة عشر سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد."
+  ],
+  "notClaim": [
+   "No shopping and no price comparison: it plans the spend, it does not make the purchase.",
+   "No reminders sent to other people and no shared list.",
+   "No gift suggestions generated for you; the ideas are yours."
+  ]
+ },
+ "descriptionAr": "قائمة هدايا بالشخص والمناسبة: الفكرة والميزانية والتاريخ وهل اشتُريت وهل أُهديت، ومجموع العام كله في رقم واحد."
 }

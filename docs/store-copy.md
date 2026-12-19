@@ -61,28 +61,27 @@ Arabic:
 
 ### Description
 
-The App Store description is the Google Play full description
-above, in the same two blocks. No separate text is kept, so the two stores
-cannot drift.
+The App Store description is the Google Play full description above, in the same
+two blocks. No separate text is kept, so the two stores cannot drift.
 
 ## Links both stores require on the listing
 
-Both pages answer 200 and are written in Arabic; the English listing links
-the same page.
+Both pages answer 200 and are written in Arabic; the English listing links the
+same page.
 
     EN  Privacy policy: https://roidnet.com/links/app-privacy.html
-Terms of use: https://roidnet.com/links/app-terms.html
+        Terms of use: https://roidnet.com/links/app-terms.html
 
     AR  سياسة الخصوصية: https://roidnet.com/links/app-privacy.html
-شروط الاستخدام: https://roidnet.com/links/app-terms.html
+        شروط الاستخدام: https://roidnet.com/links/app-terms.html
 
 ## Declarations on the store page
 
 - Contains ads: yes, one banner. It is non-personalised only: the request is
-  built from a single constant in the app and a check fails the build if it
-  ever asks for a personalised one. No tracking permission, no ATT prompt.
-- In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It
-  removes the ads and lifts the free limit of 15 records.
+  built from a single constant in the app and a check fails the build if it ever
+  asks for a personalised one. No tracking permission, no ATT prompt.
+- In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
+  the ads and lifts the free limit of 15 records.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim
