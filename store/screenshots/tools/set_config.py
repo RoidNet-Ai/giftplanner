@@ -23,7 +23,7 @@ APP = {
     "motif": "checklist",
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "efd810dbb020b7e907e7c26a12bcbba9ee3567dc",
+    "captures_commit": "5174aae14aa5a31fb1dca09cce44a945c6753a0f",
     "phone_bottom": True,
 }
 
@@ -34,7 +34,7 @@ APPLE = [
     ("home", (0, 0),
      "The year's gifts, and what they add up to",
      "هدايا العام كلها في رقم واحد",
-     None, (2250, 2182)),
+     None, (2251, 2182)),
     # One card per person: what is bought, what is still to buy, when it is due.
     ("people", (0, 0),
      "One card per person: bought, to buy, and when",
@@ -62,28 +62,30 @@ PLAY = [
     ("people", (0, 0),
      "One card per person, and what's due next",
      "بطاقة لكل شخص، وما موعده القادم",
-     None, (1883, 1883)),
+     None, (1884, 1884)),
     # The gift, open: for, what, when, and what it costs. The window ends
     # before the bought and given switches, so the caption does not mention them.
     ("entry", (0, 0),
      "Who it's for, what it is, and what it costs",
      "لمن، وما هي، وكم تكلف",
-     None, (1678, 1683)),
+     None, (1679, 1684)),
     # The budget chapter with its first rule open.
     ("chapter", (0, 0),
      "A budget without misery, one rule at a time",
      "ميزانية بلا تعاسة، قاعدة بعد قاعدة",
-     None, (1826, 1826)),
+     None, (1827, 1759)),
     # The guide, and the progress through it.
     ("library", (0, 0),
      "Forty items, and how far you've got",
      "أربعون بنداً، وما أنجزته منها",
-     None, (1766, 1704)),
+     None, (1767, 1705)),
     # The list itself, with the filters and the year's total.
     ("records", (0, 0),
-     "Every gift, with the year's total",
-     "كل هدية، وإجمالي العام",
-     None, (1900, 1900)),
+     # No gift row reaches this window: the first row starts below it in both
+     # languages, so the caption counts what the frame shows.
+     "Eleven gifts, and the year's total",
+     "أحد عشر هدية، وإجمالي العام",
+     None, (1623, 1500)),
 ]
 
 SEARCH = {}
