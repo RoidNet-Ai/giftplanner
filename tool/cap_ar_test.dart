@@ -29,13 +29,6 @@ Future<void> _loadFonts() async {
       'assets/fonts/noto/NotoSans-Regular.ttf',
       'assets/fonts/noto/NotoSans-Bold.ttf',
     ],
-    // Icons come from the SDK, when the SDK is where this box keeps it. A
-    // missing icon font draws boxes in the frame; it does not fail the render.
-    'MaterialIcons': [
-      if (root != null && root.isNotEmpty)
-        '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-      '/tmp/sdk/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-    ],
   };
   for (final entry in fonts.entries) {
     final loader = FontLoader(entry.key);
@@ -48,6 +41,19 @@ Future<void> _loadFonts() async {
     }
     if (loaded > 0) await loader.load();
   }
+  // MaterialIcons comes from the SDK that is running this test, and it is not
+  // optional. A frame drawn without it shows an empty box wherever the app shows
+  // an icon, and the render still passes, so a capture that quietly ships boxes
+  // looks exactly like one that worked. A missing font is an error, not a skip.
+  final icons = root == null || root.isEmpty
+      ? null
+      : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (icons == null || !icons.existsSync()) {
+    throw StateError('MaterialIcons font not found under FLUTTER_ROOT: $root');
+  }
+  final iconLoader = FontLoader('MaterialIcons')
+    ..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));
+  await iconLoader.load();
 }
 
 void main() {
