@@ -16,6 +16,7 @@ String _occasionLabel(AppController c, String id) {
       if (o.id == id) return o.label(c.arabic);
     }
   }
+  if (id.isEmpty) return c.strings.t('occasionUnset');
   return id;
 }
 
@@ -47,26 +48,41 @@ class SignaturePage extends StatelessWidget {
 
     // Planned against spent, by occasion: the one comparison a person makes
     // alone, without a shared list. One pass over the year's records.
+    // Every record in the year lands in a bucket. A record with no occasion
+    // used to be skipped, which made its plan and its spend vanish from a card
+    // that claims to total the year, and a record with spend but no plan used
+    // to sit outside the spent figure while the strip above counted it.
     final plannedBy = <String, num>{};
     final spentBy = <String, num>{};
     var plannedTotal = 0.0;
+    var spentTotal = 0.0;
     for (final r in c.records) {
       final dd = parseDate(r[c.spec.record.dateField]);
       if (dd == null || dd.year != year) continue;
       final occasion = '${r['occasion'] ?? ''}'.trim();
-      if (occasion.isEmpty) continue;
       final planned = r['budget'];
       if (planned is num && planned > 0) {
         plannedBy[occasion] = (plannedBy[occasion] ?? 0) + planned;
         plannedTotal += planned;
       }
       final spent = c.amountOf(r);
-      if (spent > 0) spentBy[occasion] = (spentBy[occasion] ?? 0) + spent;
+      if (spent > 0) {
+        spentBy[occasion] = (spentBy[occasion] ?? 0) + spent;
+        spentTotal += spent;
+      }
     }
-    final occasions = plannedBy.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    final spentOnPlanned =
-        occasions.fold<num>(0, (a, e) => a + (spentBy[e.key] ?? 0));
+    final occasions = (<String>{...plannedBy.keys, ...spentBy.keys})
+        .map((k) => MapEntry(k, plannedBy[k] ?? 0))
+        .toList()
+      ..sort((a, b) {
+        final byPlan = b.value.compareTo(a.value);
+        return byPlan != 0
+            ? byPlan
+            : (spentBy[b.key] ?? 0).compareTo(spentBy[a.key] ?? 0);
+      });
+    // The card's Spent is the same quantity as the strip's: every record in
+    // the year, whatever its occasion.
+    final spentOnPlanned = spentTotal;
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
@@ -191,13 +207,12 @@ class SignaturePage extends StatelessWidget {
                   const SizedBox(height: 4),
                   // The sum, from the rows above it.
                   Text(
-                    s.t('plannedReconcile', {
-                      'parts': occasions
-                          .take(3)
-                          .map((e) => formatAmount(e.value, c.currency))
-                          .join(' + '),
-                      'total': formatAmount(plannedTotal, c.currency),
-                    }),
+                    // A count, not three named terms. Three of seven could
+                    // never add up to the total, and a line that asserts a sum
+                    // its own terms do not make is worse than no line.
+                    s
+                        .tn('plannedAcross', occasions.length)
+                        .replaceAll('{total}', formatAmount(plannedTotal, c.currency)),
                     style: theme.textTheme.bodySmall,
                   ),
                 ],
