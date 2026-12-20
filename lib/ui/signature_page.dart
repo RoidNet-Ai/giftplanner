@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app.dart';
 import '../core/l10n.dart';
 import '../core/theme.dart';
+import '../core/year_summary.dart';
 import '../data/store.dart';
 import '../ui/record_editor.dart';
 import '../ui/widgets.dart';
@@ -44,7 +45,14 @@ class SignaturePage extends StatelessWidget {
     }
     final maxMonth = perMonth.fold<num>(0, (a, b) => b > a ? b : a);
     final yearTotal = perMonth.fold<num>(0, (a, b) => a + b);
-    final given = c.records.where((r) => c.isDone(r)).length;
+    // The same year the figure beside it counts: a gift given in another year
+    // belongs to that year's strip, not this one's.
+    final given = givenInYear(
+      c.records,
+      year: year,
+      dateField: c.spec.record.dateField,
+      doneField: c.spec.record.doneField,
+    );
 
     // Planned against spent, by occasion: the one comparison a person makes
     // alone, without a shared list. One pass over the year's records.

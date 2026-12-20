@@ -60,3 +60,24 @@ YearSummary yearSummary(
   );
 }
 
+
+/// How many of one year's records are marked given. The strip prints this next
+/// to the year's spend, so it counts the same population: the records dated in
+/// that year. Counting every gift ever given put a second, wider population in
+/// a card whose other figures are all this year's, and the two numbers then
+/// answered different questions without saying so.
+int givenInYear(
+  List<Map<String, dynamic>> records, {
+  required int year,
+  required String dateField,
+  required String doneField,
+}) {
+  if (doneField.isEmpty) return 0;
+  var count = 0;
+  for (final r in records) {
+    final d = parseDate(r[dateField]);
+    if (d == null || d.year != year) continue;
+    if (r[doneField] == true) count++;
+  }
+  return count;
+}
