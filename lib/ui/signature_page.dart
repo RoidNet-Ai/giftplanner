@@ -60,13 +60,17 @@ class SignaturePage extends StatelessWidget {
       final dd = parseDate(r[c.spec.record.dateField]);
       if (dd == null || dd.year != year) continue;
       final occasion = '${r['occasion'] ?? ''}'.trim();
+      // A sign does not decide whether a record counts. A refund entered as a
+      // negative amount is money the year did not keep, and the strip above
+      // already subtracts it; dropping it here made the two spent figures on
+      // this screen disagree again, for a record the seed does not contain.
       final planned = r['budget'];
-      if (planned is num && planned > 0) {
+      if (planned is num && planned != 0) {
         plannedBy[occasion] = (plannedBy[occasion] ?? 0) + planned;
         plannedTotal += planned;
       }
       final spent = c.amountOf(r);
-      if (spent > 0) {
+      if (spent != 0) {
         spentBy[occasion] = (spentBy[occasion] ?? 0) + spent;
         spentTotal += spent;
       }
@@ -242,9 +246,17 @@ class SignaturePage extends StatelessWidget {
                             ),
                             const SizedBox(height: 2),
                             Container(
-                              height: maxMonth == 0
+                              // A month can net below zero when a refund is
+                              // recorded. The bar has no height for a negative
+                              // amount and Flutter refuses a negative box, so a
+                              // month below zero draws at the floor instead.
+                              height: maxMonth <= 0
                                   ? 4
-                                  : 6 + (perMonth[m] / maxMonth) * 88,
+                                  : 6 +
+                                      (perMonth[m] / maxMonth)
+                                              .clamp(0.0, 1.0)
+                                              .toDouble() *
+                                          88,
                               decoration: BoxDecoration(
                                 color: counts[m] == 0 ? p.cardDeep : p.primary,
                                 borderRadius: BorderRadius.circular(5),

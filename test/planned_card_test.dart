@@ -9,10 +9,11 @@ import 'package:giftplanner/data/store.dart';
 
 /// The planned-against-spent card has to reconcile with itself: Planned and
 /// Spent are the sum of the rows under them, left is Planned minus Spent, and
-/// Spent is the same quantity as the year strip's figure. Three ways it did not:
+/// Spent is the same quantity as the year strip's figure. Four ways it did not:
 /// a sum line naming three of seven occasions against the total of all seven, a
-/// Spent that counted only occasions carrying a plan, and records with no
-/// occasion dropped from a card that claims to total the year.
+/// Spent that counted only occasions carrying a plan, records with no occasion
+/// dropped from a card that claims to total the year, and a refund entered as a
+/// negative amount subtracted by the strip and ignored by the card.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -26,6 +27,9 @@ void main() {
       {'person': 'Faisal', 'occasion': '', 'amount': 0, 'budget': 50, 'date': '$year-03-01'},
       // spend with no plan - used to sit outside the spent figure
       {'person': 'Noura', 'occasion': 'wedding', 'amount': 40, 'budget': 0, 'date': '$year-04-02'},
+      // a refund typed as a negative amount: the strip above subtracts it, so a
+      // card that skips it disagrees with the strip by exactly that amount
+      {'person': 'Sami', 'occasion': 'birthday', 'amount': -20, 'budget': 0, 'date': '$year-05-04'},
     ];
     SharedPreferences.setMockInitialValues({
       'language': 'en',
@@ -40,13 +44,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     final planned = formatAmount(150, c.currency);
-    final spent = formatAmount(100, c.currency);
-    final left = formatAmount(50, c.currency);
+    final spent = formatAmount(80, c.currency);
+    final left = formatAmount(70, c.currency);
 
     expect(find.text(planned), findsWidgets,
         reason: 'Planned is not the sum of the rows: expected $planned');
-    expect(find.text(spent), findsWidgets,
-        reason: 'Spent is not the year strip figure: expected $spent');
+    expect(find.text(spent), findsNWidgets(2),
+        reason: 'the strip and the card must show one spent figure, $spent');
     expect(find.text(left), findsWidgets,
         reason: 'left is not Planned minus Spent: expected $left');
 
