@@ -5,7 +5,7 @@
    "titleEn": "Start with the calendar",
    "titleAr": "ابدأ بالتقويم",
    "subtitleEn": "Most gifts are forgotten, not unbought.",
-   "subtitleAr": "معظم الهدايا تُنسى لا تُشترى.",
+   "subtitleAr": "معظم الهدايا تُنسى، لا أن أحداً يقرر عدم شرائها.",
    "items": [
     {
      "id": "a1",
@@ -45,7 +45,7 @@
      "titleEn": "Note what they actually like",
      "titleAr": "دوّن ما يحبونه فعلاً",
      "bodyEn": "The book they mentioned in March, the coffee they always order. A note taken at the time is a better gift than a guess in December.",
-     "bodyAr": "الكتاب الذي ذكروه في مارس والقهوة التي يطلبونها دائماً. الملاحظة الملتقطة في وقتها هدية أفضل من تخمين في ديسمبر.",
+     "bodyAr": "الكتاب الذي ذكروه في مارس والقهوة التي يطلبونها دائماً. الملاحظة المكتوبة في وقتها هدية أفضل من تخمين في ديسمبر.",
      "tasks": [
       {
        "id": "a3t1",
@@ -59,7 +59,7 @@
      "titleEn": "Set a reminder two weeks out",
      "titleAr": "اضبط تذكيراً قبل أسبوعين",
      "bodyEn": "Two weeks is enough to order something that needs shipping and too late to panic-buy something expensive.",
-     "bodyAr": "أسبوعان يكفيان لطلب شيء يحتاج شحناً وأكثر من اللازم لشراء شيء غالٍ في ذعر.",
+     "bodyAr": "أسبوعان يكفيان لطلب شيء يحتاج شحناً، ومتأخران جداً لشراء شيء غالٍ في لحظة ذعر.",
      "tasks": [
       {
        "id": "a4t1",
@@ -115,7 +115,7 @@
      "titleEn": "Keep a small buffer for surprises",
      "titleAr": "احفظ هامشاً للمفاجآت",
      "bodyEn": "A colleague's leaving gift, a new baby, a wedding you learn about in June. A tenth of the budget as a buffer covers them without guilt.",
-     "bodyAr": "هدية زميل مسافر ومولود جديد وعرس تعرفه في يونيو. عشر الميزانية كهامش يغطيها بلا ذنب.",
+     "bodyAr": "هدية زميل مغادر ومولود جديد وعرس تعرفه في يونيو. عشر الميزانية كهامش يغطيها بلا ذنب.",
      "tasks": [
       {
        "id": "b3t1",
@@ -129,7 +129,7 @@
      "titleEn": "Check the total before you shop",
      "titleAr": "راجع الإجمالي قبل الشراء",
      "bodyEn": "One look at the running total stops the fourth gift in a week from feeling free. It is the same discipline as any other budget.",
-     "bodyAr": "نظرة على الإجمالي الجاري تمنع الهدية الرابعة في أسبوع من الشعور بأنها مجانية. الانضباط نفسه في أي ميزانية.",
+     "bodyAr": "نظرة على الإجمالي الجاري تمنع الهدية الرابعة في أسبوع من الشعور بأنها مجانية. وهو الانضباط نفسه في أي ميزانية.",
      "tasks": [
       {
        "id": "b4t1",
@@ -166,7 +166,7 @@
      "titleEn": "Give an experience when the house is full",
      "titleAr": "أهدِ تجربة حين يكون البيت ممتلئاً",
      "bodyEn": "A meal, a class, a day out. For someone with too much stuff, an experience is the considerate choice and it is easy to book.",
-     "bodyAr": "وجبة أو دورة أو يوم خارج البيت. لمن عنده أشياء كثيرة، التجربة اختيار مراعٍ وسهل الحجز.",
+     "bodyAr": "وجبة أو دورة أو يوم خارج البيت. لمن لديه أشياء كثيرة، التجربة اختيار مراعٍ وسهل الحجز.",
      "tasks": [
       {
        "id": "c2t1",
@@ -194,7 +194,7 @@
      "titleEn": "Group gifts for the big occasions",
      "titleAr": "هدايا جماعية للمناسبات الكبيرة",
      "bodyEn": "A wedding or a new baby is better served by one useful gift from four people than four small ones. One person collects and one receipt exists.",
-     "bodyAr": "العرس أو المولود الجديد تخدمه هدية واحدة مفيدة من أربعة أفضل من أربع صغيرة. شخص واحد يجمع وإيصال واحد يوجد.",
+     "bodyAr": "العرس أو المولود الجديد تخدمه هدية واحدة مفيدة من أربعة أفضل من أربع صغيرة. شخص واحد يجمع المال، ويبقى إيصال واحد.",
      "tasks": [
       {
        "id": "c4t1",
@@ -236,7 +236,7 @@
      "titleEn": "Mark it bought the moment you pay",
      "titleAr": "علّمها مشتراة لحظة الدفع",
      "bodyEn": "Two people buying the same gift is the classic December mistake. The flag is the fix, and it costs one tap.",
-     "bodyAr": "شخصان يشتريان الهدية نفسها هو خطأ ديسمبر الكلاسيكي. العلامة هي الحل وتكلف لمسة واحدة.",
+     "bodyAr": "أن يشتري شخصان الهدية نفسها هو خطأ ديسمبر الكلاسيكي. العلامة هي الحل وتكلف لمسة واحدة.",
      "tasks": [
       {
        "id": "d1t1",
@@ -390,7 +390,7 @@
      "titleEn": "A parent",
      "titleAr": "أحد الوالدين",
      "bodyEn": "Low budget: something consumable they would not buy for themselves. Higher budget: an experience together, or a repair they keep postponing.",
-     "bodyAr": "ميزانية صغيرة: شيء استهلاكي لا يشترونه لأنفسهم. أكبر: تجربة معاً أو إصلاح يؤجلونه.",
+     "bodyAr": "ميزانية صغيرة: شيء استهلاكي لا يشترونه لأنفسهم. ميزانية أكبر: تجربة معاً أو إصلاح يؤجلونه.",
      "tasks": [
       {
        "id": "id1-1",
@@ -525,7 +525,7 @@
      "titleEn": "Do not give a gift that creates work",
      "titleAr": "لا تهدِ ما يخلق عملاً",
      "bodyEn": "A pet, a large appliance, anything needing installation or upkeep. A gift that arrives with a chore is a burden with a ribbon.",
-     "bodyAr": "حيوان أو جهاز كبير أو أي شيء يحتاج تركيباً أو صيانة. الهدية التي تأتي بعمل عبء بشريط.",
+     "bodyAr": "حيوان أو جهاز كبير أو أي شيء يحتاج تركيباً أو صيانة. الهدية التي تأتي ومعها مهمة عبء بشريط.",
      "tasks": [
       {
        "id": "et4-1",
