@@ -8,6 +8,7 @@ import '../report/export.dart';
 import 'paywall.dart';
 import 'record_editor.dart';
 import 'record_view.dart';
+import 'share_page.dart';
 import 'widgets.dart';
 
 class RecordsPage extends StatefulWidget {
@@ -203,6 +204,18 @@ class _RecordsPageState extends State<RecordsPage> {
                     ),
                   ),
                 const SizedBox(height: 18),
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const SharePage()),
+                  ),
+                  icon: const Icon(Icons.ios_share, size: 20),
+                  label: Text(
+                    c.pendingAdditions.isEmpty
+                        ? s.t('shareEntry')
+                        : '${s.t('shareEntry')} (${c.pendingAdditions.length})',
+                  ),
+                ),
+                const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
