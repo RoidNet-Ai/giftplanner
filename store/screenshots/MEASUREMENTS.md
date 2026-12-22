@@ -3,7 +3,7 @@
 Captures are the app's own widget tree at phone size, written by
 `test/store_shots_test.dart` into `store/captures` (Apple) and
 `store/captures_play` (Play). This set was shot from
-**5174aae14aa5a31fb1dca09cce44a945c6753a0f**, on 6fcd7ea.
+**e81ce2a**, the merge of origin/main into the set branch, on 2026-12-22.
 
 ## Geometry
 
@@ -54,3 +54,24 @@ third of the canvas tall. Its records frame reaches no gift row, so the caption
 counts what the frame shows, eleven gifts and the year's total.
 
 Feature graphic: `graphics/{en,ar}/feature.png`, built from the home capture.
+
+## Re-shot at e81ce2a: the stamp had gone stale
+
+The set was stamped 5174aae, which is not an ancestor of main. Main had moved a long way since -
+the share store, the wishlist share sheet, the reply page, and the l10n units that main's own
+commit message names (arUnit and countedNoun) - so both capture dirs were deleted and re-shot from
+the merge commit e81ce2a, Apple at the documented 1170x2900 and Play at the documented 1080x1920.
+
+What moved, and what did not: of fourteen captures, four Apple ones changed (home, home_ar, people,
+people_ar) and two Play ones (people, people_ar). The other eight are byte-identical, which is the
+evidence that main only changed those screens' output and not the seed. Of the twenty frames, four
+changed - app-store 02 in both languages, google-play 01 in both languages, all of them the People
+screen - and the Arabic feature graphic, which is built from the home capture. The other sixteen
+frames and the English feature graphic re-rendered byte-identical.
+
+The Arabic price on a person card now reads `45$` where it read `$45`: that is the app's own
+arUnit copy coming back on main, not a defect in the frame.
+
+Checks on the merged tree: check_frames 22 files, 0 carrying the banner, 0 misfiled in graphics/.
+card_fill: app-store 10 frames, 0 failed; google-play 10 frames, 0 failed. Every frame looked at in
+both languages, including the four that changed.
