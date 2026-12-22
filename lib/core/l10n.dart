@@ -306,6 +306,54 @@ const Map<String, Map<String, String>> baseStrings = {
     'intro2Body': 'Dates, totals and reminders are worked out for you as you add records.',
     'intro3Title': 'A library that stays useful',
     'intro3Body': 'Checklists and guides written for the job, in Arabic and English.',
+    // Sharing a list with the person it is for.
+    'shareEntry': 'Share a list',
+    'shareTitle': 'Share a list',
+    'shareIntro': 'Send one list for one occasion. They can add to it without installing anything, and nothing lands in your list until you say yes.',
+    'shareListsTitle': 'Your lists',
+    'shareListsEmpty': 'Nothing to share yet. Add a gift for someone, then share that list.',
+    'shareAction': 'Share',
+    'shareSheetTitle': 'Send this to {person}',
+    'shareCopy': 'Copy',
+    'shareCopied': 'Copied. Paste it into any message.',
+    'shareSend': 'Send',
+    'shareExpires': 'This code works until {date}.',
+    'shareNoItems': 'This list has no items to send yet.',
+    'sharePendingTitle': 'Waiting for your yes',
+    'sharePendingEmpty': 'Nothing is waiting. When someone replies, paste it below.',
+    'shareAccept': 'Add it',
+    'shareDiscard': 'No thanks',
+    'shareFromCode': 'From their app',
+    'shareFromText': 'Typed by them',
+    'sharePasteTitle': 'Paste a reply',
+    'sharePasteHint': 'Paste their message here',
+    'sharePasteAction': 'Check it',
+    'shareForList': 'For which list?',
+    'shareAddedCount': 'Added {n} to the waiting list.',
+    'shareDuplicate': 'Nothing new: that reply is already here.',
+    'shareTampered': 'This reply was changed after it was written, so it was not accepted.',
+    'shareExpiredMsg': 'That list has expired. Share it again to get a fresh code.',
+    'shareUnknown': 'That reply belongs to a list that is not on this phone.',
+    'shareEmptyMsg': 'That message has no items in it.',
+    'shareUnreadableMsg': 'That code could not be read. Check that the whole message was pasted.',
+    'shareIsShareMsg': 'That is a list to send, not a reply.',
+    'shareNeedList': 'Share a list first, then a reply can be checked against it.',
+    'shareAccepted': 'Added to your list.',
+    'replyTitle': 'A list someone shared',
+    'replyIntro': 'Open the code from their message, add what you would like, and send the reply back.',
+    'replyOpenHint': 'Paste the code here',
+    'replyOpenTitle': 'Open the code',
+    'replyOpenAction': 'Open',
+    'replyItemsTitle': 'What is on it',
+    'replyAddTitle': 'Something you would like',
+    'replyAddAmount': 'About how much (optional)',
+    'replyAddAction': 'Add to the reply',
+    'replyBuildAction': 'Create the reply',
+    'replyYourItems': 'What you added',
+    'replyCopyHint': 'Send this back to {person}.',
+    'replyNothingYet': 'Add at least one item first.',
+    'replyTextHint': 'No app? Reply with lines like "- wool socks 20" and they land in the same list.',
+
 
   },
   'ar': {
@@ -469,6 +517,81 @@ const Map<String, Map<String, String>> baseStrings = {
     'intro2Body': 'التواريخ والمجاميع والتذكيرات تُحسب لك وأنت تضيف السجلات.',
     'intro3Title': 'مكتبة تبقى مفيدة',
     'intro3Body': 'قوائم وأدلة مكتوبة للعمل نفسه، بالعربية والإنجليزية.',
+    // مشاركة القائمة مع من هي له.
+    'shareEntry': 'شارك قائمة',
+    'shareTitle': 'شارك قائمة',
+    'shareIntro': 'أرسل قائمة واحدة لمناسبة واحدة. يمكنهم الإضافة إليها دون تثبيت أي شيء، ولا شيء يدخل قائمتك قبل موافقتك.',
+    'shareListsTitle': 'قوائمك',
+    'shareListsEmpty': 'لا شيء للمشاركة بعد. أضف هدية لشخص ثم شارك تلك القائمة.',
+    'shareAction': 'شارك',
+    'shareSheetTitle': 'أرسل هذا إلى {person}',
+    'shareCopy': 'نسخ',
+    'shareCopied': 'تم النسخ. الصقه في أي رسالة.',
+    'shareSend': 'إرسال',
+    'shareExpires': 'هذا الرمز يعمل حتى {date}.',
+    'shareNoItems': 'لا عناصر في هذه القائمة لإرسالها بعد.',
+    'sharePendingTitle': 'بانتظار موافقتك',
+    'sharePendingEmpty': 'لا شيء بالانتظار. عندما يرد أحد، الصق رده أدناه.',
+    'shareAccept': 'أضفه',
+    'shareDiscard': 'لا، شكراً',
+    'shareFromCode': 'من تطبيقهم',
+    'shareFromText': 'مكتوب منهم',
+    'sharePasteTitle': 'الصق رداً',
+    'sharePasteHint': 'الصق رسالتهم هنا',
+    'sharePasteAction': 'افحصه',
+    'shareForList': 'لأي قائمة؟',
+    'shareAddedCount': 'أُضيف {n} إلى قائمة الانتظار.',
+    'shareDuplicate': 'لا جديد: هذا الرد موجود بالفعل.',
+    'shareTampered': 'تغيّر هذا الرد بعد كتابته، لذلك لم يُقبل.',
+    'shareExpiredMsg': 'انتهت صلاحية تلك القائمة. شاركها من جديد للحصول على رمز جديد.',
+    'shareUnknown': 'هذا الرد يخص قائمة غير موجودة على هذا الهاتف.',
+    'shareEmptyMsg': 'لا توجد عناصر في هذه الرسالة.',
+    'shareUnreadableMsg': 'تعذر قراءة هذا الرمز. تأكد من لصق الرسالة كاملة.',
+    'shareIsShareMsg': 'هذه قائمة للإرسال، وليست رداً.',
+    'shareNeedList': 'شارك قائمة أولاً حتى يمكن فحص الرد عليها.',
+    'shareAccepted': 'أُضيف إلى قائمتك.',
+    'replyTitle': 'قائمة شاركها أحد',
+    'replyIntro': 'افتح الرمز من رسالتهم، أضف ما تحبه، ثم أرسل الرد إليهم.',
+    'replyOpenHint': 'الصق الرمز هنا',
+    'replyOpenTitle': 'افتح الرمز',
+    'replyOpenAction': 'افتح',
+    'replyItemsTitle': 'ما فيها',
+    'replyAddTitle': 'شيء تحبه',
+    'replyAddAmount': 'كم تقريباً (اختياري)',
+    'replyAddAction': 'أضف إلى الرد',
+    'replyBuildAction': 'أنشئ الرد',
+    'replyYourItems': 'ما أضفته',
+    'replyCopyHint': 'أرسل هذا إلى {person}.',
+    'replyNothingYet': 'أضف عنصراً واحداً على الأقل.',
+    'replyTextHint': 'بلا تطبيق؟ رد بأسطر مثل "- جوارب صوف 20" وستصل إلى القائمة نفسها.',
+
 
   },
 };
+
+
+/// The noun alone, for a phrase that already carries its own number: "3 جلسات
+/// في اليوم", "9 من 36 خطوة". Arabic agrees with the number and the rule is not
+/// the English one - 1 takes the singular, 2 the dual, 3 to 10 the plural, 11
+/// and up the singular again - so a phrase built by concatenation is wrong for
+/// some number. After من the dual is genitive, so the caller passes جلستان only
+/// where the number is not preceded by a preposition.
+String arUnit(
+  int n, {
+  required String one,
+  required String two,
+  required String few,
+  required String many,
+}) {
+  final count = n.abs();
+  if (count == 1) return one;
+  if (count == 2) return two;
+  if (count >= 3 && count <= 10) return few;
+  return many;
+}
+
+String countedNoun(bool arabic, String key, int n) =>
+    (arabic ? _baseAr : _baseEn).tn(key, n);
+
+final L _baseEn = L('en', baseStrings['en']!);
+final L _baseAr = L('ar', baseStrings['ar']!);

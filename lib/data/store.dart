@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/seed_example.dart';
+import '../share/share_store.dart';
+import '../share/wishlist_share.dart';
 
 import '../core/l10n.dart';
 import 'spec.dart';
@@ -121,6 +123,7 @@ class AppController extends ChangeNotifier {
   AppController._(this.spec, this.content, this._prefs) {
     _stringsEn = L('en', {...baseStrings['en']!, ...?spec.strings['en']});
     _stringsAr = L('ar', {...baseStrings['ar']!, ...?spec.strings['ar']});
+    shareStore = WishlistShareStore(_prefs);
   }
 
   final AppSpec spec;
@@ -137,6 +140,11 @@ class AppController extends ChangeNotifier {
 
   late final L _stringsEn;
   late final L _stringsAr;
+
+  /// The shares this phone has sent and the items waiting for a yes. Its own
+  /// preferences keys, so nothing already stored for the person's own list is
+  /// read or rewritten by any of this.
+  late final WishlistShareStore shareStore;
 
   String language = 'system';
   String currency = 'USD';
@@ -423,6 +431,93 @@ class AppController extends ChangeNotifier {
     records.removeWhere((r) => r['id'] == id);
     await _persistRecords();
     notifyListeners();
+  }
+
+  // Shared wishlist -------------------------------------------------------
+
+  List<PendingAddition> get pendingAdditions => shareStore.pending;
+
+  /// One list for one person and one occasion: the records the person already
+  /// has for them, as items someone else can add to.
+  Future<ShareRecord> shareListFor(String person, String occasion) async {
+    final items = <ShareItem>[];
+    var date = '';
+    for (final record in records) {
+      if ('${record[spec.record.titleField] ?? ''}'.trim() != person) continue;
+      if ('${record[spec.record.groupField] ?? ''}'.trim() != occasion) continue;
+      final idea = '${record[_itemFieldId] ?? ''}'.trim();
+      final title = idea.isEmpty ? person : idea;
+      final amount = spec.record.amountField.isEmpty
+          ? null
+          : amountOf(record) == 0
+              ? null
+              : amountOf(record);
+      items.add(ShareItem(
+        id: 'o${items.length}',
+        title: title,
+        amount: amount,
+      ));
+      if (date.isEmpty) date = '${record[spec.record.dateField] ?? ''}';
+    }
+    final share = await shareStore.issue(
+      person: person,
+      occasion: occasion,
+      date: date,
+      items: items,
+    );
+    notifyListeners();
+    return share;
+  }
+
+  /// What the item itself is called, in this app's own words: the title field
+  /// holds the person, so the gift goes in the first other text field.
+  String get _itemFieldId {
+    for (final field in spec.fields) {
+      if (field.type == 'text' && field.id != spec.record.titleField) {
+        return field.id;
+      }
+    }
+    for (final field in spec.fields) {
+      if (field.type == 'note') return field.id;
+    }
+    return '';
+  }
+
+  /// The owner said yes. The item becomes an ordinary record - the same shape
+  /// the editor writes, so nothing downstream has to know it arrived by share -
+  /// and leaves the waiting list for good.
+  Future<Map<String, dynamic>> acceptPending(PendingAddition addition) async {
+    final share = shareStore.shareById(addition.shareId);
+    final now = DateTime.now();
+    final record = <String, dynamic>{
+      'id': 'shared-${addition.id}',
+      'createdAt': now.toIso8601String(),
+      'updatedAt': now.toIso8601String(),
+    };
+    void put(String fieldId, Object? value) {
+      if (fieldId.isNotEmpty) record[fieldId] = value;
+    }
+
+    put(spec.record.titleField, share?.person ?? '');
+    put(spec.record.groupField, share?.occasion ?? '');
+    put(spec.record.dateField,
+        (share?.date ?? '').isEmpty ? isoDate(now) : share!.date);
+    put(spec.record.amountField, addition.amount);
+    put(_itemFieldId, addition.title);
+    await shareStore.markAccepted(addition);
+    await saveRecord(record);
+    return record;
+  }
+
+  Future<void> discardPending(PendingAddition addition) async {
+    await shareStore.discard(addition);
+    notifyListeners();
+  }
+
+  Future<ShareImportResult> importShareReply(String text, {ShareRecord? share}) async {
+    final result = await shareStore.importReply(text, share: share);
+    notifyListeners();
+    return result;
   }
 
   Future<void> _persistRecords() async {
