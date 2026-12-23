@@ -61,6 +61,40 @@ def capture_path(name, lang, profile="apple"):
     return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
 
 
+def _ink_rows(im):
+    """Per-row ink: pixels that are not the app's own surface colour."""
+    g = im.convert("L")
+    w, h = g.size
+    px = g.load()
+    out = []
+    for y in range(h):
+        n = 0
+        for x in range(0, w, 4):
+            if px[x, y] < 200:
+                n += 1
+        out.append(n)
+    return out
+
+
+def _require_gap(im, top, bottom):
+    """Refuse a crop whose cut falls inside a line of text.
+
+    Exact, not a threshold: the row just outside the cut and the row at the cut
+    must not both carry ink. The capture's own edge is not a cut, so only an
+    interior cut is tested.
+    """
+    ink = _ink_rows(im)
+    h = len(ink)
+    for cut, outside, inside, name in ((top, top - 1, top, "top"),
+                                       (bottom, bottom, bottom - 1, "bottom")):
+        if cut <= 0 or cut >= h:
+            continue
+        if ink[outside] > 0 and ink[inside] > 0:
+            raise SystemExit(
+                "crop %s at row %d cuts through a line: rows %d and %d both carry ink"
+                % (name, cut, outside, inside))
+
+
 def frame(shot_cfg, lang, out, profile="apple"):
     capture, offset, cap_en, cap_ar = shot_cfg[:4]
     phone_h = shot_cfg[4] if len(shot_cfg) > 4 else None
@@ -89,6 +123,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
         cropped = os.path.join(tempfile.gettempdir(),
                                "crop_%s_%s_%d.png" % (capture, lang, offset))
         im = Image.open(src)
+        # The cut has to land in a gap: the row above it and the row at it must
+        # not both carry ink. Only the top is cut here - this renderer ends the
+        # card on the set's shared bottom line rather than cutting the capture -
+        # so the capture's own edge is the bottom and is not tested.
+        _require_gap(im, offset, im.height)
         im.crop((0, offset, im.width, im.height)).save(cropped)
         src = cropped
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
