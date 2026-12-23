@@ -16,3 +16,9 @@ ios/Flutter/flutter_export_environment.sh
 .DS_Store
 tool/shots/
 store/screenshots/tools/out/
+
+# Store captures are build output: the capture test writes them and the
+# compositor reads them. Tracked, the test skipped every frame it found and a
+# capture run wrote nothing.
+store/captures/
+store/captures_play/
