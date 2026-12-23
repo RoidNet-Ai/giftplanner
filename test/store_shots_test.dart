@@ -41,10 +41,10 @@ final DateTime kShotAt = DateTime.utc(2026, 12, 21, 9, 30);
 /// A capture test with the clock frozen at [kShotAt] for the whole body, so
 /// every date on every frame comes from the pin and not from the runner.
 void shotTest(String description, Future<void> Function(WidgetTester tester) body,
-    {dynamic skip, Timeout? timeout}) {
+    {dynamic skip, Timeout? timeout, List<String>? tags}) {
   testWidgets(description,
       (tester) => withClock(Clock.fixed(kShotAt), () => body(tester)),
-      skip: skip, timeout: timeout);
+      skip: skip, timeout: timeout, tags: tags);
 }
 
 // A year of gifts as one list: bought and given, bought and not yet given, and
