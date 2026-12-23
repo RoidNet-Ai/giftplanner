@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:ui' as ui;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -333,7 +334,7 @@ class AppController extends ChangeNotifier {
   num totalAll() => records.fold<num>(0, (sum, r) => sum + amountOf(r));
 
   num totalThisMonth() {
-    final now = DateTime.now();
+    final now = clock.now();
     return records.where((r) {
       final date = parseDate(r[spec.record.dateField]);
       return date != null && date.year == now.year && date.month == now.month;
@@ -341,7 +342,7 @@ class AppController extends ChangeNotifier {
   }
 
   num totalThisYear() {
-    final now = DateTime.now();
+    final now = clock.now();
     return records.where((r) {
       final date = parseDate(r[spec.record.dateField]);
       return date != null && date.year == now.year;
@@ -349,7 +350,7 @@ class AppController extends ChangeNotifier {
   }
 
   List<Map<String, dynamic>> upcoming({int days = 45}) {
-    final now = DateTime.now();
+    final now = clock.now();
     final today = DateTime(now.year, now.month, now.day);
     final limit = today.add(Duration(days: days));
     final list = records.where((r) {
@@ -367,7 +368,7 @@ class AppController extends ChangeNotifier {
   }
 
   int overdueCount() {
-    final now = DateTime.now();
+    final now = clock.now();
     final today = DateTime(now.year, now.month, now.day);
     return records.where((r) {
       final date = parseDate(r[spec.record.dateField]);
@@ -403,7 +404,7 @@ class AppController extends ChangeNotifier {
   Future<Map<String, dynamic>> startFromExample(Map<String, dynamic> record) async {
     final copy = Map<String, dynamic>.from(record)
       ..remove('example')
-      ..['id'] = DateTime.now().microsecondsSinceEpoch.toString();
+      ..['id'] = clock.now().microsecondsSinceEpoch.toString();
     records.add(copy);
     await _persistRecords();
     notifyListeners();
@@ -488,7 +489,7 @@ class AppController extends ChangeNotifier {
   /// and leaves the waiting list for good.
   Future<Map<String, dynamic>> acceptPending(PendingAddition addition) async {
     final share = shareStore.shareById(addition.shareId);
-    final now = DateTime.now();
+    final now = clock.now();
     final record = <String, dynamic>{
       'id': 'shared-${addition.id}',
       'createdAt': now.toIso8601String(),
@@ -559,7 +560,7 @@ class AppController extends ChangeNotifier {
   String backupJson() => jsonEncode({
         'app': spec.id,
         'version': 1,
-        'exportedAt': DateTime.now().toIso8601String(),
+        'exportedAt': clock.now().toIso8601String(),
         'records': records,
         'tasks': taskState,
         'settings': {'language': language, 'currency': currency},

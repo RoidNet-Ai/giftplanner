@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -33,7 +34,7 @@ class SignaturePage extends StatelessWidget {
     final theme = Theme.of(context);
     final p = Palette.of(c.spec, theme.brightness);
     final arabic = c.arabic;
-    final year = DateTime.now().year;
+    final year = clock.now().year;
 
     final perMonth = List<num>.filled(12, 0);
     final counts = List<int>.filled(12, 0);
@@ -340,7 +341,7 @@ class PeoplePage extends StatelessWidget {
     final theme = Theme.of(context);
     final p = Palette.of(c.spec, theme.brightness);
     final arabic = c.arabic;
-    final today = DateTime.now();
+    final today = clock.now();
     final start = DateTime(today.year, today.month, today.day);
 
     final byPerson = <String, List<Map<String, dynamic>>>{};
