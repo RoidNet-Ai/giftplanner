@@ -1,0 +1,26 @@
+# Shipping graphics the store uploads, and the sha256 of each.
+# Written by scripts/art_manifest.py --write; checked by --check.
+# A line that no longer matches is a graphic that changed without the manifest,
+# which is how a stale count or a stale screenshot reaches a store page.
+store/screenshots/app-store/ar/01.png	a41361258f18c5776c76c28364b382aa4b3d7f173f57fea3013acdffc6b75d88
+store/screenshots/app-store/ar/02.png	3c6baefde40e6b923efd8431a376084e617d09b42ce4f87d138870f89f4cb24f
+store/screenshots/app-store/ar/03.png	ac7779bd49380da907f6fc5e03a94fc317ffdf58dc252b4f42c75d09c9016d22
+store/screenshots/app-store/ar/04.png	469728ea01c50a72e71a2677356d3d06a1bc6c3d0cd8ee777cf53f57b3eee48d
+store/screenshots/app-store/ar/05.png	5c81b22d77fa90d9c383248a9482301c5f468099a3252b6d7415d94c94ac72a4
+store/screenshots/app-store/en/01.png	2952a21b14216287ebf8b248b062af4b7ce9325055e9e12f13f1d1758ba946f5
+store/screenshots/app-store/en/02.png	989151cf3d140735d622f6f2d4c6c0188eba8c8418626e99abb722469747757c
+store/screenshots/app-store/en/03.png	d9a256dca3a841efde48278d7be0f4d80da002552114b06d0f17c4205d39d458
+store/screenshots/app-store/en/04.png	852b8ae2f89bffb32d8d55ca2cc3ed129df2c0eddfb6f2e977ff7f696e79f4a8
+store/screenshots/app-store/en/05.png	531cc3928b954b374d6f6edce1941f496b033cd1cb348a2dd274704ee93804c1
+store/screenshots/google-play/ar/01.png	ed6e806d8b3a21cb8e7a9f70740a79e38271e7919c7eb94d6deecd6989906518
+store/screenshots/google-play/ar/02.png	84c12ad00e1eec92fe93e4c12899019768c57f29a715572a60c0c0d27aee1092
+store/screenshots/google-play/ar/03.png	d2afe59a5cb2554b276a58e9e202cd21387072e6ce33e84c8851a1aa4fe81292
+store/screenshots/google-play/ar/04.png	fff08f1c9fc9b274386ad449f5998d010bd69d0201e7758c658163e7be8c6fb4
+store/screenshots/google-play/ar/05.png	61710a7c68ebf33016a70f002d07c49b1e72aab75919bb0e5abd9b3221e48261
+store/screenshots/google-play/en/01.png	05f9b524d6892acd35abff6271313e6f76f06009a766e6e5d900d1141e3deb61
+store/screenshots/google-play/en/02.png	904bb9517c55ad51567b0d6203b8fc464b4921cb8761a8f698305e7e26e45bc3
+store/screenshots/google-play/en/03.png	97c0d1509ed8ab23acdc87837611d2db02eb5951dae6f9386db38bc40e5868fc
+store/screenshots/google-play/en/04.png	646c25f8e38c49ff9cb1c28673fe46cdea616cea26ffffb071629d76f86d0eba
+store/screenshots/google-play/en/05.png	0b74c32644051952ae665539a460d39e1ba343380637dc9abc9031d1f29efee4
+store/screenshots/graphics/ar/feature.png	28128bd56812c06e492b9a470c6615a4801fdfce0add63c5fd4f38682125b8d4
+store/screenshots/graphics/en/feature.png	840f3d88a6754e48d5a741e14435ad3a56705b6641e5811eb634afc254259d55
