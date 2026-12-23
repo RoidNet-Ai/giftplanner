@@ -206,6 +206,8 @@ def main():
     ap.add_argument("--langs", default="en,ar")
     ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
     ap.add_argument("--skip-graphics", action="store_true")
+    ap.add_argument("--allow-partial", action="store_true",
+                    help="render fewer than every shipped language on purpose")
     args = ap.parse_args()
     global ROOT
     root = repo_root(args.repo)
@@ -214,6 +216,15 @@ def main():
     if os.path.isdir(fonts):
         os.environ["APP_FONT_DIR"] = fonts
     langs = [x for x in args.langs.split(",") if x]
+    # The languages this app ships. A render that covers fewer than the store set
+    # - a --langs typo, a dropped locale - leaves a listing with one language's
+    # frames and nothing that says so. A single-language render is still a real
+    # thing to want, so it is allowed: it just has to be asked for.
+    shipped = ("en", "ar")
+    skipped = [l for l in shipped if l not in langs]
+    if not args.allow_partial:
+        assert not skipped, ("store set shrank: no frames rendered for "
+                             + ", ".join(skipped))
     made = 0
     for lang in langs:
         if args.profile in ("apple", "both"):

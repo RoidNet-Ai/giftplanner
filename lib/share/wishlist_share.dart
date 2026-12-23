@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:crypto/crypto.dart';
 
 /// A wishlist travels as text, because text is the one channel that works for
@@ -69,7 +70,7 @@ class ShareRecord {
   final DateTime expiresAt;
   final List<ShareItem> items;
 
-  bool get expired => DateTime.now().isAfter(expiresAt);
+  bool get expired => clock.now().isAfter(expiresAt);
 
   Map<String, dynamic> toMap() => {
         'id': id,
@@ -163,13 +164,13 @@ String _code(String prefix, Map<String, dynamic> payload, String key) {
 }
 
 String newShareKey() {
-  final now = DateTime.now().microsecondsSinceEpoch;
+  final now = clock.now().microsecondsSinceEpoch;
   final salt = '$now-${now * 31 % 1000003}';
   return _b64(sha256.convert(utf8.encode(salt)).bytes).substring(0, 16);
 }
 
 String newShareId() =>
-    DateTime.now().microsecondsSinceEpoch.toRadixString(36);
+    clock.now().microsecondsSinceEpoch.toRadixString(36);
 
 /// The message the owner sends. It reads as a list first, because a person who
 /// never opens the code should still see what they are being asked about.
@@ -263,8 +264,8 @@ ShareCodeResult openShareCode(String text) {
     occasion: '${payload['o'] ?? ''}',
     date: '${payload['d'] ?? ''}',
     key: key,
-    createdAt: DateTime.now(),
-    expiresAt: expires ?? DateTime.now().subtract(const Duration(days: 1)),
+    createdAt: clock.now(),
+    expiresAt: expires ?? clock.now().subtract(const Duration(days: 1)),
     items: items,
   );
   if (share.id.isEmpty) return const ShareCodeResult.failed(ShareCodeError.unreadable);
@@ -374,7 +375,7 @@ List<ShareItem> parsePlainReply(String text, {required String shareId}) {
 /// A new item written in the recipient's own app, with an id that survives the
 /// trip so a reply opened twice is the same reply.
 ShareItem newReplyItem(String title, num? amount) {
-  final stamp = DateTime.now().microsecondsSinceEpoch.toRadixString(36);
+  final stamp = clock.now().microsecondsSinceEpoch.toRadixString(36);
   final hash = _b64(sha256
           .convert(utf8.encode('$stamp|$title|${amount ?? ''}'))
           .bytes)

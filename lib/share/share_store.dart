@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'wishlist_share.dart';
@@ -53,7 +54,7 @@ class PendingAddition {
       amount: m is num ? m : num.tryParse('${m ?? ''}'),
       signed: raw['signed'] == true,
       source: '${raw['source'] ?? 'text'}',
-      receivedAt: DateTime.tryParse('${raw['receivedAt'] ?? ''}') ?? DateTime.now(),
+      receivedAt: DateTime.tryParse('${raw['receivedAt'] ?? ''}') ?? clock.now(),
     );
   }
 }
@@ -175,7 +176,7 @@ class WishlistShareStore {
     required List<ShareItem> items,
   }) async {
     final existing = openShareFor(person, occasion);
-    final now = DateTime.now();
+    final now = clock.now();
     if (existing != null) {
       final refreshed = ShareRecord(
         id: existing.id,
@@ -253,7 +254,7 @@ class WishlistShareStore {
         amount: item.amount,
         signed: signed,
         source: source,
-        receivedAt: DateTime.now(),
+        receivedAt: clock.now(),
       ));
       added++;
     }

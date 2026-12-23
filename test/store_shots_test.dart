@@ -30,6 +30,23 @@ import 'package:giftplanner/ui/record_editor.dart';
 import 'package:giftplanner/ui/signature_page.dart';
 import 'package:giftplanner/ui/tools_page.dart';
 
+import 'package:clock/clock.dart';
+
+/// The instant every frame is drawn at: the day the set was shot. These screens
+/// print dates and countdowns, so a capture taken on the wall clock asserts that
+/// day - a countdown moves a day per day and the frame goes red with no commit
+/// to blame. The harness pins the clock here; lib/ reads it through clock.now().
+final DateTime kShotAt = DateTime.utc(2026, 12, 21, 9, 30);
+
+/// A capture test with the clock frozen at [kShotAt] for the whole body, so
+/// every date on every frame comes from the pin and not from the runner.
+void shotTest(String description, Future<void> Function(WidgetTester tester) body,
+    {dynamic skip, Timeout? timeout, List<String>? tags}) {
+  testWidgets(description,
+      (tester) => withClock(Clock.fixed(kShotAt), () => body(tester)),
+      skip: skip, timeout: timeout, tags: tags);
+}
+
 // A year of gifts as one list: bought and given, bought and not yet given, and
 // a few still only planned. Amounts are whole dollars, which is what the app
 // stores and what formatAmount prints without decimals.
@@ -189,7 +206,7 @@ void main() {
   // instance the first one completed. That is why the author's own capture
   // helpers are one file per language; this harness boots twice inside one
   // test instead, so it stays a single file.
-  testWidgets('capture en and ar frames', (tester) async {
+  shotTest('capture en and ar frames', (tester) async {
     debugDisableShadows = false;
     addTearDown(() => debugDisableShadows = true);
     addTearDown(tester.view.resetPhysicalSize);
