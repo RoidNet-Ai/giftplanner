@@ -34,7 +34,6 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'language': 'en',
       'records': jsonEncode(records),
-      'examples_seeded': true,
     });
     final c = await AppController.load();
     tester.view.devicePixelRatio = 1;
