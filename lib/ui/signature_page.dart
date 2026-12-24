@@ -472,9 +472,15 @@ class PeoplePage extends StatelessWidget {
                               Pill(
                                 text: days == null
                                     ? s.t('noDate')
+                                    // One day is not "In 1 days". The chip
+                                    // reads tomorrow, the same word the record
+                                    // tile uses for the same distance, and the
+                                    // plural only starts at two.
                                     : (days == 0
                                         ? s.t('today')
-                                        : s.t('dueIn', {'n': '$days'})),
+                                        : (days == 1
+                                            ? s.t('tomorrow')
+                                            : s.t('dueIn', {'n': '$days'}))),
                                 tone: days != null && days <= 14
                                     ? PillTone.accent
                                     : PillTone.quiet,
