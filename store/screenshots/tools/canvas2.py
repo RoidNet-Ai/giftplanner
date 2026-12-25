@@ -23,7 +23,7 @@ PROFILES = {
 
 def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 phone_top="auto", phone_scale=None, headline_size=None, profile="apple",
-                phone_h=None, phone_bottom=None):
+                phone_h=None, phone_bottom=None, meta=None):
     pr = PROFILES[profile]
     W, H = pr["W"], pr["H"]
     if phone_scale is None:
@@ -87,6 +87,12 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 "caption - narrow the profile's phone_w to %d px"
                 % (phone_h, cap, int(pr["phone_w"] * cap / phone_h)))
 
+    if meta is not None:
+        # The composer is the only place that knows these numbers. Anything that
+        # wants to judge the cut reads them from here rather than deriving the
+        # layout a second time and drifting.
+        meta['phone_top'] = int(phone_top)
+        meta['phone_h'] = int(phone_h)
     k = W / 1290.0
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head>
 <meta charset="utf-8"><style>{fonts_css(rtl)}

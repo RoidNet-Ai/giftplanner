@@ -85,7 +85,10 @@ PLAY = [
      "Forty items, and how far you've got",
      "أربعون بنداً، وما أنجزته منها",
      # English 1709: 1767 cut at capture row 1677, inside the 1655-1695 band.
-     None, (1709, 1705)),
+     # Arabic 1660: 1705 put the window's edge at capture row 1593, inside the
+     # band that runs 1585-1623 in library_ar.png, so a line of Arabic was cut
+     # in half. 1660 puts it at 1531, in the paper between the two bands.
+     None, (1709, 1660)),
     # The list itself, with the filters and the year's total.
     ("records", (0, 0),
      # No gift row reaches this window: the first row starts below it in both

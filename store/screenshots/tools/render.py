@@ -144,12 +144,39 @@ def frame(shot_cfg, lang, out, profile="apple"):
              "style='display:block;width:396px'></div>" % (shift, src))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
+    meta = {}
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
                                phone_h=phone_h,
-                               phone_bottom=bottom)
+                               phone_bottom=bottom, meta=meta)
     size = (1080, 1920) if profile == "play" else (1290, 2796)
-    return shot(html, out, size)
+    made = shot(html, out, size)
+    # The frame carries the numbers it was shot from, so a witness reads a
+    # measured row instead of re-deriving the layout: the capture, the crop it
+    # came from, the phone's own geometry, and the capture row that sits at the
+    # window's bottom edge.
+    try:
+        import json
+        from PIL import Image as _Image
+        cap_w = _Image.open(src).width
+        phone_w = 790 if profile == "play" else 1158
+        side = {
+            "frame": os.path.basename(out),
+            "capture": os.path.basename(src),
+            "lang": lang,
+            "profile": profile,
+            "offset": offset,
+            "bottom": int(bottom),
+            "phone_top": meta.get("phone_top"),
+            "phone_h": meta.get("phone_h"),
+            "capture_row_at_cut": int(round((int(bottom) - meta["phone_top"]) * cap_w / float(phone_w)))
+            if meta.get("phone_top") is not None else None,
+        }
+        with open(os.path.splitext(out)[0] + ".json", "w") as fh:
+            json.dump(side, fh, indent=1, sort_keys=True)
+    except Exception as exc:
+        print("sidecar: %s could not be written (%s)" % (out, exc))
+    return made
 
 
 def graphics(lang, out_dir):
