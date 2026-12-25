@@ -23,7 +23,7 @@ APP = {
     "motif": "checklist",
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "e81ce2a",
+    "captures_commit": "3efe43f",
     "phone_bottom": True,
 }
 
@@ -68,24 +68,33 @@ PLAY = [
     ("entry", (0, 0),
      "Who it's for, what it is, and what it costs",
      "لمن، وما هي، وكم تكلف",
-     None, (1679, 1684)),
+     # 1597 and 1762: the window's bottom edge landed inside the last row in
+     # both languages - 1557 in the capture for English and 1564 for Arabic,
+     # inside the 1517-1612 and 1521-1616 bands - so each cut moves into the
+     # gap below its own band rather than through a line.
+     None, (1597, 1762)),
     # The budget chapter with its first rule open.
     ("chapter", (0, 0),
      "A budget without misery, one rule at a time",
      "ميزانية بلا تعاسة، قاعدة بعد قاعدة",
-     None, (1827, 1759)),
+     # English 1893: 1827 put the cut at capture row 1759, inside the 1732-1781
+     # band. Arabic 1759 was already in a gap and stays.
+     None, (1893, 1759)),
     # The guide, and the progress through it.
     ("library", (0, 0),
      "Forty items, and how far you've got",
      "أربعون بنداً، وما أنجزته منها",
-     None, (1767, 1705)),
+     # English 1709: 1767 cut at capture row 1677, inside the 1655-1695 band.
+     None, (1709, 1705)),
     # The list itself, with the filters and the year's total.
     ("records", (0, 0),
      # No gift row reaches this window: the first row starts below it in both
      # languages, so the caption counts what the frame shows.
      "Eleven gifts, and the year's total",
      "أحد عشر هدية، وإجمالي العام",
-     None, (1623, 1500)),
+     # English 1648 and Arabic 1456: 1623 cut at capture row 1481 and 1500 at
+     # 1312, both inside their bands.
+     None, (1648, 1456)),
 ]
 
 SEARCH = {}
