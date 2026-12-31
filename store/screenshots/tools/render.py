@@ -44,11 +44,22 @@ def shot(html, path, size):
     hp = path.replace(".png", ".html")
     with open(hp, "w", encoding="utf-8") as f:
         f.write(html)
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
-                    "--hide-scrollbars", "--force-device-scale-factor=1",
-                    "--window-size=%d,%d" % size, "--allow-file-access-from-files",
-                    "--virtual-time-budget=1500", "--screenshot=" + path,
-                    "file://" + hp], capture_output=True, text=True, timeout=180)
+    # One profile dir per shot. Chrome takes a singleton lock on its default
+    # profile, and a launch a fraction of a second after the previous one exits
+    # writes no screenshot at all - the failure surfaces as "render failed" on
+    # whichever frame happens to be sixth, which reads like a bad frame rather
+    # than a lock.
+    import shutil
+    prof = tempfile.mkdtemp(prefix="chrome-shot-")
+    try:
+        subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+                        "--hide-scrollbars", "--force-device-scale-factor=1",
+                        "--user-data-dir=" + prof,
+                        "--window-size=%d,%d" % size, "--allow-file-access-from-files",
+                        "--virtual-time-budget=1500", "--screenshot=" + path,
+                        "file://" + hp], capture_output=True, text=True, timeout=180)
+    finally:
+        shutil.rmtree(prof, ignore_errors=True)
     if not os.path.exists(path):
         raise RuntimeError("render failed: " + path)
     return path
@@ -300,6 +311,10 @@ def main():
     ap.add_argument("--allow-partial", action="store_true",
                     help="render fewer than every shipped language on purpose")
     args = ap.parse_args()
+    # An --out given as a relative path made every shot's file:// URL relative too,
+    # and chrome reads "file://store/..." as a host name: the run died on the first
+    # frame it had not already written, which looked like a broken frame.
+    args.out = os.path.abspath(args.out)
     global ROOT
     root = repo_root(args.repo)
     ROOT = root
