@@ -1,12 +1,12 @@
 {
- "bottom": 2603,
+ "bottom": 2497,
  "capture": "crop_library_en_216.png",
- "capture_row_at_cut": 3141,
- "cut_paper": true,
+ "capture_row_at_cut": 2935,
+ "cut_paper": false,
  "frame": "04.png",
  "lang": "en",
  "offset": 216,
- "phone_h": 1623,
+ "phone_h": 1517,
  "phone_top": 980,
  "profile": "ipad"
 }

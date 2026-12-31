@@ -1,0 +1,84 @@
+frame: home.png
+root: RoidApp
+route: /home
+error-widget: absent
+text: GIFT BUDGET PLANNER
+text: The year strip
+text: 
+text: People
+text: Twelve months, the occasions in each and what that month takes.
+text: $473
+text: This year
+text: 4
+text: Given
+text: Planned against spent
+text: $493
+text: Planned
+text: Spent
+text: $20
+text: Left to spend
+text: Wedding
+text: $180 / $185
+text: Birthday
+text: $120 / $108
+text: Holiday
+text: $88 / $83
+text: Graduation
+text: $35 / $35
+text: Eid
+text: $30 / $25
+text: $493 planned across 7 occasions
+text: J
+text: F
+text: M
+text: A
+text: S
+text: O
+text: 2
+text: N
+text: 9
+text: D
+text: Coming up
+text: 
+text: Mother-in-law
+text: Silk scarf · 22 Dec 2026
+text: $45
+text: Mother
+text: Ceramic tea set · 24 Dec 2026
+text: $72
+text: Cousin
+text: Photo frame · 28 Dec 2026
+text: $22
+text: Neighbour
+text: Olive oil and bread · 30 Dec 2026
+text: $18
+text: 
+text: Add
+text: CALCULATORS
+text: Budget
+text: Every figure is computed on this phone from what you type.
+text: 
+text: Total gift budget
+text: What the people on your list add up to. The number usually explains the anxiety.
+text: 
+text: What is left of the budget
+text: The budget minus what you have already spent.
+text: Average per person
+text: A budget divided across the list, which is how to keep one gift from eating the year.
+text: YOUR RECORDS
+text: Gifts
+text: 11 records
+text: Search
+text: 
+text: All
+text: Anniversary
+text: Other
+text: Total
+text: 
+text: 30 Dec 2026 · Holiday
+text: 28 Dec 2026 · Anniversary
+text: 24 Dec 2026 · Birthday
+text: 22 Dec 2026 · Holiday
+text: Nephew
+text: 20 Dec 2026 · Eid
+text: $25

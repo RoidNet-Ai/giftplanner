@@ -1,12 +1,12 @@
 {
- "bottom": 1801,
- "capture": "crop_records_en_199.png",
- "capture_row_at_cut": 1724,
- "cut_paper": true,
+ "bottom": 1447,
+ "capture": "crop_entry_en_150.png",
+ "capture_row_at_cut": 1240,
+ "cut_paper": false,
  "frame": "02.png",
  "lang": "en",
- "offset": 199,
- "phone_h": 1261,
+ "offset": 150,
+ "phone_h": 907,
  "phone_top": 540,
  "profile": "play"
 }

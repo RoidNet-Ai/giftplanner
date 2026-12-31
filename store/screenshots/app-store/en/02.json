@@ -1,12 +1,12 @@
 {
- "bottom": 2650,
+ "bottom": 1811,
  "capture": "crop_records_en_199.png",
- "capture_row_at_cut": 2011,
+ "capture_row_at_cut": 1163,
  "cut_paper": false,
  "frame": "02.png",
  "lang": "en",
  "offset": 199,
- "phone_h": 1990,
+ "phone_h": 1151,
  "phone_top": 660,
  "profile": "apple"
 }
