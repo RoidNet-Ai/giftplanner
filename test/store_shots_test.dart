@@ -340,31 +340,12 @@ void main() {
         }
         await _shoot(tester, chapterKey, 'chapter$suffix');
 
-        // The other chapters, one frame each. The set needs ten different
-        // screens per language and the guide has eight chapters, so the set
-        // draws on the ones a person would recognise: when the gifts are due,
-        // what to give by relationship, and the year's plan. Same page, same
-        // first rule opened, its own name so each is its own capture.
-        for (final chapterId in const ['calendar', 'ideas', 'plan', 'buying']) {
-          final extraKey = GlobalKey();
-          final extra = controller.content.chapters.firstWhere(
-            (c) => c.id == chapterId,
-            orElse: () => controller.content.chapters.first,
-          );
-          await _pumpPage(
-            tester,
-            controller,
-            extraKey,
-            ChapterPage(chapter: extra),
-          );
-          final firstRule = find.byType(ExpansionTile).first;
-          if (firstRule.evaluate().isNotEmpty) {
-            await tester.tap(firstRule);
-            await tester.pump();
-            await tester.pump(const Duration(milliseconds: 500));
-          }
-          await _shoot(tester, extraKey, '$chapterId$suffix');
-        }
+        // The guide's other chapters are not captured. Each one draws the same
+        // chapter page with a different heading - the guard measured them at
+        // 0.6 to 1.8 percent apart, which is one picture twice - and a store set
+        // may not show one screen as two. The pages that were pretending to be
+        // them now exist and are captured below, so the duplicates are gone
+        // rather than exempted.
 
         // The four pages that answer questions the list cannot: when the gifts
         // fall due, what each month has to carry, what is still to buy, and the
