@@ -1,6 +1,18 @@
 #!/usr/bin/env python3
 """Write or verify store/art_manifest.txt: the sha256 of every shipping graphic.
 
+DO NOT RUN THIS COPY TO WRITE THE MANIFEST. It is a stale copy of the kit's
+script, and it treats every PNG under store/ as a shipping graphic - so it
+counts the capture files under store/captures*, which are not shipping art,
+and a --write with it inflates the manifest and makes its own --check pass
+against its own mistake. On 2026-12-31 that added 22 captures and took the
+count from 40 to 62, and the "check ok" it printed was this script agreeing
+with itself while the kit's check went red on main.
+
+The authority is RoidNet-Ai/roidnet-workflows .github/scripts/art_manifest.py,
+which is what CI runs. Write the manifest there, or fix this copy to ask
+scripts/frame_paths.py for the shipping set the same way the kit's does.
+
 The defect this exists for: a composed frame changes and nothing goes red, so the change
 reaches a store page with only a person looking as the defence. awscloudpractitioner's
 feature graphic still said 1,107 questions against a bank of 1,247 while the generator's
