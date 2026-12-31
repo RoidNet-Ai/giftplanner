@@ -11,6 +11,7 @@ import 'paywall.dart';
 import 'record_editor.dart';
 import 'record_view.dart';
 import 'share_page.dart';
+import 'calendar_page.dart';
 import 'widgets.dart';
 
 class RecordsPage extends StatefulWidget {
@@ -108,6 +109,20 @@ class _RecordsPageState extends State<RecordsPage> {
                   ),
                 ),
                 const SizedBox(height: 14),
+                // The calendar is where the app answers "what is coming"; the
+                // list answers "what have I got". Two questions, two pages, and
+                // both read the same records.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const CalendarPage()),
+                    ),
+                    icon: const Icon(Icons.calendar_month, size: 18),
+                    label: Text(s.t('calendarTitle')),
+                  ),
+                ),
+                const SizedBox(height: 12),
                 TextField(
                   onChanged: (value) => setState(() => _query = value),
                   decoration: InputDecoration(

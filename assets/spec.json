@@ -263,7 +263,19 @@
    "ideasCount.one": "{n} idea",
    "ideasCount.two": "{n} ideas",
    "ideasCount.few": "{n} ideas",
-   "ideasCount.many": "{n} ideas"
+   "ideasCount.many": "{n} ideas",
+   "calendarTitle": "Calendar",
+   "calendarIntro": "Every gift on the day it falls due, so nothing is forgotten until the last week.",
+   "calendarPrev": "Previous month",
+   "calendarNext": "Next month",
+   "calendarPickDay": "Pick a day",
+   "calendarPickDayHint": "Days with a gift carry a dot. Tap one to see what is due.",
+   "calendarEmptyDay": "Nothing due on this day.",
+   "giftsThisMonth.one": "{n} gift due this month",
+   "giftsThisMonth.many": "{n} gifts due this month",
+   "giftsThisMonth.zero": "No gifts due this month",
+   "giftsThisMonth.few": "{n} gifts due this month",
+   "giftsThisMonth.two": "{n} gifts due this month"
   },
   "ar": {
    "intro1Title": "الفكرة التي خطرت في يونيو",
@@ -302,7 +314,19 @@
    "ideasCount.one": "فكرة واحدة",
    "ideasCount.two": "فكرتان",
    "ideasCount.few": "{n} أفكار",
-   "ideasCount.many": "{n} فكرة"
+   "ideasCount.many": "{n} فكرة",
+   "calendarTitle": "التقويم",
+   "calendarIntro": "كل هدية في يومها، فلا يُنسى شيء حتى الأسبوع الأخير.",
+   "calendarPrev": "الشهر السابق",
+   "calendarNext": "الشهر التالي",
+   "calendarPickDay": "اختر يومًا",
+   "calendarPickDayHint": "الأيام التي فيها هدية تحمل نقطة. اضغط عليها لترى ما هو مستحق.",
+   "calendarEmptyDay": "لا شيء مستحق في هذا اليوم.",
+   "giftsThisMonth.one": "هدية واحدة مستحقة هذا الشهر",
+   "giftsThisMonth.many": "{n} هدايا مستحقة هذا الشهر",
+   "giftsThisMonth.zero": "لا هدايا مستحقة هذا الشهر",
+   "giftsThisMonth.few": "{n} هدايا مستحقة هذا الشهر",
+   "giftsThisMonth.two": "هديتان مستحقتان هذا الشهر"
   }
  },
  "nav": [

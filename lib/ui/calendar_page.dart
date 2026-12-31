@@ -1,0 +1,221 @@
+import 'package:clock/clock.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../app.dart';
+import '../core/theme.dart';
+import '../data/spec.dart';
+import '../data/store.dart';
+import 'widgets.dart';
+
+/// The month, with the gifts that fall on each day.
+///
+/// This is a page of its own rather than a second view of the records list,
+/// because it answers a different question. The list answers "what have I
+/// got"; the calendar answers "what is coming, and on which day", which is the
+/// question the app exists for - a gift is forgotten, not unbought. It reads
+/// the same records, so a gift entered on the list appears here on its date
+/// without anything being entered twice.
+class CalendarPage extends StatefulWidget {
+  const CalendarPage({super.key});
+
+  @override
+  State<CalendarPage> createState() => _CalendarPageState();
+}
+
+class _CalendarPageState extends State<CalendarPage> {
+  late DateTime _month;
+  DateTime? _selected;
+
+  @override
+  void initState() {
+    super.initState();
+    final now = clock.now();
+    _month = DateTime(now.year, now.month);
+  }
+
+  void _step(int months) {
+    setState(() {
+      _month = DateTime(_month.year, _month.month + months);
+      _selected = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final s = c.strings;
+    final theme = Theme.of(context);
+    final p = Palette.of(c.spec, theme.brightness);
+    final arabic = c.arabic;
+    final dateField = c.spec.record.dateField;
+    final titleField = c.spec.record.titleField;
+
+    // One pass over the records, keyed by the day they fall on. A gift with no
+    // date is not on the calendar; it stays on the list where it can be given
+    // the date that puts it here.
+    final byDay = <String, List<Map<String, dynamic>>>{};
+    for (final r in c.records) {
+      final d = parseDate(r[dateField]);
+      if (d == null) continue;
+      final key = isoDate(DateTime(d.year, d.month, d.day));
+      byDay.putIfAbsent(key, () => []).add(r);
+    }
+
+    final daysInMonth = DateTime(_month.year, _month.month + 1, 0).day;
+    final firstWeekday = DateTime(_month.year, _month.month, 1).weekday; // 1 = Monday
+    final leading = firstWeekday - 1;
+    final monthTotal = byDay.entries.where((e) {
+      final d = parseDate(e.key);
+      return d != null && d.year == _month.year && d.month == _month.month;
+    }).fold<num>(0, (sum, e) => sum + e.value.fold<num>(0, (a, r) => a + c.amountOf(r)));
+
+    final selectedKey = _selected == null ? null : isoDate(_selected!);
+    final selected = selectedKey == null ? const <Map<String, dynamic>>[] : (byDay[selectedKey] ?? const []);
+
+    return Scaffold(
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
+        children: [
+          PageHeader(
+            kicker: s.t('tabRecords'),
+            title: s.t('calendarTitle'),
+            subtitle: s.t('calendarIntro'),
+          ),
+          const SizedBox(height: 16),
+          SectionCard(
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    IconButton(
+                      onPressed: () => _step(-1),
+                      icon: const Icon(Icons.chevron_left),
+                      tooltip: s.t('calendarPrev'),
+                    ),
+                    Expanded(
+                      child: Text(
+                        formatDate(DateTime(_month.year, _month.month), arabic),
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => _step(1),
+                      icon: const Icon(Icons.chevron_right),
+                      tooltip: s.t('calendarNext'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    for (final label in _weekdays(arabic))
+                      Expanded(
+                        child: Text(
+                          label,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.labelSmall,
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                for (var week = 0; week < ((leading + daysInMonth + 6) ~/ 7); week++)
+                  Row(
+                    children: [
+                      for (var slot = 0; slot < 7; slot++)
+                        Expanded(child: _cell(week * 7 + slot - leading, daysInMonth, byDay, p, theme)),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            s.tn('giftsThisMonth', monthTotal.toInt()),
+            style: theme.textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 16),
+          SectionCard(
+            title: _selected == null
+                ? s.t('calendarPickDay')
+                : formatDate(_selected!, arabic),
+            child: selected.isEmpty
+                ? Text(
+                    _selected == null ? s.t('calendarPickDayHint') : s.t('calendarEmptyDay'),
+                    style: theme.textTheme.bodyMedium,
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final r in selected)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: Row(
+                            children: [
+                              Icon(
+                                c.isDone(r) ? Icons.check_circle : Icons.card_giftcard,
+                                size: 18,
+                                color: c.isDone(r) ? p.accent : p.inkSoft,
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  '${r[titleField] ?? ''}',
+                                  style: theme.textTheme.bodyLarge,
+                                ),
+                              ),
+                              Text(
+                                formatAmount(c.amountOf(r), c.currency, arabic: arabic),
+                                style: theme.textTheme.bodyLarge,
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _cell(int day, int daysInMonth, Map<String, List<Map<String, dynamic>>> byDay, Palette p, ThemeData theme) {
+    if (day < 1 || day > daysInMonth) return const SizedBox(height: 44);
+    final key = isoDate(DateTime(_month.year, _month.month, day));
+    final gifts = byDay[key] ?? const <Map<String, dynamic>>[];
+    final picked = _selected != null && isoDate(_selected!) == key;
+    return InkWell(
+      onTap: gifts.isEmpty ? null : () => setState(() => _selected = DateTime(_month.year, _month.month, day)),
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        height: 44,
+        margin: const EdgeInsets.all(2),
+        decoration: BoxDecoration(
+          color: picked ? p.cardDeep : null,
+          borderRadius: BorderRadius.circular(10),
+          border: picked ? Border.all(color: p.accent, width: 1.5) : null,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('$day', style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 2),
+            if (gifts.isNotEmpty)
+              Container(
+                width: 6,
+                height: 6,
+                decoration: BoxDecoration(color: p.accent, shape: BoxShape.circle),
+              )
+            else
+              const SizedBox(height: 6),
+          ],
+        ),
+      ),
+    );
+  }
+
+  List<String> _weekdays(bool arabic) => arabic
+      ? const ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح']
+      : const ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+}
