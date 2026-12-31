@@ -80,7 +80,10 @@ class PlanPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  s.tn('planPerMonthFor', remainingCount, {'n': '$monthsLeft'}),
+                  // The counted noun is months, not gifts: passing the gift
+                  // count printed "7 months left" on a December page where one
+                  // month is left, and made the monthly figure look wrong.
+                  s.tn('planPerMonthFor', monthsLeft, {'gifts': '$remainingCount'}),
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 14),
@@ -107,11 +110,17 @@ class PlanPage extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 5),
                       child: Row(
                         children: [
+                          // Wide enough for the longest month name in either
+                          // language and never wrapped: a narrow column broke
+                          // "ديسمبر" and left a lone "ر" on the next line.
                           SizedBox(
-                            width: 44,
+                            width: 96,
                             child: Text(
                               formatMonth(m + 1, arabic),
                               style: theme.textTheme.bodyMedium,
+                              maxLines: 1,
+                              softWrap: false,
+                              overflow: TextOverflow.visible,
                             ),
                           ),
                           Expanded(

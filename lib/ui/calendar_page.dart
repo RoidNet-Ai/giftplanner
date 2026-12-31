@@ -112,26 +112,37 @@ class _CalendarPageState extends State<CalendarPage> {
                   ],
                 ),
                 const SizedBox(height: 4),
-                Row(
-                  children: [
-                    for (final label in _weekdays(arabic))
-                      Expanded(
-                        child: Text(
-                          label,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.labelSmall,
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                for (var week = 0; week < ((leading + daysInMonth + 6) ~/ 7); week++)
-                  Row(
+                // The grid is laid out left to right in both languages, the way a
+                // month grid is read: the leading blank cells put the 1st under
+                // its own weekday. A right-to-left Row moved the blanks to the
+                // other end, so the Arabic dates sat under the wrong headings.
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Column(
                     children: [
-                      for (var slot = 0; slot < 7; slot++)
-                        Expanded(child: _cell(week * 7 + slot - leading, daysInMonth, byDay, p, theme)),
+                      Row(
+                        children: [
+                          for (final label in _weekdays(arabic))
+                            Expanded(
+                              child: Text(
+                                label,
+                                textAlign: TextAlign.center,
+                                style: theme.textTheme.labelSmall,
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      for (var week = 0; week < ((leading + daysInMonth + 6) ~/ 7); week++)
+                        Row(
+                          children: [
+                            for (var slot = 0; slot < 7; slot++)
+                              Expanded(child: _cell(week * 7 + slot - leading, daysInMonth, byDay, p, theme)),
+                          ],
+                        ),
                     ],
                   ),
+                ),
               ],
             ),
           ),

@@ -112,8 +112,15 @@ class ShoppingPage extends StatelessWidget {
                         },
                         controlAffinity: ListTileControlAffinity.leading,
                         title: Text('${r[titleField] ?? ''}', style: theme.textTheme.bodyLarge),
+                        // Storage keeps the option id, the screen gets the
+                        // label: printing the id put "holiday" and "eid" in
+                        // English under Arabic names on an Arabic page.
                         subtitle: Text(
-                          '${r[c.spec.record.groupField] ?? ''}',
+                          c.spec.choiceText(
+                            c.spec.record.groupField,
+                            '${r[c.spec.record.groupField] ?? ''}',
+                            arabic,
+                          ),
                           style: theme.textTheme.bodySmall,
                         ),
                         secondary: Text(
