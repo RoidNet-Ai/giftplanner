@@ -288,8 +288,9 @@ def frame(shot_cfg, lang, out, profile="apple"):
 
 
 def graphics(lang, out_dir):
-    cap = cfg.FEATURE["capture"] + ("_ar" if lang == "ar" else "")
-    src = capture_path(cap, "en")
+    # The language belongs in capture_path, not pre-appended to the name: with
+    # the token on both sides the old spelling asked for records_ar_en.png.
+    src = capture_path(cfg.FEATURE["capture"], lang)
     p = pal()
     rtl = lang == "ar"
     fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
