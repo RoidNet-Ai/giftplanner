@@ -304,7 +304,16 @@
    "shopThisMonth": "due this month",
    "shopAll": "still to buy",
    "shopNothing": "Nothing left to buy. Every gift on the list is given.",
-   "shopNoDate": "No date yet"
+   "shopNoDate": "No date yet",
+   "ideasTitle": "Ideas",
+   "ideasIntro": "Possibilities worth remembering. Nothing here counts in a total until it becomes a gift.",
+   "ideasEmpty": "No ideas yet. Add one and it stays out of the totals until you decide to buy it.",
+   "ideaAdd": "Add an idea",
+   "ideaWhat": "What is it",
+   "ideaWho": "Who for",
+   "ideaRough": "Rough cost, if you know it",
+   "ideaPromote": "Make it a gift",
+   "ideaDrop": "Drop it"
   },
   "ar": {
    "intro1Title": "الفكرة التي خطرت في يونيو",
@@ -384,7 +393,16 @@
    "shopThisMonth": "مستحق هذا الشهر",
    "shopAll": "بقي شراؤه",
    "shopNothing": "لم يبق شيء للشراء. كل هدية في القائمة أُهديت.",
-   "shopNoDate": "بلا تاريخ بعد"
+   "shopNoDate": "بلا تاريخ بعد",
+   "ideasTitle": "أفكار",
+   "ideasIntro": "احتمالات تستحق التذكّر. لا شيء هنا يدخل في أي مجموع حتى يصير هدية.",
+   "ideasEmpty": "لا أفكار بعد. أضف فكرة وتبقى خارج المجاميع حتى تقرر شراءها.",
+   "ideaAdd": "أضف فكرة",
+   "ideaWhat": "ما هي",
+   "ideaWho": "لمن",
+   "ideaRough": "تكلفة تقريبية، إن كنت تعرفها",
+   "ideaPromote": "اجعلها هدية",
+   "ideaDrop": "احذفها"
   }
  },
  "nav": [
