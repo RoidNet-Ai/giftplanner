@@ -352,7 +352,7 @@ def wide(lang, out_dir, kind, size, line_en, line_ar):
     """A wide store asset: brand and one line at the start, the screen at the end."""
     from PIL import Image as _Image
     cap = cfg.APP.get("captures_dir") or "store/captures"
-    src = os.path.join(ROOT, cap, (cfg.FEATURE["capture"] + ("_ar" if lang == "ar" else "")) + ".png")
+    src = os.path.join(ROOT, cap, "%s_%s.png" % (cfg.FEATURE["capture"], lang))
     if not os.path.exists(src):
         raise SystemExit("missing capture for %s: %s" % (kind, src))
     p = pal()
