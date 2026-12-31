@@ -1,0 +1,16 @@
+frame: calendar.png
+root: AppScope
+route: /calendar
+error-widget: absent
+text: Most gifts are forgotten, not unbought.
+text: Write every date you know
+text: 
+text: Birthdays, weddings, Eids, anniversaries and the school events that expect a gift. Ten minutes now is the whole list for the year.
+text: Add the next three months
+text: Add the fixed holidays
+text: Add the person, not the gift, first
+text: Note what they actually like
+text: Set a reminder two weeks out
+text: Mark all done
+text: Clear progress
+text: Start with the calendar

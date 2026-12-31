@@ -1,0 +1,16 @@
+frame: ideas.png
+root: AppScope
+route: /ideas
+error-widget: absent
+text: Specific beats expensive.
+text: Buy the thing they borrow from you
+text: 
+text: The book, the charger, the tool. A gift that removes a small recurring annoyance is remembered longer than a decorative one.
+text: Note what people borrow
+text: Give an experience when the house is full
+text: Keep sizes and colours on the entry
+text: Group gifts for the big occasions
+text: Write the idea down when it arrives
+text: Mark all done
+text: Clear progress
+text: Ideas that actually land

@@ -68,17 +68,17 @@ text: A budget divided across the list, which is how to keep one gift from eatin
 text: YOUR RECORDS
 text: Gifts
 text: 11 records
+text: 󰚻
+text: Calendar
+text: 
+text: The year's plan
+text: 
+text: Shopping list
+text: 
+text: Ideas
 text: Search
 text: 
 text: All
 text: Anniversary
 text: Other
 text: Total
-text: 
-text: 30 Dec 2026 · Holiday
-text: 28 Dec 2026 · Anniversary
-text: 24 Dec 2026 · Birthday
-text: 22 Dec 2026 · Holiday
-text: Nephew
-text: 20 Dec 2026 · Eid
-text: $25

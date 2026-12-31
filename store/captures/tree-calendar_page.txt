@@ -6,7 +6,7 @@ text: GIFTS
 text: Calendar
 text: Every gift on the day it falls due, so nothing is forgotten until the last week.
 text: 
-text: 1 Dec 2026
+text: Dec 2026
 text: 
 text: M
 text: T
@@ -44,6 +44,6 @@ text: 28
 text: 29
 text: 30
 text: 31
-text: 402 gifts due this month
+text: 9 gifts due this month
 text: Pick a day
 text: Days with a gift carry a dot. Tap one to see what is due.

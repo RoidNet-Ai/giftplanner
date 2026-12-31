@@ -1,0 +1,84 @@
+frame: home_ar.png
+root: RoidApp
+route: /home_ar
+error-widget: absent
+text: مخطط ميزانية الهدايا
+text: شريط السنة
+text: 
+text: الأشخاص
+text: 12 شهرًا، ومناسبات كل شهر وكلفته.
+text: $473
+text: هذه السنة
+text: 4
+text: تم الإهداء
+text: المخطط مقابل المنفق
+text: $493
+text: المخطط
+text: المنفق
+text: $20
+text: الباقي للإنفاق
+text: زفاف
+text: $180 / $185
+text: عيد ميلاد
+text: $120 / $108
+text: عطلة
+text: $88 / $83
+text: تخرج
+text: $35 / $35
+text: عيد
+text: $30 / $25
+text: $493 مخطط على 7 مناسبات
+text: ي
+text: ف
+text: م
+text: أ
+text: س
+text: 2
+text: ن
+text: 9
+text: د
+text: قادم
+text: 
+text: أم زوجي
+text: وشاح حرير · 22 ديسمبر 2026
+text: $45
+text: أمي
+text: طقم شاي خزفي · 24 ديسمبر 2026
+text: $72
+text: ابنة عمي
+text: إطار صورة · 28 ديسمبر 2026
+text: $22
+text: الجارة
+text: زيت زيتون وخبز · 30 ديسمبر 2026
+text: $18
+text: 
+text: إضافة
+text: الحاسبات
+text: الميزانية
+text: كل رقم يُحسب على هذا الهاتف مما تكتبه.
+text: 
+text: إجمالي ميزانية الهدايا
+text: ما يجمعه الأشخاص على قائمتك. الرقم غالباً يفسر القلق.
+text: 
+text: ما تبقى من الميزانية
+text: الميزانية ناقص ما أنفقته بالفعل.
+text: المتوسط لكل شخص
+text: ميزانية موزعة على القائمة، وهكذا لا تأكل هدية واحدة السنة.
+text: سجلاتك
+text: الهدايا
+text: 11 سجلاً
+text: 󰚻
+text: التقويم
+text: 
+text: خطة العام
+text: 
+text: قائمة الشراء
+text: 
+text: أفكار
+text: بحث
+text: 
+text: الكل
+text: ذكرى
+text: أخرى
+text: ⁨$473⁩
+text: الإجمالي

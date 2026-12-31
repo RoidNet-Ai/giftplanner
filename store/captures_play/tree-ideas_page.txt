@@ -5,6 +5,17 @@ error-widget: absent
 text: GIFTS
 text: Ideas
 text: Possibilities worth remembering. Nothing here counts in a total until it becomes a gift.
-text: No ideas yet. Add one and it stays out of the totals until you decide to buy it.
+text: Weekend at the coast
+text: $120
+text: Mum
+text: 
+text: Make it a gift
+text: 
+text: Drop it
+text: A proper chef knife
+text: $90
+text: Omar
+text: Concert tickets, front row
+text: Layla
 text: 
 text: Add an idea
