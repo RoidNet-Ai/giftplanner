@@ -2,7 +2,10 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:url_launcher/url_launcher.dart';
+
 import '../app.dart';
+import '../core/app_config.dart';
 import '../core/billing.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
@@ -136,6 +139,69 @@ class SettingsPage extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         SectionCard(
+          title: s.t('contactTitle'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (arabic)
+                FilledButton.icon(
+                  onPressed: () => launchUrl(
+                    Uri.parse(AppConfig.whatsappUrl(
+                      arabic: true,
+                      appName: c.spec.name(true),
+                    )),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  icon: const Icon(Icons.chat),
+                  label: Text(s.t('contactWhatsApp')),
+                )
+              else ...[
+                FilledButton.icon(
+                  onPressed: () => launchUrl(Uri.parse(AppConfig.emailUrl)),
+                  icon: const Icon(Icons.mail_outline),
+                  label: Text(s.t('contactEmail')),
+                ),
+                TextButton.icon(
+                  onPressed: () => launchUrl(
+                    Uri.parse(AppConfig.whatsappUrl(
+                      arabic: false,
+                      appName: c.spec.name(false),
+                    )),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  icon: const Icon(Icons.chat_outlined),
+                  label: Text(s.t('contactWhatsApp')),
+                ),
+              ],
+              TextButton.icon(
+                onPressed: () => launchUrl(
+                  Uri.parse(
+                      'https://play.google.com/store/apps/details?id=${c.spec.package}'),
+                  mode: LaunchMode.externalApplication,
+                ),
+                icon: const Icon(Icons.star_outline),
+                label: Text(s.t('rateApp')),
+              ),
+              TextButton(
+                onPressed: () => launchUrl(Uri.parse(AppConfig.privacyUrl),
+                    mode: LaunchMode.externalApplication),
+                child: Text(s.t('privacyPolicy')),
+              ),
+              TextButton(
+                onPressed: () => launchUrl(Uri.parse(AppConfig.termsUrl),
+                    mode: LaunchMode.externalApplication),
+                child: Text(s.t('termsOfUse')),
+              ),
+              TextButton(
+                onPressed: () => launchUrl(Uri.parse(AppConfig.website),
+                    mode: LaunchMode.externalApplication),
+                child: const Text('RoidNet'),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        SectionCard(
           title: s.t('privacyTitle'),
           child: Text(
             s.t('privacyBody'),
@@ -148,7 +214,7 @@ class SettingsPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FactRow(label: s.t('version'), value: '1.0.0'),
+              FactRow(label: s.t('version'), value: '1.1.0'),
               FactRow(label: 'Package', value: c.spec.package),
             ],
           ),

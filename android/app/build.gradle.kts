@@ -10,8 +10,13 @@ plugins {
 // CI (ADMOB_APP_ID_ANDROID); the Google test app id is only the fallback so a
 // proof build can start the SDK. Store builds inject the real id, and the Dart
 // side still refuses to request an ad unless the unit ids are real too.
+// Pinned by .github/scripts/pin_admob.py from the live AdMob record
+// named "giftplanner"; do not edit by hand.
+val pinnedAdmobAppId = ""
+
 val admobAppId: String =
     (System.getenv("ADMOB_APP_ID_ANDROID")
+        ?: pinnedAdmobAppId.takeIf { it.isNotEmpty() }
         ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
         ?.trim()
         ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }

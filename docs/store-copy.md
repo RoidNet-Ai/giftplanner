@@ -28,7 +28,7 @@ Each person carries their own line, so the question "what did I spend on them" h
 
 Three calculators cover the arithmetic: the year's total, what is left of a budget, and the cost per person when a list has to fit a number.
 
-Offline, no account, English and Arabic. It holds fifteen records as it stands; the one-time Pro unlock removes the ads and lifts that limit.
+Offline, no account, English and Arabic. It holds 15 records as it stands; the one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
@@ -40,7 +40,7 @@ Arabic:
 
 ثلاث حاسبات تغطي الحساب: مجموع العام، وما بقي من ميزانية، وتكلفة الشخص عندما يجب أن تناسب القائمة رقماً.
 
-يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ خمسة عشر سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
+يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ 15 سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
 
 ## App Store
 
@@ -77,11 +77,10 @@ same page.
 
 ## Declarations on the store page
 
-- Contains ads: yes, one banner. It is non-personalised only: the request is
+- Contains ads: yes, five formats (banner above the bottom bar, interstitial after a saved record, app-open on return from background, native in the records list labelled as an ad, rewarded for 5 extra free records). Pro removes all ads. It is non-personalised only: the request is
   built from a single constant in the app and a check fails the build if it ever
   asks for a personalised one. No tracking permission, no ATT prompt.
-- In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
-  the ads and lifts the free limit of 15 records.
+- In-app purchases: `pro_lifetime` one-time 6.99 USD and `pro_lifetime_discount` one-time 4.99 USD (discount offer shown when the first paywall is closed). Either removes all ads and lifts the free limit of 15 records. Prices matched across Google Play, Apple and RevenueCat; regional prices by the stores' standard conversion.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim
@@ -89,3 +88,6 @@ same page.
 - No shopping and no price comparison: it plans the spend, it does not make the purchase.
 - No reminders sent to other people and no shared list.
 - No gift suggestions generated for you; the ideas are yours.
+
+- Rewarded ads add 5 free records each; the free limit (15) is shown in the app before it is reached.
+- Version 1.1.0+2 prepared 2026-12-31; not submitted before Muhammad's APK test.

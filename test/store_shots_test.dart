@@ -25,7 +25,6 @@ import 'package:giftplanner/app.dart';
 import 'package:giftplanner/core/theme.dart';
 import 'package:giftplanner/data/store.dart';
 import 'package:giftplanner/ui/library_page.dart';
-import 'package:giftplanner/ui/records_page.dart';
 import 'package:giftplanner/ui/record_editor.dart';
 import 'package:giftplanner/ui/signature_page.dart';
 import 'package:giftplanner/ui/tools_page.dart';
