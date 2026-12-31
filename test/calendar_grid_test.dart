@@ -38,7 +38,7 @@ void main() {
     for (final arabic in [false, true]) {
       final labels = weekdayLabels(arabic);
       expect(labels.length, 7);
-      expect(labels.toSet().length, arabic ? 7 : 6,
+      expect(labels.toSet().length, arabic ? 7 : 5,
           reason: 'English repeats T and S, which is why the grid cannot be '
               'checked by label alone');
     }
@@ -46,7 +46,8 @@ void main() {
 
   test('a cell outside the month draws nothing', () {
     expect(dayAt(-1, 1, 31), isNull);
-    expect(dayAt(31, 1, 31), isNull);
-    expect(dayAt(30, 1, 31), 31);
+    expect(dayAt(31, 1, 31), 31, reason: 'cell 31 is the 31st when one cell is blank');
+    expect(dayAt(32, 1, 31), isNull);
+    expect(dayAt(30, 1, 31), 30);
   });
 }
