@@ -144,6 +144,38 @@ def _paper_row(im, row, paper):
     return True
 
 
+
+def _clean_top(path, after=0.06):
+    """The first row below the app's title block that is background all across.
+
+    A fixed share of the height put the cut through the middle of the screen's own
+    heading - "The year strip" sliced through its glyphs - which is the same defect
+    as a bottom cut through a row, moved to the top edge.
+    """
+    from collections import Counter
+    im = Image.open(path).convert("RGBA")
+    base = Image.new("RGB", im.size, (255, 255, 255))
+    base.paste(im, (0, 0), im)
+    w, h = base.size
+    px = base.load()
+    xs = list(range(int(w * 0.06), int(w * 0.94), 4))
+    c = Counter()
+    for y in range(0, h, 5):
+        for x in xs:
+            c[px[x, y]] += 1
+    want = c.most_common(1)[0][0]
+    def row_ok(y):
+        for x in xs:
+            p = px[x, y]
+            if abs(p[0] - want[0]) > 3 or abs(p[1] - want[1]) > 3 or abs(p[2] - want[2]) > 3:
+                return False
+        return True
+    for y in range(int(h * after), int(h * 0.4)):
+        if row_ok(y) and row_ok(y + 1):
+            return y
+    return int(h * after)
+
+
 def frame(shot_cfg, lang, out, profile="apple"):
     capture, offset, cap_en, cap_ar = shot_cfg[:4]
     phone_h = shot_cfg[4] if len(shot_cfg) > 4 else None
@@ -265,7 +297,7 @@ def graphics(lang, out_dir):
     from PIL import Image as _Img
     _im2 = _Img.open(src)
     _crop = os.path.join(tempfile.gettempdir(), "feature_%s.png" % lang)
-    _im2.crop((0, int(_im2.height * 0.055), _im2.width, _im2.height)).save(_crop)
+    _im2.crop((0, _clean_top(src), _im2.width, _im2.height)).save(_crop)
     src = _crop
     _cw, _ch = _Img.open(src).size
     dev_h = 412
@@ -321,7 +353,7 @@ def wide(lang, out_dir, kind, size, line_en, line_ar):
     rtl = lang == "ar"
     W, H = size
     _im0 = _Image.open(src)
-    _crop_top = int(_im0.height * 0.055)
+    _crop_top = _clean_top(src)
     _crop = os.path.join(tempfile.gettempdir(), "wide_%s_%s.png" % (kind, lang))
     _im0.crop((0, _crop_top, _im0.width, _im0.height)).save(_crop)
     src = _crop
@@ -330,7 +362,7 @@ def wide(lang, out_dir, kind, size, line_en, line_ar):
     # aspect, so no row is cut at the card's edge.
     # Start the mock below the app's title bar: the canvas already prints the
     # app name, and the screen's own bar printed it a second time right above it.
-    _crop_top = int(_Image.open(src).height * 0.055)
+    _crop_top = _clean_top(src)
     dev_h = int(H * 0.80)
     dev_w = int(round(dev_h * w_img / float(h_img)))
     if dev_w > W * 0.34:
