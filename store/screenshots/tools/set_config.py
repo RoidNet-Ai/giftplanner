@@ -23,7 +23,7 @@ APP = {
     "motif": "checklist",
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "3efe43f",
+    "captures_commit": "4da769e4",
     "phone_bottom": True,
 }
 
