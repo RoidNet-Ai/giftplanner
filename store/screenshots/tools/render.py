@@ -11,6 +11,7 @@ writes the frames into --out. The repo root is found from this file's path
 (store/screenshots/tools/render.py -> three levels up), or pass --repo.
 """
 import argparse, os, subprocess, sys, tempfile
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -127,9 +128,14 @@ def _paper_row(im, row, paper):
     """
     if row is None or row <= 0 or row >= im.height - 1:
         return True
-    g = im.convert("RGB")
-    px = g.load()
+    # A capture with transparency converts to black, and a black row is "not
+    # paper" for every frame - the check then fails frames that are perfectly
+    # clean. Composite over the paper colour before reading anything.
     want = tuple(int(paper[i:i + 2], 16) for i in (1, 3, 5))
+    base = im.convert("RGBA")
+    g = Image.new("RGB", base.size, want)
+    g.paste(base, (0, 0), base)
+    px = g.load()
     tol = 6
     for x in range(0, g.width, 5):
         r, gg, b = px[x, row]
@@ -161,8 +167,27 @@ def frame(shot_cfg, lang, out, profile="apple"):
     # built. Cropping in css px with a negative margin put the cut at a position
     # that depended on the card's scale, so the same number landed inside the
     # app's heading in one language and in the gap above it in the other.
+    # A band crop: show [band_top, band_bottom] of the capture, scaled up to fill
+    # the card. For a screen that is card-dense to its own bottom there is no gap
+    # low enough to end a card on, and dropping the screen would break the rule
+    # that every frame is a different real screen. The band's own bottom edge is
+    # the frame's bottom edge, so the cut still lands where the app has nothing.
+    band = (cfg.BANDS or {}).get("%s|%s|%s" % (profile, capture, lang))
+    if band:
+        from PIL import Image as _Ib
+        _im = _Ib.open(src)
+        cropped = os.path.join(tempfile.gettempdir(),
+                               "band_%s_%s_%d_%d.png" % (capture, lang, band[0], band[1]))
+        _im.crop((0, band[0], _im.width, band[1])).save(cropped)
+        src = cropped
+        band_h = band[1] - band[0]
+        phone_h = int(round(band_h * canvas2.PROFILES[profile]["phone_w"] / float(_im.width)))
+        # The band's height is the card's height: the shared bottom line is not
+        # used here, or it would override the crop and put the cut back.
+        bottom = None
+        phone_bottom = None
     shift = ""
-    if offset:
+    if offset and not band:
         from PIL import Image
         cropped = os.path.join(tempfile.gettempdir(),
                                "crop_%s_%s_%d.png" % (capture, lang, offset))
@@ -238,6 +263,10 @@ def graphics(lang, out_dir):
     # height clipped the bottom of the screen, which is the cut rule again in a
     # graphic that has no sidecar to catch it.
     from PIL import Image as _Img
+    _im2 = _Img.open(src)
+    _crop = os.path.join(tempfile.gettempdir(), "feature_%s.png" % lang)
+    _im2.crop((0, int(_im2.height * 0.055), _im2.width, _im2.height)).save(_crop)
+    src = _crop
     _cw, _ch = _Img.open(src).size
     dev_h = 412
     dev_w = int(round(dev_h * _cw / float(_ch)))
@@ -291,9 +320,17 @@ def wide(lang, out_dir, kind, size, line_en, line_ar):
     p = pal()
     rtl = lang == "ar"
     W, H = size
+    _im0 = _Image.open(src)
+    _crop_top = int(_im0.height * 0.055)
+    _crop = os.path.join(tempfile.gettempdir(), "wide_%s_%s.png" % (kind, lang))
+    _im0.crop((0, _crop_top, _im0.width, _im0.height)).save(_crop)
+    src = _crop
     w_img, h_img = _Image.open(src).size
     # The whole screen sits inside the card: the card takes the capture's own
     # aspect, so no row is cut at the card's edge.
+    # Start the mock below the app's title bar: the canvas already prints the
+    # app name, and the screen's own bar printed it a second time right above it.
+    _crop_top = int(_Image.open(src).height * 0.055)
     dev_h = int(H * 0.80)
     dev_w = int(round(dev_h * w_img / float(h_img)))
     if dev_w > W * 0.34:
