@@ -281,7 +281,10 @@ void main() {
       Directory(_shootDir).createSync(recursive: true);
 
       for (final arabic in [false, true]) {
-        final suffix = arabic ? '_ar' : '';
+        // Both languages carry their token: the capture guard only recognises
+        // a locale pair when each name declares a language, and a bare name
+        // declares none.
+        final suffix = arabic ? '_ar' : '_en';
         final controller = await _boot(arabic: arabic);
         final key = GlobalKey();
         await tester.pumpWidget(

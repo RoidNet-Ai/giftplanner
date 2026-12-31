@@ -82,7 +82,13 @@ def capture_path(name, lang, profile="apple"):
         d = cfg.APP.get("captures_dir_play") or d
     if profile == "ipad":
         d = cfg.APP.get("captures_dir_tablet") or d
-    return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
+    # Both languages carry their token. The shared capture guard recognises a
+    # locale pair only when each name declares a language - first, after a
+    # device prefix, or last - and a bare name declares none, so an Arabic file
+    # and a nameless English one were never read as one screen in two languages.
+    # On the tablet pass, where the two are 1 to 2 percent apart, that made every
+    # pair look like one picture shot twice.
+    return os.path.join(ROOT, d, "%s_%s.png" % (name, lang))
 
 
 def _ink_rows(im):
