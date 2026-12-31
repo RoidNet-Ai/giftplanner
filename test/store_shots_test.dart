@@ -324,7 +324,7 @@ void main() {
         // draws on the ones a person would recognise: when the gifts are due,
         // what to give by relationship, and the year's plan. Same page, same
         // first rule opened, its own name so each is its own capture.
-        for (final chapterId in const ['calendar', 'ideas', 'plan']) {
+        for (final chapterId in const ['calendar', 'ideas', 'plan', 'buying']) {
           final extraKey = GlobalKey();
           final extra = controller.content.chapters.firstWhere(
             (c) => c.id == chapterId,
