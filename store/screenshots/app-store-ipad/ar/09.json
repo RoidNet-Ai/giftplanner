@@ -1,0 +1,12 @@
+{
+ "bottom": 2500,
+ "capture": "crop_buying_ar_208.png",
+ "capture_row_at_cut": 2941,
+ "cut_paper": true,
+ "frame": "09.png",
+ "lang": "ar",
+ "offset": 208,
+ "phone_h": 1520,
+ "phone_top": 980,
+ "profile": "ipad"
+}
