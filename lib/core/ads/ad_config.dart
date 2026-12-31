@@ -24,18 +24,18 @@ class AdConfig {
       AdRequest(nonPersonalizedAds: true);
 
   // Pinned by .github/scripts/pin_admob.py; do not edit by hand.
-  static const String _pinnedAppAndroid = '';
-  static const String _pinnedAppIos = '';
-  static const String _pinnedBannerAndroid = '';
-  static const String _pinnedBannerIos = '';
-  static const String _pinnedInterstitialAndroid = '';
-  static const String _pinnedInterstitialIos = '';
-  static const String _pinnedRewardedAndroid = '';
-  static const String _pinnedRewardedIos = '';
-  static const String _pinnedNativeAndroid = '';
-  static const String _pinnedNativeIos = '';
-  static const String _pinnedAppOpenAndroid = '';
-  static const String _pinnedAppOpenIos = '';
+  static const String _pinnedAppAndroid = 'ca-app-pub-1953373847953177~6938984727';
+  static const String _pinnedAppIos = 'ca-app-pub-1953373847953177~7377280061';
+  static const String _pinnedBannerAndroid = 'ca-app-pub-1953373847953177/8227327308';
+  static const String _pinnedBannerIos = 'ca-app-pub-1953373847953177/1686658046';
+  static const String _pinnedInterstitialAndroid = 'ca-app-pub-1953373847953177/6855224246';
+  static const String _pinnedInterstitialIos = 'ca-app-pub-1953373847953177/2975000625';
+  static const String _pinnedRewardedAndroid = 'ca-app-pub-1953373847953177/8690361733';
+  static const String _pinnedRewardedIos = 'ca-app-pub-1953373847953177/8060494709';
+  static const String _pinnedNativeAndroid = 'ca-app-pub-1953373847953177/2667878863';
+  static const String _pinnedNativeIos = 'ca-app-pub-1953373847953177/8850143830';
+  static const String _pinnedAppOpenAndroid = 'ca-app-pub-1953373847953177/7728633857';
+  static const String _pinnedAppOpenIos = 'ca-app-pub-1953373847953177/1035232994';
 
   static const String _envAppAndroid =
       String.fromEnvironment('ADMOB_APP_ID_ANDROID');
