@@ -1,0 +1,51 @@
+frame: calendar_page_ar.png
+root: AppScope
+route: /calendar_page_ar
+error-widget: absent
+text: الهدايا
+text: التقويم
+text: كل هدية في يومها، فلا يُنسى شيء حتى الأسبوع الأخير.
+text: 
+text: 1 ديسمبر 2026
+text: 
+text: ن
+text: ث
+text: ر
+text: خ
+text: ج
+text: س
+text: ح
+text: 1
+text: 2
+text: 3
+text: 4
+text: 5
+text: 6
+text: 7
+text: 8
+text: 9
+text: 10
+text: 11
+text: 12
+text: 13
+text: 14
+text: 15
+text: 16
+text: 17
+text: 18
+text: 19
+text: 20
+text: 21
+text: 22
+text: 23
+text: 24
+text: 25
+text: 26
+text: 27
+text: 28
+text: 29
+text: 30
+text: 31
+text: 402 هدايا مستحقة هذا الشهر
+text: اختر يومًا
+text: الأيام التي فيها هدية تحمل نقطة. اضغط عليها لترى ما هو مستحق.

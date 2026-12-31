@@ -1,0 +1,10 @@
+frame: ideas_page.png
+root: AppScope
+route: /ideas_page
+error-widget: absent
+text: GIFTS
+text: Ideas
+text: Possibilities worth remembering. Nothing here counts in a total until it becomes a gift.
+text: No ideas yet. Add one and it stays out of the totals until you decide to buy it.
+text: 
+text: Add an idea
