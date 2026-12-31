@@ -383,6 +383,23 @@ void main() {
         await _pumpPage(tester, controller, shopKey, const ShoppingPage());
         await _shoot(tester, shopKey, 'shopping$suffix');
 
+        // Three ideas, because an empty ideas page is a heading over nothing and
+        // says less about the page than one with something in it. They are
+        // added to the same controller the other frames use and are not gifts:
+        // no total on any other frame moves because of them, which is the
+        // distinction the page exists to make.
+        for (final idea in const [
+          ['Weekend at the coast', 'Mum', 120],
+          ['A proper chef knife', 'Omar', 90],
+          ['Concert tickets, front row', 'Layla', 0],
+        ]) {
+          await controller.addIdea({
+            'id': 'seed-idea-${idea[0]}',
+            'title': idea[0],
+            'person': idea[1],
+            'amount': idea[2],
+          });
+        }
         final ideasKey = GlobalKey();
         await _pumpPage(tester, controller, ideasKey, const IdeasPage());
         await _shoot(tester, ideasKey, 'ideas_page$suffix');

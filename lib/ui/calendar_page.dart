@@ -63,10 +63,16 @@ class _CalendarPageState extends State<CalendarPage> {
     final daysInMonth = DateTime(_month.year, _month.month + 1, 0).day;
     final firstWeekday = DateTime(_month.year, _month.month, 1).weekday; // 1 = Monday
     final leading = firstWeekday - 1;
-    final monthTotal = byDay.entries.where((e) {
-      final d = parseDate(e.key);
-      return d != null && d.year == _month.year && d.month == _month.month;
-    }).fold<num>(0, (sum, e) => sum + e.value.fold<num>(0, (a, r) => a + c.amountOf(r)));
+    // Counted in gifts, not in money: the line under the grid says how many are
+    // due this month, and passing the month's total through a counted string
+    // printed "402 gifts due this month" on a month with eleven.
+    var monthCount = 0;
+    for (final entry in byDay.entries) {
+      final d = parseDate(entry.key);
+      if (d != null && d.year == _month.year && d.month == _month.month) {
+        monthCount += entry.value.length;
+      }
+    }
 
     final selectedKey = _selected == null ? null : isoDate(_selected!);
     final selected = selectedKey == null ? const <Map<String, dynamic>>[] : (byDay[selectedKey] ?? const []);
@@ -93,7 +99,7 @@ class _CalendarPageState extends State<CalendarPage> {
                     ),
                     Expanded(
                       child: Text(
-                        formatDate(DateTime(_month.year, _month.month), arabic),
+                        '${formatMonth(_month.month, arabic)} ${_month.year}',
                         textAlign: TextAlign.center,
                         style: theme.textTheme.titleMedium,
                       ),
@@ -131,7 +137,7 @@ class _CalendarPageState extends State<CalendarPage> {
           ),
           const SizedBox(height: 12),
           Text(
-            s.tn('giftsThisMonth', monthTotal.toInt()),
+            s.tn('giftsThisMonth', monthCount),
             style: theme.textTheme.bodyMedium,
           ),
           const SizedBox(height: 16),
