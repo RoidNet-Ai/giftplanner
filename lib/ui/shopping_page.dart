@@ -2,7 +2,6 @@ import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/theme.dart';
 import '../data/store.dart';
 import 'widgets.dart';
 
@@ -21,7 +20,6 @@ class ShoppingPage extends StatelessWidget {
     final c = AppScope.of(context);
     final s = c.strings;
     final theme = Theme.of(context);
-    final p = Palette.of(c.spec, theme.brightness);
     final arabic = c.arabic;
     final now = clock.now();
     final dateField = c.spec.record.dateField;
