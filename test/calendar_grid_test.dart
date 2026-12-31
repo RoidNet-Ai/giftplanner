@@ -51,11 +51,19 @@ void main() {
     // either.
     final first = DateTime(2026, 12, 1);
     final leading = leadingBlanks(first);
+    // The mirror changes where a column is drawn, not which day a cell holds:
+    // the cell at index `leading` is still the 1st, and in a right-to-left grid
+    // it is drawn `leading` columns from the right edge, under the label at the
+    // same index in the rotated list.
+    expect(dayAt(leading, leading, 31), 1);
+    expect(weekdayLabels(true)[leading], 'ث',
+        reason: 'the label above the 1st is Tuesday in the mirrored grid too');
+    // And the column it is drawn in, counted from the right, is the same number
+    // of columns as from the left in the English grid.
     const columns = 7;
-    final fromRight = columns - leading - 1;
-    expect(dayAt(fromRight, leading, 31), 1,
-        reason: 'the 1st is the second column from the right in December 2026');
-    expect(weekdayLabels(true)[fromRight], 'ث');
+    expect(columns - 1 - leading, 5,
+        reason: 'December 2026 starts on a Tuesday, so it is five columns from '
+            'the right edge');
   });
 
   test('a cell outside the month draws nothing', () {
