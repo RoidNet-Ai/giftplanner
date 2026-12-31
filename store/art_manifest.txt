@@ -3,6 +3,8 @@
 # The script lives in the kit, not in this repo: an app has no scripts/art_manifest.py.
 # A line that no longer matches is a graphic that changed without the manifest,
 # which is how a stale count or a stale screenshot reaches a store page.
+store/icon-1024.png	a4058c25c756b72381c3388948485c3902bbe0b56cdc5a7c88b097ec85e44d47
+store/icon-512.png	75c7fdeb52887fc22bc0e63b2b3fb3e25f1a897a4036d9d59ea433d624ad2eaa
 store/screenshots/app-store-ipad/ar/01.png	ebbcf186db5a0c86daa1a733fcfbbbf28d32df605b92b972c610a07406fac49d
 store/screenshots/app-store-ipad/ar/02.png	6cefd07134eb1778c2ad4053b1068edd6c9e5c28e4b5b73250344702b62bf9bd
 store/screenshots/app-store-ipad/ar/03.png	f74dd089f8dfdb2002b7f9b6fc2057c103ac8f01f14b4af435c6351dc6c2cf04
