@@ -95,6 +95,12 @@ String formatDate(DateTime date, bool arabic) {
   return '${date.day} ${months[date.month - 1]} ${date.year}';
 }
 
+/// The month's own name, for a page that lists months rather than dates.
+String formatMonth(int month, bool arabic) {
+  final months = arabic ? _monthsAr : _monthsEn;
+  return months[(month - 1).clamp(0, 11)];
+}
+
 String isoDate(DateTime date) {
   final m = date.month.toString().padLeft(2, '0');
   final d = date.day.toString().padLeft(2, '0');

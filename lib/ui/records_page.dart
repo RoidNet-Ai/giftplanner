@@ -12,6 +12,7 @@ import 'record_editor.dart';
 import 'record_view.dart';
 import 'share_page.dart';
 import 'calendar_page.dart';
+import 'plan_page.dart';
 import 'widgets.dart';
 
 class RecordsPage extends StatefulWidget {
@@ -114,12 +115,25 @@ class _RecordsPageState extends State<RecordsPage> {
                 // both read the same records.
                 Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: OutlinedButton.icon(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => const CalendarPage()),
-                    ),
-                    icon: const Icon(Icons.calendar_month, size: 18),
-                    label: Text(s.t('calendarTitle')),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const CalendarPage()),
+                        ),
+                        icon: const Icon(Icons.calendar_month, size: 18),
+                        label: Text(s.t('calendarTitle')),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const PlanPage()),
+                        ),
+                        icon: const Icon(Icons.savings_outlined, size: 18),
+                        label: Text(s.t('planTitle')),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 12),
