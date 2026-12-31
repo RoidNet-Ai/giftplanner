@@ -151,6 +151,38 @@ String _shootDir = '';
 Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   final dir = _shootDir.isEmpty ? captureDir() : _shootDir;
   final path = '$dir/$name.png';
+  // Evidence for the shared capture guard, written in the same breath as the
+  // PNG from the tree being rasterised: which frame, the app root found in
+  // it, whether an ErrorWidget stood in for a screen, and the visible words.
+  // A frame with no tree dump beside it is UNVERIFIED and fails the run.
+  final texts = <String>{};
+  var root = '';
+  var errorWidget = false;
+  void walk(Element element) {
+    final widget = element.widget;
+    final type = widget.runtimeType.toString();
+    if (root.isEmpty &&
+        (type == 'RoidApp' || type == 'AppScope' || type == 'MaterialApp')) {
+      root = type;
+    }
+    if (type == 'ErrorWidget') errorWidget = true;
+    String? text;
+    if (widget is Text) text = widget.data;
+    if (widget is RichText) text = widget.text.toPlainText();
+    final clean = text?.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (clean != null && clean.isNotEmpty) texts.add(clean);
+    element.visitChildren(walk);
+  }
+
+  key.currentContext!.visitChildElements(walk);
+  File('$dir/tree-$name.txt').writeAsStringSync([
+    'frame: $name.png',
+    'root: $root',
+    'route: /$name',
+    'error-widget: ${errorWidget ? 'present' : 'absent'}',
+    for (final text in texts.take(80)) 'text: $text',
+    '',
+  ].join('\n'));
   if (File(path).existsSync()) return;
   final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
