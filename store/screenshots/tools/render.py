@@ -68,6 +68,8 @@ def capture_path(name, lang, profile="apple"):
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
     if profile == "play":
         d = cfg.APP.get("captures_dir_play") or d
+    if profile == "ipad":
+        d = cfg.APP.get("captures_dir_tablet") or d
     return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
 
 
@@ -140,8 +142,9 @@ def frame(shot_cfg, lang, out, profile="apple"):
         _require_gap(im, offset, im.height)
         im.crop((0, offset, im.width, im.height)).save(cropped)
         src = cropped
+    screen_w = canvas2.PROFILES[profile]["screen_w"]
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:396px'></div>" % (shift, src))
+             "style='display:block;width:%dpx'></div>" % (shift, src, screen_w))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
     meta = {}
@@ -149,7 +152,8 @@ def frame(shot_cfg, lang, out, profile="apple"):
                                motif=cfg.APP["motif"], profile=profile,
                                phone_h=phone_h,
                                phone_bottom=bottom, meta=meta)
-    size = (1080, 1920) if profile == "play" else (1290, 2796)
+    _pr = canvas2.PROFILES[profile]
+    size = (_pr["W"], _pr["H"])
     made = shot(html, out, size)
     # The frame carries the numbers it was shot from, so a witness reads a
     # measured row instead of re-deriving the layout: the capture, the crop it
@@ -159,7 +163,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         import json
         from PIL import Image as _Image
         cap_w = _Image.open(src).width
-        phone_w = 790 if profile == "play" else 1158
+        phone_w = _pr["phone_w"]
         side = {
             "frame": os.path.basename(out),
             "capture": os.path.basename(src),
@@ -216,14 +220,73 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
         icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name, promise, src)
     shot(html, os.path.join(out_dir, lang, "feature.png"), (1024, 500))
 
-    if not cfg.SEARCH:
-        return
-    claim = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
-    inner = "<div style='line-height:0'><img src='file://%s' style='display:block;width:396px'></div>" % src
-    html = canvas2.canvas_html(p, lang, name, claim, "", inner, motif=cfg.APP["motif"],
-                               phone_top=cfg.SEARCH["phone_top"],
-                               headline_size=cfg.SEARCH["headline_size"])
-    shot(html, os.path.join(out_dir, lang, "search.png"), (1290, 2796))
+    # The search asset and the header are their own canvases, not a frame with a
+    # different size: 3840x2560 (3:2) and 3840x1646 (7:3), both wider than any
+    # frame canvas, with the brand and the line at the start and the screen at
+    # the end. Rendered at the size they ship at, never scaled up after.
+    wide(lang, out_dir, "search", (3840, 2560),
+         cfg.SEARCH["claim_en"], cfg.SEARCH["claim_ar"])
+    wide(lang, out_dir, "header", (3840, 1646),
+         cfg.HEADER["line_en"], cfg.HEADER["line_ar"])
+
+
+def wide(lang, out_dir, kind, size, line_en, line_ar):
+    """A wide store asset: brand and one line at the start, the screen at the end."""
+    from PIL import Image as _Image
+    cap = cfg.APP.get("captures_dir") or "store/captures"
+    src = os.path.join(ROOT, cap, (cfg.FEATURE["capture"] + ("_ar" if lang == "ar" else "")) + ".png")
+    if not os.path.exists(src):
+        raise SystemExit("missing capture for %s: %s" % (kind, src))
+    p = pal()
+    rtl = lang == "ar"
+    W, H = size
+    w_img, h_img = _Image.open(src).size
+    # The whole screen sits inside the card: the card takes the capture's own
+    # aspect, so no row is cut at the card's edge.
+    dev_h = int(H * 0.80)
+    dev_w = int(round(dev_h * w_img / float(h_img)))
+    if dev_w > W * 0.34:
+        dev_w = int(W * 0.34)
+        dev_h = int(round(dev_w * h_img / float(w_img)))
+    name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
+    line = line_en if lang == "en" else line_ar
+    k = W / 3840.0
+    html = """<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">
+<style>%s
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:%dpx;height:%dpx;overflow:hidden}
+.g{position:relative;width:%dpx;height:%dpx;overflow:hidden;
+ background:linear-gradient(120deg,%s 0%%,%s 68%%,%s 100%%);color:#fff;
+ font-family:'Almarai',sans-serif}
+.txt{position:absolute;inset-inline-start:%dpx;top:0;bottom:0;width:%dpx;
+ display:flex;flex-direction:column;justify-content:center}
+.kicker{display:flex;align-items:center;gap:%dpx;margin-bottom:%dpx}
+.icon{width:%dpx;height:%dpx;border-radius:%dpx;background:rgba(255,255,255,.16);
+ display:flex;align-items:center;justify-content:center;padding:%dpx}
+.name{font-size:%dpx;font-weight:700;color:rgba(255,255,255,.96)}
+h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
+.rule{width:%dpx;height:%dpx;border-radius:%dpx;background:%s;margin-top:%dpx}
+.dev{position:absolute;inset-inline-end:%dpx;top:%dpx;border-radius:%dpx;
+ overflow:hidden;background:%s;box-shadow:0 60px 140px rgba(0,0,0,.45)}
+.dev img{display:block;width:%dpx}
+</style></head><body><div class="g">
+<div class="txt">
+ <div class="kicker"><div class="icon">%s</div><span class="name">%s</span></div>
+ <h1>%s</h1><div class="rule"></div>
+</div>
+<div class="dev"><img src="file://%s"></div>
+</div></body></html>""" % (
+        lang, "rtl" if rtl else "ltr", fonts_css(rtl), W, H, W, H,
+        p.primary, p.deep, darken(p.deep, 0.22),
+        int(210 * k), int(W - 2 * 210 * k - dev_w - 160 * k),
+        int(34 * k), int(56 * k), int(124 * k), int(124 * k), int(38 * k), int(26 * k),
+        int(78 * k), int(150 * k), int(220 * k), int(12 * k), int(6 * k), p.accent, int(64 * k),
+        int(210 * k), int((H - dev_h) / 2), int(74 * k), p.paper, dev_w,
+        icon(MOTIFS.get(cfg.APP["motif"], "list"), int(60 * k), "#fff"), name, line, src)
+    # Their own folder: graphics/ holds only the Play feature graphic, and a
+    # 3840-wide asset dropped in beside it is a file no store upload looks for.
+    base = os.path.dirname(out_dir)
+    shot(html, os.path.join(base, "wide", lang, "%s.png" % kind), size)
 
 
 def main():
@@ -231,7 +294,8 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both",
+                    choices=["apple", "play", "ipad", "both", "all"])
     ap.add_argument("--skip-graphics", action="store_true")
     ap.add_argument("--allow-partial", action="store_true",
                     help="render fewer than every shipped language on purpose")
@@ -254,18 +318,23 @@ def main():
                              + ", ".join(skipped))
     made = 0
     for lang in langs:
-        if args.profile in ("apple", "both"):
+        if args.profile in ("apple", "both", "all"):
             for i, s in enumerate(cfg.APPLE, start=1):
                 frame(s, lang, os.path.join(args.out, "app-store", lang, "%02d.png" % i))
                 made += 1
-        if args.profile in ("play", "both"):
+        if args.profile in ("play", "both", "all"):
             for i, s in enumerate(cfg.PLAY, start=1):
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
                 made += 1
-        if not args.skip_graphics and args.profile in ("apple", "play", "both"):
+        if args.profile in ("ipad", "all"):
+            for i, s in enumerate(cfg.IPAD, start=1):
+                frame(s, lang, os.path.join(args.out, "app-store-ipad", lang, "%02d.png" % i),
+                      profile="ipad")
+                made += 1
+        if not args.skip_graphics and args.profile in ("apple", "play", "both", "all"):
             graphics(lang, os.path.join(args.out, "graphics"))
-            made += 2
+            made += 3
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
 
     # A render is not done until the frames are known to be free of the

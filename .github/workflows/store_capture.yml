@@ -19,6 +19,6 @@ jobs:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/store-capture.yml@main
     with:
       capture_command: flutter test test/store_shots_test.dart
-      artifact_dirs: store/captures store/captures_play
-      compose_command: python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
-      frame_dirs: store/screenshots/app-store store/screenshots/google-play store/screenshots/graphics
+      artifact_dirs: store/captures store/captures_play store/captures_tablet
+      compose_command: python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile all
+      frame_dirs: store/screenshots/app-store store/screenshots/app-store-ipad store/screenshots/google-play store/screenshots/graphics store/screenshots/wide
