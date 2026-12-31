@@ -22,3 +22,6 @@ store/screenshots/tools/out/
 # capture run wrote nothing.
 store/captures/
 store/captures_play/
+__pycache__/
+*.pyc
+store/art/
