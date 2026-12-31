@@ -1,0 +1,20 @@
+Gift Budget Planner - App Review Notes
+
+Purpose and audience: A gift list by person and occasion with budget, date, bought/given state and a year total. For adults, in Arabic and English.
+
+Access: no account, no login, no demo credentials. Everything works
+offline on the device. Onboarding can be skipped; example data is
+labelled and can be cleared in Settings.
+
+Free and paid: 15 records free (shown in the app), plus 5
+more per rewarded ad. One-time Pro unlock pro_lifetime (6.99
+USD) and the same unlock as pro_lifetime_discount (4.99
+USD, shown when the first paywall is closed) remove all ads and lift
+the record limit. Restore Purchases is in Settings and on the paywall.
+
+External services: Google AdMob (non-personalized ads, no tracking, no
+ATT prompt) and RevenueCat for purchases. No server, no analytics, no
+user content leaves the device except a file the user exports/shares.
+
+Regional differences: none in features. Arabic UI shows a WhatsApp
+contact button; English UI shows support email first.

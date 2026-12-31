@@ -11,6 +11,7 @@ import '../share/share_store.dart';
 import '../share/wishlist_share.dart';
 
 import '../core/l10n.dart';
+import '../core/billing.dart';
 import 'spec.dart';
 
 const Map<String, String> currencySymbols = {
@@ -525,7 +526,20 @@ class AppController extends ChangeNotifier {
     await _prefs.setString('records', jsonEncode(records));
   }
 
-  bool get atFreeLimit => records.length >= spec.freeLimit;
+  /// Extra free records earned by watching rewarded ads, kept on device.
+  int get rewardedExtra => _prefs.getInt('rewarded_extra_records') ?? 0;
+
+  int get effectiveFreeLimit => spec.freeLimit + rewardedExtra;
+
+  Future<void> addRewardedExtra(int count) async {
+    await _prefs.setInt('rewarded_extra_records', rewardedExtra + count);
+    notifyListeners();
+  }
+
+  /// Pro is never blocked; free stops at the free limit plus any rewarded
+  /// extra records.
+  bool get atFreeLimit =>
+      !Billing.isPro.value && records.length >= effectiveFreeLimit;
 
   // Checklist progress -----------------------------------------------------
 

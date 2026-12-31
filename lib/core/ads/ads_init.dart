@@ -17,6 +17,9 @@ class AdsInit {
   static final Completer<void> _ready = Completer<void>();
 
   static AdsState state = AdsState.unconfigured;
+
+  /// When a fullscreen ad last closed; app-open waits 30 seconds after it.
+  static DateTime? lastFullscreenDismissedAt;
   static String? error;
 
   static Future<void> whenReady() =>

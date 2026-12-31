@@ -1,4 +1,5 @@
 import 'dart:io';
+import '../core/ads/fullscreen_ads.dart';
 
 import 'package:clock/clock.dart';
 import 'package:image_picker/image_picker.dart';
@@ -130,6 +131,8 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(s.t('saved'))),
     );
+    // Natural break: a record was just saved. Capped inside, Pro excluded.
+    FullscreenAds.maybeShowInterstitial();
   }
 
   Future<void> _delete() async {

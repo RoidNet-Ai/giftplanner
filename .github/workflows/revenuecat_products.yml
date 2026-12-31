@@ -1,0 +1,21 @@
+name: RevenueCat products (giftplanner)
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply changes (false = plan only)'
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  products:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure RevenueCat products/entitlement/offerings
+        env:
+          REVENUECAT_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+        run: python3 tools/qa/revenuecat_products.py ${{ inputs.apply && 'apply' || 'plan' }}

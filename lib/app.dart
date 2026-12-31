@@ -1,8 +1,14 @@
+import 'package:clock/clock.dart';
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/ads/ads_init.dart';
+import 'core/ads/banner_ad_bar.dart';
+import 'core/ads/fullscreen_ads.dart';
+import 'core/ads/rewarded_ad.dart';
 import 'core/theme.dart';
 import 'data/store.dart';
 import 'ui/extra_page.dart';
@@ -125,8 +131,44 @@ class RootShell extends StatefulWidget {
   State<RootShell> createState() => _RootShellState();
 }
 
-class _RootShellState extends State<RootShell> {
+class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
   int _index = 0;
+  DateTime? _lastBack;
+  DateTime? _backgroundAt;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    AdsInit.adsReady.addListener(_preloadAds);
+    _preloadAds();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    AdsInit.adsReady.removeListener(_preloadAds);
+    super.dispose();
+  }
+
+  void _preloadAds() {
+    if (!AdsInit.adsReady.value) return;
+    FullscreenAds.preload();
+    RewardedAds.preload();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      _backgroundAt = clock.now();
+    } else if (state == AppLifecycleState.resumed) {
+      final since = _backgroundAt;
+      _backgroundAt = null;
+      if (since != null) {
+        FullscreenAds.maybeShowAppOpen(clock.now().difference(since));
+      }
+    }
+  }
 
   static const Map<String, Widget> _pages = {
     'records': RecordsPage(),
@@ -204,7 +246,29 @@ class _RootShellState extends State<RootShell> {
         ? const ['signature', 'records', 'library', 'tools', 'settings']
         : c.spec.nav;
     if (_index >= nav.length) _index = 0;
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (_index != 0) {
+          setState(() => _index = 0);
+          return;
+        }
+        final now = clock.now();
+        if (_lastBack != null &&
+            now.difference(_lastBack!) < const Duration(seconds: 2)) {
+          SystemNavigator.pop();
+          return;
+        }
+        _lastBack = now;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(s.t('exitAgain')),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      },
+      child: Scaffold(
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -220,8 +284,13 @@ class _RootShellState extends State<RootShell> {
           ],
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const BannerAdBar(),
+          NavigationBar(
+            height: 64,
+            selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: [
           for (final id in nav)
@@ -231,6 +300,9 @@ class _RootShellState extends State<RootShell> {
               label: _label(id, s),
             ),
         ],
+          ),
+        ],
+      ),
       ),
     );
   }

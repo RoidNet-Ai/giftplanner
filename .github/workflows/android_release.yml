@@ -11,11 +11,11 @@ on:
       version_name:
         description: 'Version name (e.g. 1.0.0)'
         required: true
-        default: '1.0.0'
+        default: '1.1.0'
       version_code:
         description: 'Version code (e.g. 1)'
         required: true
-        default: '1'
+        default: '2'
       build_type:
         description: 'Target build format'
         required: true
