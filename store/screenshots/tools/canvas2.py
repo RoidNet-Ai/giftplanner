@@ -105,7 +105,7 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head>
 <meta charset="utf-8"><style>{fonts_css(rtl)}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
+body{{width:{W}px;height:{H}px;overflow:hidden;background:{p.deep}}}
 .canvas{{position:relative;width:{W}px;height:{H}px;overflow:hidden;
   background:linear-gradient(163deg, {p.primary} 0%, {p.deep} 62%, {darken(p.deep,0.25)} 100%);
   font-family:{fam};color:#fff}}

@@ -118,6 +118,26 @@ def _require_gap(im, top, bottom):
                 % (name, cut, outside, inside))
 
 
+def _paper_row(im, row, paper):
+    """True when the row is the app's own paper all the way across.
+
+    The edge rule is not "no ink at the cut": a cut between two text lines
+    inside a white card carries no ink and still slices the card. So the row the
+    frame actually cut has to be paper - not ink, not card - across the width.
+    """
+    if row is None or row <= 0 or row >= im.height - 1:
+        return True
+    g = im.convert("RGB")
+    px = g.load()
+    want = tuple(int(paper[i:i + 2], 16) for i in (1, 3, 5))
+    tol = 6
+    for x in range(0, g.width, 5):
+        r, gg, b = px[x, row]
+        if abs(r - want[0]) > tol or abs(gg - want[1]) > tol or abs(b - want[2]) > tol:
+            return False
+    return True
+
+
 def frame(shot_cfg, lang, out, profile="apple"):
     capture, offset, cap_en, cap_ar = shot_cfg[:4]
     phone_h = shot_cfg[4] if len(shot_cfg) > 4 else None
@@ -134,6 +154,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
     if isinstance(offset, (tuple, list)):
         offset = offset[0] if lang == "en" else offset[1]
     src = capture_path(capture, lang, profile)
+    orig_src = src
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     # offset is a row in the capture itself, cropped with PIL before the card is
@@ -187,6 +208,15 @@ def frame(shot_cfg, lang, out, profile="apple"):
             "capture_row_at_cut": int(round((int(bottom) - meta["phone_top"]) * cap_w / float(phone_w)))
             if meta.get("phone_top") is not None else None,
         }
+        row = side.get("capture_row_at_cut")
+        if row is not None:
+            from PIL import Image as _I2
+            _im = _I2.open(orig_src)
+            row_in_src = row + int(offset or 0)
+            paper = cfg.APP["palette"]["paper"]
+            side["cut_paper"] = _paper_row(_im, row_in_src, paper)
+            if not side["cut_paper"]:
+                print("CUT %s row=%d is not paper" % (os.path.basename(out), row_in_src))
         with open(os.path.splitext(out)[0] + ".json", "w") as fh:
             json.dump(side, fh, indent=1, sort_keys=True)
     except Exception as exc:
@@ -204,6 +234,16 @@ def graphics(lang, out_dir):
     promise = cfg.FEATURE["promise_en"] if lang == "en" else cfg.FEATURE["promise_ar"]
     nsize = 27 if len(name) < 30 else 24
     size = 46 if len(promise) < 34 else (40 if len(promise) < 46 else 35)
+    # The device box takes the capture's own aspect: a fixed width with a fixed
+    # height clipped the bottom of the screen, which is the cut rule again in a
+    # graphic that has no sidecar to catch it.
+    from PIL import Image as _Img
+    _cw, _ch = _Img.open(src).size
+    dev_h = 412
+    dev_w = int(round(dev_h * _cw / float(_ch)))
+    if dev_w > 250:
+        dev_w = 250
+        dev_h = int(round(dev_w * _ch / float(_cw)))
     html = """<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">
 <style>%s
 *{margin:0;padding:0;box-sizing:border-box}
@@ -217,9 +257,9 @@ body{width:1024px;height:500px;overflow:hidden;font-family:%s}
   display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .name{font-size:%dpx;font-weight:700;letter-spacing:.01em;color:rgba(255,255,255,.95)}
 h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
-.dev{position:absolute;inset-inline-end:58px;top:52px;width:224px;height:448px;
+.dev{position:absolute;inset-inline-end:58px;top:44px;width:%dpx;height:%dpx;
   border-radius:26px;overflow:hidden;background:%s;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.dev img{display:block;width:224px}
+.dev img{display:block;width:%dpx}
 </style></head><body><div class="g">
 <div class="txt"><div class="kicker"><div class="icon">%s</div>
 <span class="name">%s</span></div><h1>%s</h1></div>
@@ -227,7 +267,7 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
 </div></body></html>""" % (
         lang, "rtl" if rtl else "ltr", fonts_css(rtl), fam,
         p.primary, p.deep, darken(p.deep, 0.22),
-        nsize, size, p.paper,
+        nsize, size, dev_w, dev_h, p.paper, dev_w,
         icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name, promise, src)
     shot(html, os.path.join(out_dir, lang, "feature.png"), (1024, 500))
 
