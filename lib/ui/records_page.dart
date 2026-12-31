@@ -13,6 +13,7 @@ import 'record_view.dart';
 import 'share_page.dart';
 import 'calendar_page.dart';
 import 'plan_page.dart';
+import 'shopping_page.dart';
 import 'widgets.dart';
 
 class RecordsPage extends StatefulWidget {
@@ -132,6 +133,13 @@ class _RecordsPageState extends State<RecordsPage> {
                         ),
                         icon: const Icon(Icons.savings_outlined, size: 18),
                         label: Text(s.t('planTitle')),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const ShoppingPage()),
+                        ),
+                        icon: const Icon(Icons.shopping_basket_outlined, size: 18),
+                        label: Text(s.t('shopTitle')),
                       ),
                     ],
                   ),

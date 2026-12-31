@@ -298,7 +298,13 @@
    "planUndated.many": "{n} gifts have no date, so they are not in the plan. Give them a date on the list and they appear here.",
    "planUndated.zero": "",
    "planUndated.few": "{n} gifts have no date, so they are not in the plan. Give them a date on the list and they appear here.",
-   "planUndated.two": "Two gifts have no date, so they are not in the plan. Give them dates on the list and they appear here."
+   "planUndated.two": "Two gifts have no date, so they are not in the plan. Give them dates on the list and they appear here.",
+   "shopTitle": "Shopping list",
+   "shopIntro": "Only what is still to be bought, soonest first, with a box to tick in the shop.",
+   "shopThisMonth": "due this month",
+   "shopAll": "still to buy",
+   "shopNothing": "Nothing left to buy. Every gift on the list is given.",
+   "shopNoDate": "No date yet"
   },
   "ar": {
    "intro1Title": "الفكرة التي خطرت في يونيو",
@@ -372,7 +378,13 @@
    "planUndated.many": "{n} هدايا بلا تاريخ، فليست في الخطة. أعطها تواريخ في القائمة لتظهر هنا.",
    "planUndated.zero": "",
    "planUndated.few": "{n} هدايا بلا تاريخ، فليست في الخطة. أعطها تواريخ في القائمة لتظهر هنا.",
-   "planUndated.two": "هديتان بلا تاريخ، فليستا في الخطة. أعطهما تاريخين في القائمة لتظهرا هنا."
+   "planUndated.two": "هديتان بلا تاريخ، فليستا في الخطة. أعطهما تاريخين في القائمة لتظهرا هنا.",
+   "shopTitle": "قائمة الشراء",
+   "shopIntro": "ما بقي شراؤه فقط، الأقرب أولًا، مع مربع تعلّمه في المتجر.",
+   "shopThisMonth": "مستحق هذا الشهر",
+   "shopAll": "بقي شراؤه",
+   "shopNothing": "لم يبق شيء للشراء. كل هدية في القائمة أُهديت.",
+   "shopNoDate": "بلا تاريخ بعد"
   }
  },
  "nav": [
