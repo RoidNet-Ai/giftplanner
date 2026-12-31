@@ -65,6 +65,11 @@ const _recordsEn = [
   {'person': 'Teacher', 'occasion': 'other', 'idea': 'Box of chocolates', 'budget': 15, 'amount': 15, 'date': '2026-12-19', 'bought': false, 'given': false, 'note': ''},
   {'person': 'Cousin', 'occasion': 'anniversary', 'idea': 'Photo frame', 'budget': 25, 'amount': 22, 'date': '2026-12-28', 'bought': false, 'given': false, 'note': 'For the wedding photo.'},
   {'person': 'Neighbour', 'occasion': 'holiday', 'idea': 'Olive oil and bread', 'budget': 18, 'amount': 18, 'date': '2026-12-30', 'bought': false, 'given': false, 'note': ''},
+  // One gift due after this month, so the shopping list's two figures differ:
+  // what is due this month and what is still to buy are the same number only
+  // when every unbought gift happens to fall in the current month, and two
+  // identical totals side by side read as a broken page.
+  {'person': 'Niece', 'occasion': 'birthday', 'idea': 'Art set', 'budget': 40, 'amount': 38, 'date': '2027-01-10', 'bought': false, 'given': false, 'note': ''},
 ];
 
 const _recordsAr = [
@@ -79,6 +84,7 @@ const _recordsAr = [
   {'person': 'الأستاذة', 'occasion': 'other', 'idea': 'علبة شوكولاتة', 'budget': 15, 'amount': 15, 'date': '2026-12-19', 'bought': false, 'given': false, 'note': ''},
   {'person': 'ابنة عمي', 'occasion': 'anniversary', 'idea': 'إطار صورة', 'budget': 25, 'amount': 22, 'date': '2026-12-28', 'bought': false, 'given': false, 'note': 'لصورة الزفاف.'},
   {'person': 'الجارة', 'occasion': 'holiday', 'idea': 'زيت زيتون وخبز', 'budget': 18, 'amount': 18, 'date': '2026-12-30', 'bought': false, 'given': false, 'note': ''},
+  {'person': 'ابنة الأخت', 'occasion': 'birthday', 'idea': 'طقم رسم', 'budget': 40, 'amount': 38, 'date': '2027-01-10', 'bought': false, 'given': false, 'note': ''},
 ];
 
 /// Where the frames go, found from wherever the test runner starts: the first
