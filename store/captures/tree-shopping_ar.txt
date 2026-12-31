@@ -1,0 +1,30 @@
+frame: shopping_ar.png
+root: AppScope
+route: /shopping_ar
+error-widget: absent
+text: الهدايا
+text: قائمة الشراء
+text: ما بقي شراؤه فقط، الأقرب أولًا، مع مربع تعلّمه في المتجر.
+text: ⁨$217⁩
+text: مستحق هذا الشهر
+text: بقي شراؤه
+text: ديسمبر
+text: زميلة العمل
+text: holiday
+text: ⁨$20⁩
+text: الأستاذة
+text: other
+text: ⁨$15⁩
+text: ابن أخي
+text: eid
+text: ⁨$25⁩
+text: أم زوجي
+text: ⁨$45⁩
+text: أمي
+text: birthday
+text: ⁨$72⁩
+text: ابنة عمي
+text: anniversary
+text: ⁨$22⁩
+text: الجارة
+text: ⁨$18⁩

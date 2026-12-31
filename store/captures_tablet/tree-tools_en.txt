@@ -1,0 +1,15 @@
+frame: tools.png
+root: AppScope
+route: /tools
+error-widget: absent
+text: CALCULATORS
+text: Budget
+text: Every figure is computed on this phone from what you type.
+text: 
+text: Total gift budget
+text: What the people on your list add up to. The number usually explains the anxiety.
+text: 
+text: What is left of the budget
+text: The budget minus what you have already spent.
+text: Average per person
+text: A budget divided across the list, which is how to keep one gift from eating the year.

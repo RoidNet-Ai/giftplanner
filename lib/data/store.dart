@@ -95,6 +95,12 @@ String formatDate(DateTime date, bool arabic) {
   return '${date.day} ${months[date.month - 1]} ${date.year}';
 }
 
+/// The month's own name, for a page that lists months rather than dates.
+String formatMonth(int month, bool arabic) {
+  final months = arabic ? _monthsAr : _monthsEn;
+  return months[(month - 1).clamp(0, 11)];
+}
+
 String isoDate(DateTime date) {
   final m = date.month.toString().padLeft(2, '0');
   final d = date.day.toString().padLeft(2, '0');
@@ -152,6 +158,14 @@ class AppController extends ChangeNotifier {
   String currency = 'USD';
   List<Map<String, dynamic>> records = [];
 
+  /// Ideas are not gifts. A gift is committed: it has a date and a price and it
+  /// counts in the totals. An idea is a candidate someone might buy, kept
+  /// because it was worth remembering, and it must not move a single total until
+  /// it is promoted. Its own key and its own list, so nothing that reads
+  /// records - the plan, the calendar, the shopping list, the year total - can
+  /// see one by accident.
+  List<Map<String, dynamic>> ideas = [];
+
   /// True while the app is showing the worked example it seeds on a first run.
   /// The example is marked on every record it wrote, so it can always be told
   /// apart from anything the person entered, and cleared in one go.
@@ -190,6 +204,7 @@ class AppController extends ChangeNotifier {
     controller.language = prefs.getString('language') ?? 'system';
     controller.currency = prefs.getString('currency') ?? controller.spec.defaultCurrency;
     controller.records = controller._decodeRecords(prefs.getString('records'));
+    controller.ideas = controller._decodeIdeas(prefs.getString('ideas'));
     // The seed speaks the same language the screen does: resolvedLanguage is
     // what every label on the page goes through, so a phone whose language the
     // app does not speak gets an English example in an English app rather than
@@ -520,6 +535,54 @@ class AppController extends ChangeNotifier {
     final result = await shareStore.importReply(text, share: share);
     notifyListeners();
     return result;
+  }
+
+  Future<void> addIdea(Map<String, dynamic> idea) async {
+    ideas.add(idea);
+    await _persistIdeas();
+    notifyListeners();
+  }
+
+  Future<void> deleteIdea(String id) async {
+    ideas.removeWhere((i) => i['id'] == id);
+    await _persistIdeas();
+    notifyListeners();
+  }
+
+  /// An idea becomes a gift here and only here: the promotion writes a real
+  /// record with the fields the app already uses, so the gift shows up on the
+  /// list, the calendar, the plan and the shopping list in one move, and the
+  /// idea leaves the ideas list rather than lingering as a duplicate.
+  Future<void> promoteIdea(String id) async {
+    final index = ideas.indexWhere((i) => i['id'] == id);
+    if (index < 0) return;
+    final idea = ideas[index];
+    final record = <String, dynamic>{
+      'id': 'idea-${clock.now().microsecondsSinceEpoch}',
+      spec.record.titleField: idea['title'] ?? '',
+      spec.record.amountField: idea['amount'] ?? 0,
+      spec.record.dateField: idea['date'] ?? '',
+      spec.record.groupField: idea['person'] ?? '',
+      'createdAt': clock.now().toIso8601String(),
+    };
+    if (spec.record.doneField.isNotEmpty) record[spec.record.doneField] = false;
+    await saveRecord(record);
+    await deleteIdea(id);
+  }
+
+  List<Map<String, dynamic>> _decodeIdeas(String? raw) {
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      final list = jsonDecode(raw);
+      if (list is! List) return [];
+      return list.whereType<Map>().map((e) => e.cast<String, dynamic>()).toList();
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> _persistIdeas() async {
+    await _prefs.setString('ideas', jsonEncode(ideas));
   }
 
   Future<void> _persistRecords() async {

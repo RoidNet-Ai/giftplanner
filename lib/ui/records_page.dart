@@ -11,6 +11,10 @@ import 'paywall.dart';
 import 'record_editor.dart';
 import 'record_view.dart';
 import 'share_page.dart';
+import 'calendar_page.dart';
+import 'ideas_page.dart';
+import 'plan_page.dart';
+import 'shopping_page.dart';
 import 'widgets.dart';
 
 class RecordsPage extends StatefulWidget {
@@ -108,6 +112,47 @@ class _RecordsPageState extends State<RecordsPage> {
                   ),
                 ),
                 const SizedBox(height: 14),
+                // The calendar is where the app answers "what is coming"; the
+                // list answers "what have I got". Two questions, two pages, and
+                // both read the same records.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const CalendarPage()),
+                        ),
+                        icon: const Icon(Icons.calendar_month, size: 18),
+                        label: Text(s.t('calendarTitle')),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const PlanPage()),
+                        ),
+                        icon: const Icon(Icons.savings_outlined, size: 18),
+                        label: Text(s.t('planTitle')),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const ShoppingPage()),
+                        ),
+                        icon: const Icon(Icons.shopping_basket_outlined, size: 18),
+                        label: Text(s.t('shopTitle')),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const IdeasPage()),
+                        ),
+                        icon: const Icon(Icons.lightbulb_outline, size: 18),
+                        label: Text(s.t('ideasTitle')),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
                 TextField(
                   onChanged: (value) => setState(() => _query = value),
                   decoration: InputDecoration(

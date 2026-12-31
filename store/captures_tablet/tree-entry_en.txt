@@ -1,0 +1,35 @@
+frame: entry.png
+root: AppScope
+route: /entry
+error-widget: absent
+text: For
+text: Name
+text: Birthday
+text: Wedding
+text: Eid
+text: Holiday
+text: Anniversary
+text: Graduation
+text: Other
+text: Occasion
+text: 
+text: Gift idea
+text: What you have in mind
+text: Budget
+text: $
+text: Planned
+text: What you meant to spend
+text: 24 Dec 2026
+text: Date needed
+text: 
+text: Bought
+text: Given
+text: Size, colour, shop
+text: Photo or receipt
+text: 
+text: Add a photo
+text: Save
+text: Cancel
+text: Kept on this phone only. No account, no upload.
+text: Edit
+text: 

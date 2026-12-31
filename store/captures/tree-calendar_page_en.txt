@@ -1,0 +1,49 @@
+frame: calendar_page.png
+root: AppScope
+route: /calendar_page
+error-widget: absent
+text: GIFTS
+text: Calendar
+text: Every gift on the day it falls due, so nothing is forgotten until the last week.
+text: 
+text: Dec 2026
+text: 
+text: M
+text: T
+text: W
+text: F
+text: S
+text: 1
+text: 2
+text: 3
+text: 4
+text: 5
+text: 6
+text: 7
+text: 8
+text: 9
+text: 10
+text: 11
+text: 12
+text: 13
+text: 14
+text: 15
+text: 16
+text: 17
+text: 18
+text: 19
+text: 20
+text: 21
+text: 22
+text: 23
+text: 24
+text: 25
+text: 26
+text: 27
+text: 28
+text: 29
+text: 30
+text: 31
+text: 9 gifts due this month
+text: Pick a day
+text: Days with a gift carry a dot. Tap one to see what is due.

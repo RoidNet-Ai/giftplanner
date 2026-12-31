@@ -1,0 +1,16 @@
+frame: chapter.png
+root: AppScope
+route: /chapter
+error-widget: absent
+text: A number per person beats a feeling per gift.
+text: Set a yearly total
+text: 
+text: One figure for all gifts across the year, then split it. Gifts stop being an unplanned expense that appears eleven times.
+text: Write the yearly total
+text: Divide it per person
+text: Spend more on fewer people
+text: Keep a small buffer for surprises
+text: Check the total before you shop
+text: Mark all done
+text: Clear progress
+text: A budget without misery

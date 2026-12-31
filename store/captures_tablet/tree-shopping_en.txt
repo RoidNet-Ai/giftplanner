@@ -1,0 +1,30 @@
+frame: shopping.png
+root: AppScope
+route: /shopping
+error-widget: absent
+text: GIFTS
+text: Shopping list
+text: Only what is still to be bought, soonest first, with a box to tick in the shop.
+text: $217
+text: due this month
+text: still to buy
+text: Dec
+text: Colleague
+text: holiday
+text: $20
+text: Teacher
+text: other
+text: $15
+text: Nephew
+text: eid
+text: $25
+text: Mother-in-law
+text: $45
+text: Mother
+text: birthday
+text: $72
+text: Cousin
+text: anniversary
+text: $22
+text: Neighbour
+text: $18

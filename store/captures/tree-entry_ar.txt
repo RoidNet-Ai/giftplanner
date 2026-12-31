@@ -1,0 +1,35 @@
+frame: entry_ar.png
+root: AppScope
+route: /entry_ar
+error-widget: absent
+text: لمن
+text: الاسم
+text: عيد ميلاد
+text: زفاف
+text: عيد
+text: عطلة
+text: ذكرى
+text: تخرج
+text: أخرى
+text: المناسبة
+text: 
+text: فكرة الهدية
+text: ما تفكر فيه
+text: الميزانية
+text: $
+text: المخطط
+text: ما نويت إنفاقه
+text: 24 ديسمبر 2026
+text: التاريخ المطلوب
+text: 
+text: تم الشراء
+text: تم الإهداء
+text: المقاس واللون والمحل
+text: صورة أو إيصال
+text: 
+text: إضافة صورة
+text: حفظ
+text: إلغاء
+text: محفوظ على هذا الهاتف فقط. بلا حساب وبلا رفع.
+text: تعديل
+text: 

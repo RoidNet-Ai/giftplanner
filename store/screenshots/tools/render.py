@@ -82,7 +82,13 @@ def capture_path(name, lang, profile="apple"):
         d = cfg.APP.get("captures_dir_play") or d
     if profile == "ipad":
         d = cfg.APP.get("captures_dir_tablet") or d
-    return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
+    # Both languages carry their token. The shared capture guard recognises a
+    # locale pair only when each name declares a language - first, after a
+    # device prefix, or last - and a bare name declares none, so an Arabic file
+    # and a nameless English one were never read as one screen in two languages.
+    # On the tablet pass, where the two are 1 to 2 percent apart, that made every
+    # pair look like one picture shot twice.
+    return os.path.join(ROOT, d, "%s_%s.png" % (name, lang))
 
 
 def _ink_rows(im):
@@ -282,8 +288,9 @@ def frame(shot_cfg, lang, out, profile="apple"):
 
 
 def graphics(lang, out_dir):
-    cap = cfg.FEATURE["capture"] + ("_ar" if lang == "ar" else "")
-    src = capture_path(cap, "en")
+    # The language belongs in capture_path, not pre-appended to the name: with
+    # the token on both sides the old spelling asked for records_ar_en.png.
+    src = capture_path(cfg.FEATURE["capture"], lang)
     p = pal()
     rtl = lang == "ar"
     fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
@@ -346,7 +353,7 @@ def wide(lang, out_dir, kind, size, line_en, line_ar):
     """A wide store asset: brand and one line at the start, the screen at the end."""
     from PIL import Image as _Image
     cap = cfg.APP.get("captures_dir") or "store/captures"
-    src = os.path.join(ROOT, cap, (cfg.FEATURE["capture"] + ("_ar" if lang == "ar" else "")) + ".png")
+    src = os.path.join(ROOT, cap, "%s_%s.png" % (cfg.FEATURE["capture"], lang))
     if not os.path.exists(src):
         raise SystemExit("missing capture for %s: %s" % (kind, src))
     p = pal()
