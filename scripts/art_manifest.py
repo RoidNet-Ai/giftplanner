@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Write or verify store/art_manifest.txt: the sha256 of every shipping graphic.
 
-DO NOT RUN THIS COPY TO WRITE THE MANIFEST. It is a stale copy of the kit's
-script, and it treats every PNG under store/ as a shipping graphic - so it
-counts the capture files under store/captures*, which are not shipping art,
-and a --write with it inflates the manifest and makes its own --check pass
-against its own mistake. On 2026-12-31 that added 22 captures and took the
-count from 40 to 62, and the "check ok" it printed was this script agreeing
-with itself while the kit's check went red on main.
+This copy used to treat every PNG under store/ as a shipping graphic, so it
+counted the capture files under store/captures*, which are not shipping art: a
+--write with it inflated the manifest and its own --check then passed against
+its own mistake. On 2026-12-31 that added 22 captures and took the count from
+40 to 62 while the kit's check went red on main. The capture prefixes are in
+SKIP now, so this copy and the test in this repo agree on what shipping means.
 
-The authority is RoidNet-Ai/roidnet-workflows .github/scripts/art_manifest.py,
-which is what CI runs. Write the manifest there, or fix this copy to ask
-scripts/frame_paths.py for the shipping set the same way the kit's does.
+The authority is still RoidNet-Ai/roidnet-workflows .github/scripts/art_manifest.py,
+which is what CI runs. Better than keeping two copies in step would be a call
+into the kit's, so there is one definition of shipping in the fleet; that is a
+change to make there, not here.
 
 The defect this exists for: a composed frame changes and nothing goes red, so the change
 reaches a store page with only a person looking as the defence. awscloudpractitioner's
@@ -39,7 +39,14 @@ import frame_paths  # noqa: E402  (states where frames live and how they are dra
 MANIFEST = "store/art_manifest.txt"
 IMG = re.compile(r"\.(png|jpg|jpeg|webp)$", re.I)
 SHIPS = re.compile(r"^(store/|fastlane/screenshots/|fastlane/metadata/|\.github/store-icons/)")
-SKIP = ("assets/", "android/", "ios/", "test/", "integration_test/")
+# A capture is what a frame is composed from, not a graphic a store uploads, and
+# the kit's script has never listed one. Without these three prefixes this copy
+# counted the 22 capture files as shipping and took the manifest from 40 to 62,
+# and its own --check then passed against its own mistake. The test in this repo
+# carries the same list for the same reason: the two have to agree on what
+# shipping means, or one of them is wrong and the other is only a warning.
+SKIP = ("assets/", "android/", "ios/", "test/", "integration_test/",
+        "store/captures/", "store/captures_play/", "store/captures_tablet/")
 
 
 def shipping_files(root):
