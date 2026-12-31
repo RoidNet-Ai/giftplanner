@@ -1,0 +1,29 @@
+name: Play upload AAB (production, explicit send optional)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: android_release run id holding the AAB artifact
+        required: true
+      send:
+        description: true = send for review, false = production draft not sent
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet requests google-auth
+      - name: Upload AAB to Play production
+        env:
+          PKG: com.roidnet.giftplanner
+          RUN_ID: ${{ inputs.run_id }}
+          SEND: ${{ inputs.send }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: python3 tools/qa/play_upload.py
