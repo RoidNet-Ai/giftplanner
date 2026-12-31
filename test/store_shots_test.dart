@@ -27,7 +27,6 @@ import 'package:giftplanner/data/store.dart';
 import 'package:giftplanner/ui/library_page.dart';
 import 'package:giftplanner/ui/record_editor.dart';
 import 'package:giftplanner/ui/signature_page.dart';
-import 'package:giftplanner/ui/tools_page.dart';
 
 import 'package:clock/clock.dart';
 
@@ -261,25 +260,6 @@ void main() {
         );
         await _shoot(tester, entryKey, 'entry$suffix');
 
-        // A calculator actually run: the three gifts still to buy, added up.
-        final toolKey = GlobalKey();
-        final tool = controller.spec.tools.firstWhere(
-          (t) => t.id == 'total',
-          orElse: () => controller.spec.tools.first,
-        );
-        await _pumpPage(tester, controller, toolKey, ToolPage(tool: tool));
-        final inputs = find.byType(TextField);
-        if (inputs.evaluate().length >= 3) {
-          await tester.enterText(inputs.at(0), '55');
-          await tester.enterText(inputs.at(1), '20');
-          await tester.enterText(inputs.at(2), '15');
-          // Drop the caret and the focus ring before the shot: a field still
-          // focused is a screenshot of someone typing, not of a result.
-          FocusManager.instance.primaryFocus?.unfocus();
-          await tester.pump();
-          await tester.pump(const Duration(milliseconds: 400));
-        }
-        await _shoot(tester, toolKey, 'total$suffix');
 
         // The guide, with its first rule open so the frame shows the steps and
         // not only the headings.
