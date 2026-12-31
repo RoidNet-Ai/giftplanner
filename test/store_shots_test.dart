@@ -244,14 +244,18 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     // Apple 6.7in at 1170x2900, then Play's 9:16 at 1080x1920 (360x640 logical,
-    // a real Play phone). Same pages, same seeds, measured separately: the Play
-    // card is a different height, so its bands are not the Apple ones.
+    // a real Play phone), then the iPad canvas at 2064x2752 at ratio 2.0, which
+    // is 1032 logical px wide - the tablet layout, not a phone blown up. Same
+    // pages, same seeds, measured separately: the Play card is a different
+    // height and the tablet is a different composition, so neither set's bands
+    // are the Apple ones.
     for (final pass in const [
-      (size: Size(1170, 2900), dir: ''),
-      (size: Size(1080, 1920), dir: '_play'),
+      (size: Size(1170, 2900), dir: '', dpr: 3.0),
+      (size: Size(1080, 1920), dir: '_play', dpr: 3.0),
+      (size: Size(2064, 2752), dir: '_tablet', dpr: 2.0),
     ]) {
       tester.view.physicalSize = pass.size;
-      tester.view.devicePixelRatio = 3.0;
+      tester.view.devicePixelRatio = pass.dpr;
       _shootDir = captureDir() + pass.dir;
       Directory(_shootDir).createSync(recursive: true);
 
