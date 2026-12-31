@@ -135,7 +135,21 @@ Future<AppController> _boot({required bool arabic}) async {
   SharedPreferences.resetStatic();
   SharedPreferences.setMockInitialValues({
     'records': jsonEncode(arabic ? _recordsAr : _recordsEn),
-    'tasks': jsonEncode(<String, bool>{'a1t1': true, 'a2t1': true, 'b1t1': true}),
+    // One ticked task in every chapter, not only calendar and budget: the
+    // guide frame lists them all, and ideas, buying and etiquette reading
+    // "0 of 6" beside chapters in progress looks like an app nobody opened.
+    // The same seed serves both languages; only the records differ.
+    'tasks': jsonEncode(<String, bool>{
+      'a1t1': true,
+      'a2t1': true,
+      'b1t1': true,
+      'c1t1': true,
+      'd1t1': true,
+      'oc1-1': true,
+      'id1-1': true,
+      'et1-1': true,
+      'p1t1': true,
+    }),
     'example_seeded': true,
     'example_active': false,
     'intro_seen': true,
@@ -176,6 +190,17 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   }
 
   key.currentContext!.visitChildElements(walk);
+  // Always rewrite the PNG, and write the tree evidence only after that
+  // rewrite. Returning early because a PNG already existed left fresh
+  // evidence beside a stale capture, so an old frame could reach a store
+  // set claiming to be from the current commit.
+  final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: 3.0);
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
+    image.dispose();
+  });
   File('$dir/tree-$name.txt').writeAsStringSync([
     'frame: $name.png',
     'root: $root',
@@ -184,14 +209,6 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
     for (final text in texts.take(80)) 'text: $text',
     '',
   ].join('\n'));
-  if (File(path).existsSync()) return;
-  final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-  await tester.runAsync(() async {
-    final image = await boundary.toImage(pixelRatio: 3.0);
-    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
-    image.dispose();
-  });
 }
 
 /// The app's own theme and scope around one page, so a capture does not depend
