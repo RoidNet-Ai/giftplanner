@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12735E"/><stop offset="1" stop-color="#07453A"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#gp)"/>
+<g transform="rotate(-8 690 330)">
+  <rect x="546" y="170" width="300" height="310" rx="48" fill="#FFFFFF"/>
+  <rect x="588" y="136" width="34" height="70" rx="17" fill="#0A5546"/>
+  <rect x="770" y="136" width="34" height="70" rx="17" fill="#0A5546"/>
+  <path d="M 600 330 L 660 392 L 790 254" fill="none" stroke="#16A34A"
+        stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="176" y="500" width="470" height="352" rx="50" fill="#FF6B5B"/>
+<rect x="380" y="500" width="62" height="352" fill="#F5B301"/>
+<g transform="rotate(-30 411 470)"><ellipse cx="411" cy="470" rx="96" ry="56" fill="#F5B301"/></g>
+<g transform="rotate(30 411 470)"><ellipse cx="411" cy="470" rx="96" ry="56" fill="#F5B301"/></g>
+<circle cx="411" cy="470" r="36" fill="#E09E00"/>
+</svg>
