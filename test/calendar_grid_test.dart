@@ -44,6 +44,20 @@ void main() {
     }
   });
 
+  test('the mirrored grid puts the 1st the same distance from the right', () {
+    // Arabic lays the columns out right to left. The 1st is the same number of
+    // cells from the right edge as it is from the left in English, and the label
+    // above it is the same weekday - so the mirror cannot drift from the rule
+    // either.
+    final first = DateTime(2026, 12, 1);
+    final leading = leadingBlanks(first);
+    const columns = 7;
+    final fromRight = columns - leading - 1;
+    expect(dayAt(fromRight, leading, 31), 1,
+        reason: 'the 1st is the second column from the right in December 2026');
+    expect(weekdayLabels(true)[fromRight], 'ث');
+  });
+
   test('a cell outside the month draws nothing', () {
     expect(dayAt(-1, 1, 31), isNull);
     expect(dayAt(31, 1, 31), 31, reason: 'cell 31 is the 31st when one cell is blank');

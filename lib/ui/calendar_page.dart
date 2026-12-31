@@ -118,8 +118,12 @@ class _CalendarPageState extends State<CalendarPage> {
                 // month grid is read: the leading blank cells put the 1st under
                 // its own weekday. A right-to-left Row moved the blanks to the
                 // other end, so the Arabic dates sat under the wrong headings.
+                // Mirrored in Arabic: the week starts at the right, the labels
+                // rotate with it and the blank cells follow the same rule from
+                // the other end. An Arabic page whose prose runs right to left
+                // and whose calendar runs left to right reads as a translation.
                 Directionality(
-                  textDirection: TextDirection.ltr,
+                  textDirection: arabic ? TextDirection.rtl : TextDirection.ltr,
                   child: Column(
                     children: [
                       Row(

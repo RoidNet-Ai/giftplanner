@@ -83,7 +83,7 @@ class PlanPage extends StatelessWidget {
                   // The counted noun is months, not gifts: passing the gift
                   // count printed "7 months left" on a December page where one
                   // month is left, and made the monthly figure look wrong.
-                  s.tn('planPerMonthFor', monthsLeft, {'gifts': '$remainingCount'}),
+                  s.tn('planPerMonthFor', monthsLeft, {'gifts': s.tn('planGifts', remainingCount)}),
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 14),
