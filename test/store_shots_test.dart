@@ -27,6 +27,7 @@ import 'package:giftplanner/data/store.dart';
 import 'package:giftplanner/ui/library_page.dart';
 import 'package:giftplanner/ui/record_editor.dart';
 import 'package:giftplanner/ui/signature_page.dart';
+import 'package:giftplanner/ui/tools_page.dart';
 
 import 'package:clock/clock.dart';
 
@@ -313,6 +314,38 @@ void main() {
           await tester.pump(const Duration(milliseconds: 500));
         }
         await _shoot(tester, chapterKey, 'chapter$suffix');
+
+        // The other chapters, one frame each. The set needs ten different
+        // screens per language and the guide has eight chapters, so the set
+        // draws on the ones a person would recognise: when the gifts are due,
+        // what to give by relationship, and the year's plan. Same page, same
+        // first rule opened, its own name so each is its own capture.
+        for (final chapterId in const ['calendar', 'ideas', 'plan']) {
+          final extraKey = GlobalKey();
+          final extra = controller.content.chapters.firstWhere(
+            (c) => c.id == chapterId,
+            orElse: () => controller.content.chapters.first,
+          );
+          await _pumpPage(
+            tester,
+            controller,
+            extraKey,
+            ChapterPage(chapter: extra),
+          );
+          final firstRule = find.byType(ExpansionTile).first;
+          if (firstRule.evaluate().isNotEmpty) {
+            await tester.tap(firstRule);
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 500));
+          }
+          await _shoot(tester, extraKey, '$chapterId$suffix');
+        }
+
+        // The budget tools: what the year costs, what is left, and the average
+        // per person, with the year's own numbers in them.
+        final toolsKey = GlobalKey();
+        await _pumpPage(tester, controller, toolsKey, const ToolsPage());
+        await _shoot(tester, toolsKey, 'tools$suffix');
 
         // The guide's table of contents, the tools list and the settings rows:
         // shot every pass, shipped only if one of them is the frame.
