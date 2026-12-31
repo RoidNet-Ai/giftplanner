@@ -1,0 +1,22 @@
+frame: plan_page_ar.png
+root: AppScope
+route: /plan_page_ar
+error-widget: absent
+text: الهدايا
+text: خطة العام
+text: ما بقي شراؤه، وما يطلبه من كل شهر بين الآن وديسمبر.
+text: خصّص كل شهر
+text: ⁨$217⁩
+text: بقي 7 أشهر، للهدايا التي لم تُشترَ بعد
+text: ⁨$256⁩
+text: أُهديت
+text: بقي شراؤها
+text: ⁨$473⁩
+text: هذا العام
+text: شهرًا بشهر
+text: نوفمبر
+text: هديتان
+text: ⁨$71⁩
+text: ديسمبر
+text: 9 هدايا
+text: ⁨$402⁩
