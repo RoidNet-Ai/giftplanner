@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/theme.dart';
+import '../core/calendar_grid.dart';
 import '../data/store.dart';
 import 'widgets.dart';
 
@@ -61,8 +62,9 @@ class _CalendarPageState extends State<CalendarPage> {
     }
 
     final daysInMonth = DateTime(_month.year, _month.month + 1, 0).day;
-    final firstWeekday = DateTime(_month.year, _month.month, 1).weekday; // 1 = Monday
-    final leading = firstWeekday - 1;
+    // Both numbers come from the same constant, so the blank cells and the
+    // labels above them cannot disagree.
+    final leading = leadingBlanks(DateTime(_month.year, _month.month, 1));
     // Counted in gifts, not in money: the line under the grid says how many are
     // due this month, and passing the month's total through a counted string
     // printed "402 gifts due this month" on a month with eleven.
@@ -122,7 +124,7 @@ class _CalendarPageState extends State<CalendarPage> {
                     children: [
                       Row(
                         children: [
-                          for (final label in _weekdays(arabic))
+                          for (final label in weekdayLabels(arabic))
                             Expanded(
                               child: Text(
                                 label,
@@ -137,7 +139,10 @@ class _CalendarPageState extends State<CalendarPage> {
                         Row(
                           children: [
                             for (var slot = 0; slot < 7; slot++)
-                              Expanded(child: _cell(week * 7 + slot - leading, daysInMonth, byDay, p, theme)),
+                              // +1 because the day number is 1-based: without it the 1st landed in
+                              // the second cell of its week and every date sat one
+                              // column right of its weekday, in both languages.
+                              Expanded(child: _cell(dayAt(week * 7 + slot, leading, daysInMonth), daysInMonth, byDay, p, theme)),
                           ],
                         ),
                     ],
@@ -196,8 +201,8 @@ class _CalendarPageState extends State<CalendarPage> {
     );
   }
 
-  Widget _cell(int day, int daysInMonth, Map<String, List<Map<String, dynamic>>> byDay, Palette p, ThemeData theme) {
-    if (day < 1 || day > daysInMonth) return const SizedBox(height: 44);
+  Widget _cell(int? day, int daysInMonth, Map<String, List<Map<String, dynamic>>> byDay, Palette p, ThemeData theme) {
+    if (day == null) return const SizedBox(height: 44);
     final key = isoDate(DateTime(_month.year, _month.month, day));
     final gifts = byDay[key] ?? const <Map<String, dynamic>>[];
     final picked = _selected != null && isoDate(_selected!) == key;
@@ -231,7 +236,4 @@ class _CalendarPageState extends State<CalendarPage> {
     );
   }
 
-  List<String> _weekdays(bool arabic) => arabic
-      ? const ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح']
-      : const ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 }
