@@ -24,7 +24,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:giftplanner/app.dart';
 import 'package:giftplanner/core/theme.dart';
 import 'package:giftplanner/data/store.dart';
+import 'package:giftplanner/ui/calendar_page.dart';
+import 'package:giftplanner/ui/ideas_page.dart';
 import 'package:giftplanner/ui/library_page.dart';
+import 'package:giftplanner/ui/plan_page.dart';
+import 'package:giftplanner/ui/shopping_page.dart';
 import 'package:giftplanner/ui/record_editor.dart';
 import 'package:giftplanner/ui/signature_page.dart';
 import 'package:giftplanner/ui/tools_page.dart';
@@ -361,6 +365,27 @@ void main() {
           }
           await _shoot(tester, extraKey, '$chapterId$suffix');
         }
+
+        // The four pages that answer questions the list cannot: when the gifts
+        // fall due, what each month has to carry, what is still to buy, and the
+        // candidates nobody has committed to. Each is its own page with its own
+        // content, so each is its own capture rather than a chapter heading
+        // over the same chapter page.
+        final calendarKey = GlobalKey();
+        await _pumpPage(tester, controller, calendarKey, const CalendarPage());
+        await _shoot(tester, calendarKey, 'calendar_page$suffix');
+
+        final planKey = GlobalKey();
+        await _pumpPage(tester, controller, planKey, const PlanPage());
+        await _shoot(tester, planKey, 'plan_page$suffix');
+
+        final shopKey = GlobalKey();
+        await _pumpPage(tester, controller, shopKey, const ShoppingPage());
+        await _shoot(tester, shopKey, 'shopping$suffix');
+
+        final ideasKey = GlobalKey();
+        await _pumpPage(tester, controller, ideasKey, const IdeasPage());
+        await _shoot(tester, ideasKey, 'ideas_page$suffix');
 
         // The budget tools: what the year costs, what is left, and the average
         // per person, with the year's own numbers in them.
