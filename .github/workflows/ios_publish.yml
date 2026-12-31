@@ -236,7 +236,10 @@ jobs:
           apps = r.json().get("items") or []
           ios = [a for a in apps if a.get("type") == "app_store" and (a.get("app_store") or {}).get("bundle_id") == "com.roidnet.giftplanner"]
           assert len(ios) == 1, [(a.get("id"), a.get("type")) for a in apps]
-          key = (ios[0].get("app_store") or {}).get("public_api_key") or ios[0].get("public_api_key") or ""
+          rk = requests.get(f"https://api.revenuecat.com/v2/projects/proja30411c0/apps/{ios[0]['id']}/public_api_keys", headers=h, timeout=60)
+          assert rk.status_code == 200, (rk.status_code, rk.text[:300])
+          keys = [k.get("key") or "" for k in (rk.json().get("items") or [])]
+          key = next((k for k in keys if k.startswith("appl_")), "")
           det = ios[0].get("app_store") or {}
           flags = {k: v for k, v in det.items() if isinstance(v, bool)}
           print("RC iOS credential flags", flags, "vendor_set", bool(det.get("app_store_connect_vendor_number")))
