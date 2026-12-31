@@ -15,7 +15,7 @@ plugins {
 val pinnedAdmobAppId = "ca-app-pub-1953373847953177~6938984727"
 
 val admobAppId: String =
-    (System.getenv("ADMOB_APP_ID_ANDROID")
+    (System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
         ?: pinnedAdmobAppId.takeIf { it.isNotEmpty() }
         ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
         ?.trim()
