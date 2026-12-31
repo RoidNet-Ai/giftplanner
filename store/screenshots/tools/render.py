@@ -172,7 +172,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
     # low enough to end a card on, and dropping the screen would break the rule
     # that every frame is a different real screen. The band's own bottom edge is
     # the frame's bottom edge, so the cut still lands where the app has nothing.
-    band = (cfg.BANDS or {}).get("%s|%s|%s" % (profile, capture, lang))
+    band = (getattr(cfg, "BANDS", None) or {}).get("%s|%s|%s" % (profile, capture, lang))
     if band:
         from PIL import Image as _Ib
         _im = _Ib.open(src)

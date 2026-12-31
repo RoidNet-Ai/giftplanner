@@ -22,7 +22,17 @@ from PIL import Image
 
 
 def analyse(path, tol=2, border_tol=14, border_share=0.55, gap_max=26):
-    a = np.array(Image.open(path).convert("RGB")).astype(int)
+    # A capture with an alpha channel converts to black, and a black page makes
+    # every row "not paper" - the detector then reports no gaps at all. Composite
+    # over white before anything is read.
+    im = Image.open(path)
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        base = Image.new("RGB", im.size, (255, 255, 255))
+        base.paste(im, (0, 0), im)
+    else:
+        base = im.convert("RGB")
+    a = np.array(base).astype(int)
     h, w, _ = a.shape
     flat = a.reshape(h, -1, 3)
     uniform = (flat.max(axis=1) == flat.min(axis=1)).all(axis=1)
