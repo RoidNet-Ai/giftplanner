@@ -66,7 +66,7 @@ def shot(html, path, size):
                     # came out with 80,511 black pixels in a corner while the two
                     # renders before it agreed with each other. Wait for the stages.
                     "--screenshot=" + path,
-                        "file://" + hp], capture_output=True, text=True, timeout=180)
+                        "file://" + hp], capture_output=True, text=True, timeout=shot_budget)
     finally:
         shutil.rmtree(prof, ignore_errors=True)
     if not os.path.exists(path):
