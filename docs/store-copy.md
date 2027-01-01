@@ -91,3 +91,15 @@ same page.
 
 - Rewarded ads add 5 free records each; the free limit (15) is shown in the app before it is reached.
 - Version 1.1.0+2 prepared 2026-12-31; not submitted before Muhammad's APK test.
+
+## 2027-01-01 fix (Omar Work #96, Muse verified live)
+
+Apple description and Arabic subtitle updated and read back 2027-01-01
+(CI run 53121386515). Google Play listing text above (Arabic short 62 chars,
+on-phone data line) must be applied at send time: committing it now is
+blocked because Play sends draft-app changes for review automatically, and
+nothing is sent before Muhammad's APK gate. Play product Arabic listings
+are already applied. Apple Arabic product localizations are blocked while
+product versions are READY_FOR_REVIEW (409 unmodifiable), and the Arabic
+app name مخطط ميزانية الهدايا is already used on a different Apple account,
+so the ar-SA name stays Giftmint: Gift Budget Planner with Arabic subtitle.
