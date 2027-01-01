@@ -14,7 +14,7 @@ what the app says.
 ### Short description (limit 80)
 
     EN  Who, what, when, and what the whole year of gifts costs.
-    AR  لمن وماذا ومتى وكم تكلف هدايا العام كله.
+    AR  لمن وماذا ومتى وكم تكلف هدايا العام كله، بلا مفاجآت ولا تكرار.
 
 ### Full description (limit 4000)
 
@@ -28,7 +28,7 @@ Each person carries their own line, so the question "what did I spend on them" h
 
 Three calculators cover the arithmetic: the year's total, what is left of a budget, and the cost per person when a list has to fit a number.
 
-Offline, no account, English and Arabic. It holds 15 records as it stands; the one-time Pro unlock removes the ads and lifts that limit.
+Offline, no account and no cloud: your list stays on your phone. English and Arabic. It holds 15 records as it stands; the one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
@@ -40,7 +40,7 @@ Arabic:
 
 ثلاث حاسبات تغطي الحساب: مجموع العام، وما بقي من ميزانية، وتكلفة الشخص عندما يجب أن تناسب القائمة رقماً.
 
-يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ 15 سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
+يعمل دون إنترنت، بلا حساب ولا سحابة: قائمتك تبقى على هاتفك. بالعربية والإنجليزية. يحفظ 15 سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
 
 ## App Store
 
