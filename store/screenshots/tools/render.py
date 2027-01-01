@@ -57,7 +57,15 @@ def shot(html, path, size):
                         "--hide-scrollbars", "--force-device-scale-factor=1",
                         "--user-data-dir=" + prof,
                         "--window-size=%d,%d" % size, "--allow-file-access-from-files",
-                        "--virtual-time-budget=1500", "--screenshot=" + path,
+                        "--virtual-time-budget=1500",
+                    # Virtual time expiring is not the compositor finishing; see
+                    # weddingledger ci/capture-provenance where the flag was proved
+                    # neutral on the runner, 0 of 56 frames moved.
+                    "--run-all-compositor-stages-before-draw",
+                    # Virtual time expiring is not the compositor finishing: a frame
+                    # came out with 80,511 black pixels in a corner while the two
+                    # renders before it agreed with each other. Wait for the stages.
+                    "--screenshot=" + path,
                         "file://" + hp], capture_output=True, text=True, timeout=180)
     finally:
         shutil.rmtree(prof, ignore_errors=True)
