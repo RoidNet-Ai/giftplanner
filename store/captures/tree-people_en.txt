@@ -1,0 +1,32 @@
+frame: people.png
+root: AppScope
+route: /people
+error-widget: absent
+text: One card per person: the next occasion, how long is left, and what is already bought.
+text: Mother-in-law
+text: Tomorrow
+text: 0 of 1 bought · $45
+text: 1 idea
+text: Mother
+text: In 3 days
+text: 1 of 1 bought · $72
+text: Cousin
+text: In 7 days
+text: 0 of 1 bought · $22
+text: Neighbour
+text: In 9 days
+text: 0 of 1 bought · $18
+text: Best friend
+text: No date
+text: 1 of 1 bought · $65
+text: Brother
+text: 1 of 1 bought · $35
+text: Colleague
+text: 0 of 1 bought · $20
+text: Father
+text: 1 of 1 bought · $36
+text: Nephew
+text: 1 of 1 bought · $25
+text: Sister
+text: 1 of 1 bought · $120
+text: People

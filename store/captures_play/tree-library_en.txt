@@ -1,0 +1,22 @@
+frame: library.png
+root: AppScope
+route: /library
+error-widget: absent
+text: REFERENCE
+text: Library
+text: Reference material, checklists and templates, kept offline.
+text: 40 items
+text: Start with the calendar
+text: 
+text: Most gifts are forgotten, not unbought.
+text: 2 of 5 steps
+text: A budget without misery
+text: A number per person beats a feeling per gift.
+text: 1 of 5 steps
+text: Ideas that actually land
+text: Specific beats expensive.
+text: 1 of 6 steps
+text: Buying and keeping
+text: The gift is not bought until it is hidden somewhere you will remember.
+text: The occasion calendar
+text: Five kinds of occasion, and what each one actually demands.

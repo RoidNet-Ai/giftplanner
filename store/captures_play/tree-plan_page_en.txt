@@ -1,0 +1,22 @@
+frame: plan_page.png
+root: AppScope
+route: /plan_page
+error-widget: absent
+text: GIFTS
+text: The year's plan
+text: What is left to buy, and what that asks of each month between now and December.
+text: Set aside each month
+text: $217
+text: 7 months left, for the gifts still to buy
+text: $256
+text: Given
+text: Still to buy
+text: $473
+text: This year
+text: Month by month
+text: Nov
+text: 2 gifts
+text: $71
+text: Dec
+text: 9 gifts
+text: $402

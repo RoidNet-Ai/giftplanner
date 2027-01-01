@@ -1,0 +1,21 @@
+frame: ideas_page.png
+root: AppScope
+route: /ideas_page
+error-widget: absent
+text: GIFTS
+text: Ideas
+text: Possibilities worth remembering. Nothing here counts in a total until it becomes a gift.
+text: Weekend at the coast
+text: $120
+text: Mum
+text: 
+text: Make it a gift
+text: 
+text: Drop it
+text: A proper chef knife
+text: $90
+text: Omar
+text: Concert tickets, front row
+text: Layla
+text: 
+text: Add an idea

@@ -1,0 +1,26 @@
+frame: people_ar.png
+root: AppScope
+route: /people_ar
+error-widget: absent
+text: بطاقة لكل شخص: المناسبة القادمة وكم بقي وما تم شراؤه.
+text: أم زوجي
+text: غداً
+text: 0 من 1 مشتراة · $45
+text: فكرة واحدة
+text: أمي
+text: بعد 3 يوم
+text: 1 من 1 مشتراة · $72
+text: ابنة عمي
+text: بعد 7 يوم
+text: 0 من 1 مشتراة · $22
+text: الجارة
+text: بعد 9 يوم
+text: 0 من 1 مشتراة · $18
+text: أبي
+text: بلا تاريخ
+text: 1 من 1 مشتراة · $36
+text: أختي
+text: 1 من 1 مشتراة · $120
+text: أخي
+text: 1 من 1 مشتراة · $35
+text: الأشخاص

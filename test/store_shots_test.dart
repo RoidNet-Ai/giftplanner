@@ -24,7 +24,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:giftplanner/app.dart';
 import 'package:giftplanner/core/theme.dart';
 import 'package:giftplanner/data/store.dart';
+import 'package:giftplanner/ui/calendar_page.dart';
+import 'package:giftplanner/ui/ideas_page.dart';
 import 'package:giftplanner/ui/library_page.dart';
+import 'package:giftplanner/ui/plan_page.dart';
+import 'package:giftplanner/ui/shopping_page.dart';
 import 'package:giftplanner/ui/record_editor.dart';
 import 'package:giftplanner/ui/signature_page.dart';
 import 'package:giftplanner/ui/tools_page.dart';
@@ -61,6 +65,11 @@ const _recordsEn = [
   {'person': 'Teacher', 'occasion': 'other', 'idea': 'Box of chocolates', 'budget': 15, 'amount': 15, 'date': '2026-12-19', 'bought': false, 'given': false, 'note': ''},
   {'person': 'Cousin', 'occasion': 'anniversary', 'idea': 'Photo frame', 'budget': 25, 'amount': 22, 'date': '2026-12-28', 'bought': false, 'given': false, 'note': 'For the wedding photo.'},
   {'person': 'Neighbour', 'occasion': 'holiday', 'idea': 'Olive oil and bread', 'budget': 18, 'amount': 18, 'date': '2026-12-30', 'bought': false, 'given': false, 'note': ''},
+  // One gift due after this month, so the shopping list's two figures differ:
+  // what is due this month and what is still to buy are the same number only
+  // when every unbought gift happens to fall in the current month, and two
+  // identical totals side by side read as a broken page.
+  {'person': 'Niece', 'occasion': 'birthday', 'idea': 'Art set', 'budget': 40, 'amount': 38, 'date': '2027-01-10', 'bought': false, 'given': false, 'note': ''},
 ];
 
 const _recordsAr = [
@@ -75,6 +84,7 @@ const _recordsAr = [
   {'person': 'الأستاذة', 'occasion': 'other', 'idea': 'علبة شوكولاتة', 'budget': 15, 'amount': 15, 'date': '2026-12-19', 'bought': false, 'given': false, 'note': ''},
   {'person': 'ابنة عمي', 'occasion': 'anniversary', 'idea': 'إطار صورة', 'budget': 25, 'amount': 22, 'date': '2026-12-28', 'bought': false, 'given': false, 'note': 'لصورة الزفاف.'},
   {'person': 'الجارة', 'occasion': 'holiday', 'idea': 'زيت زيتون وخبز', 'budget': 18, 'amount': 18, 'date': '2026-12-30', 'bought': false, 'given': false, 'note': ''},
+  {'person': 'ابنة الأخت', 'occasion': 'birthday', 'idea': 'طقم رسم', 'budget': 40, 'amount': 38, 'date': '2027-01-10', 'bought': false, 'given': false, 'note': ''},
 ];
 
 /// Where the frames go, found from wherever the test runner starts: the first
@@ -277,7 +287,10 @@ void main() {
       Directory(_shootDir).createSync(recursive: true);
 
       for (final arabic in [false, true]) {
-        final suffix = arabic ? '_ar' : '';
+        // Both languages carry their token: the capture guard only recognises
+        // a locale pair when each name declares a language, and a bare name
+        // declares none.
+        final suffix = arabic ? '_ar' : '_en';
         final controller = await _boot(arabic: arabic);
         final key = GlobalKey();
         await tester.pumpWidget(
@@ -336,31 +349,50 @@ void main() {
         }
         await _shoot(tester, chapterKey, 'chapter$suffix');
 
-        // The other chapters, one frame each. The set needs ten different
-        // screens per language and the guide has eight chapters, so the set
-        // draws on the ones a person would recognise: when the gifts are due,
-        // what to give by relationship, and the year's plan. Same page, same
-        // first rule opened, its own name so each is its own capture.
-        for (final chapterId in const ['calendar', 'ideas', 'plan', 'buying']) {
-          final extraKey = GlobalKey();
-          final extra = controller.content.chapters.firstWhere(
-            (c) => c.id == chapterId,
-            orElse: () => controller.content.chapters.first,
-          );
-          await _pumpPage(
-            tester,
-            controller,
-            extraKey,
-            ChapterPage(chapter: extra),
-          );
-          final firstRule = find.byType(ExpansionTile).first;
-          if (firstRule.evaluate().isNotEmpty) {
-            await tester.tap(firstRule);
-            await tester.pump();
-            await tester.pump(const Duration(milliseconds: 500));
-          }
-          await _shoot(tester, extraKey, '$chapterId$suffix');
+        // The guide's other chapters are not captured. Each one draws the same
+        // chapter page with a different heading - the guard measured them at
+        // 0.6 to 1.8 percent apart, which is one picture twice - and a store set
+        // may not show one screen as two. The pages that were pretending to be
+        // them now exist and are captured below, so the duplicates are gone
+        // rather than exempted.
+
+        // The four pages that answer questions the list cannot: when the gifts
+        // fall due, what each month has to carry, what is still to buy, and the
+        // candidates nobody has committed to. Each is its own page with its own
+        // content, so each is its own capture rather than a chapter heading
+        // over the same chapter page.
+        final calendarKey = GlobalKey();
+        await _pumpPage(tester, controller, calendarKey, const CalendarPage());
+        await _shoot(tester, calendarKey, 'calendar_page$suffix');
+
+        final planKey = GlobalKey();
+        await _pumpPage(tester, controller, planKey, const PlanPage());
+        await _shoot(tester, planKey, 'plan_page$suffix');
+
+        final shopKey = GlobalKey();
+        await _pumpPage(tester, controller, shopKey, const ShoppingPage());
+        await _shoot(tester, shopKey, 'shopping$suffix');
+
+        // Three ideas, because an empty ideas page is a heading over nothing and
+        // says less about the page than one with something in it. They are
+        // added to the same controller the other frames use and are not gifts:
+        // no total on any other frame moves because of them, which is the
+        // distinction the page exists to make.
+        for (final idea in const [
+          ['Weekend at the coast', 'Mum', 120],
+          ['A proper chef knife', 'Omar', 90],
+          ['Concert tickets, front row', 'Layla', 0],
+        ]) {
+          await controller.addIdea({
+            'id': 'seed-idea-${idea[0]}',
+            'title': idea[0],
+            'person': idea[1],
+            'amount': idea[2],
+          });
         }
+        final ideasKey = GlobalKey();
+        await _pumpPage(tester, controller, ideasKey, const IdeasPage());
+        await _shoot(tester, ideasKey, 'ideas_page$suffix');
 
         // The budget tools: what the year costs, what is left, and the average
         // per person, with the year's own numbers in them.

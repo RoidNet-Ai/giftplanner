@@ -1,0 +1,21 @@
+frame: ideas_page_ar.png
+root: AppScope
+route: /ideas_page_ar
+error-widget: absent
+text: الهدايا
+text: أفكار
+text: احتمالات تستحق التذكّر. لا شيء هنا يدخل في أي مجموع حتى يصير هدية.
+text: Weekend at the coast
+text: ⁨$120⁩
+text: Mum
+text: 
+text: اجعلها هدية
+text: 
+text: احذفها
+text: A proper chef knife
+text: ⁨$90⁩
+text: Omar
+text: Concert tickets, front row
+text: Layla
+text: 
+text: أضف فكرة
