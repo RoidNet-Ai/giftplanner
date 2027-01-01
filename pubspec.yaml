@@ -1,7 +1,7 @@
 name: giftplanner
 description: "A gift list by person and occasion: the idea, the budget, the date, whether it was bought and whether it was given, with the whole year's spending in one total."
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.1.1+3
 
 environment:
   sdk: ^3.14.0

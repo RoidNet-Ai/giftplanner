@@ -12,7 +12,7 @@ class AppConfig {
 
   static String whatsappUrl({required bool arabic, required String appName}) {
     final message = arabic
-        ? 'السلام عليكم، أنا قادم من تطبيق $appName وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
+        ? 'السلام عليكم، أنا قادم من تطبيق $appName وأرغب في الاستفسار عن خدمات تطوير التطبيقات المخصصة.'
         : 'Hello, I need help with the $appName app.';
     return 'https://wa.me/$_whatsappNumber?text=${Uri.encodeComponent(message)}';
   }
